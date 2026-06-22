@@ -1,0 +1,155 @@
+# ═══════════════════════════════════════════════════════════
+# robots.txt — paystar.com.ng
+# Updated: 2025-05-22
+# ═══════════════════════════════════════════════════════════
+
+# ── Major search engines ────────────────────────────────────
+
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 2
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 5
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 5
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 10
+
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 5
+
+# ── Social media crawlers ───────────────────────────────────
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+# ── Default for all other bots ──────────────────────────────
+
+User-agent: *
+
+# Public pages
+Allow: /
+Allow: /login
+Allow: /accounts/create
+Allow: /pricing
+Allow: /reseller
+Allow: /buy-data
+Allow: /buy-data/mtn
+Allow: /buy-data/airtel
+Allow: /buy-data/glo
+Allow: /buy-data/9mobile
+Allow: /buy-airtime
+Allow: /cable-tv
+Allow: /electricity
+Allow: /exam-pins
+Allow: /auto-purchase
+Allow: /about
+Allow: /blog
+Allow: /contact
+Allow: /api-docs
+Allow: /privacy-policy
+Allow: /terms
+Allow: /refund-policy
+
+# Public assets
+Allow: /assets/
+Allow: /images/
+Allow: /og-image.png
+Allow: /logo.png
+Allow: /paystar.png
+Allow: /favicon.ico
+Allow: /site.webmanifest
+Allow: /sitemap.xml
+
+# ── Private / authenticated pages ──────────────────────────
+
+Disallow: /home
+Disallow: /dashboard
+Disallow: /deposit
+Disallow: /withdrawal
+Disallow: /withdrawl
+Disallow: /transaction
+Disallow: /transactions
+Disallow: /referral
+Disallow: /refferal
+Disallow: /profile
+Disallow: /plan
+Disallow: /wallet
+Disallow: /settings
+Disallow: /admin
+Disallow: /api/
+Disallow: /accounts/settings
+Disallow: /accounts/wallet
+Disallow: /accounts/transactions
+
+# ── Internal / utility paths ────────────────────────────────
+
+Disallow: /static/
+Disallow: /_next/
+Disallow: /assets/private/
+Disallow: /src/
+Disallow: /*.json$
+
+# ── Bad bots & scrapers ─────────────────────────────────────
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+# ── Sitemap ─────────────────────────────────────────────────
+
+Sitemap: https://paystar.com.ng/sitemap.xml

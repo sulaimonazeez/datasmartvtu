@@ -1,0 +1,123 @@
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { HelmetProvider } from "react-helmet-async";
+import PrivateRoute from "../context/privateRoute.jsx";
+import { ResellerAuthProvider } from "../context/ResellerAuthContext.jsx";
+const NotFound = lazy(() => import("../pages/NotFound.jsx"));
+// ── Eager (critical path) ──────────────────────────────────
+import Login        from "../pages/login.jsx";
+import LandingPage  from "../pages/galaxy.jsx";
+import Signup       from "../pages/signup.jsx";
+import ForgotPassword from "../pages/ForgotPassword.jsx";
+
+// ── Lazy (split bundles for faster initial load) ───────────
+const Dashboard         = lazy(() => import("../pages/dashboard.jsx"));
+const ReferralPage      = lazy(() => import("../pages/refferal.tsx"));
+const AnalyticsPage     = lazy(() => import("../pages/analytics.jsx"));
+const UserProfile       = lazy(() => import("../pages/profile.jsx"));
+const SupportSection    = lazy(() => import("../pages/support.jsx"));
+const AutoBuyPage       = lazy(() => import("../pages/autoBuy.jsx"));
+const TransactionHistory= lazy(() => import("../pages/history.jsx"));
+const BuyDataForm       = lazy(() => import("../pages/BuyDataForm.jsx"));
+const Airtime           = lazy(() => import("../pages/airtime.jsx"));
+const Cable             = lazy(() => import("../pages/cable.jsx"));
+const AccountCard       = lazy(() => import("../pages/accountCreation.jsx"));
+const PaystackForm      = lazy(() => import("../pages/paystackForm.jsx"));
+const UpdatePinPage     = lazy(() => import("../pages/pinUpdate.jsx"));
+const NotificationsPage = lazy(() => import("../pages/notifications.jsx"));
+const GalaxyContactPage = lazy(() => import("../pages/contact.jsx"));
+
+// ── Marketing / info pages ──────────────────────────────────
+const PricingPage       = lazy(() => import("../pages/PricingPage"));
+const ResellerPage      = lazy(() => import("../pages/ResellerPage"));
+
+// ── Reseller Portal ─────────────────────────────────────────
+const ResellerDashboard = lazy(() => import("../pages/ResellerDashboard.jsx"));
+
+// ── Developer Docs ───────────────────────────────────────────
+const DeveloperDocs     = lazy(() => import("../pages/DeveloperDocs.jsx"));
+
+// ── Admin ────────────────────────────────────────────────────
+const Admin             = lazy(() => import("../pages/admin.jsx"));
+const ModelDetail       = lazy(() => import("../admin/modelDetail.jsx"));
+const NotificationCenter      = lazy(() => import("../pages/NotificationCenter.jsx"));
+const NotificationPreferences = lazy(() => import("../pages/NotificationPreferences.jsx"));
+const AdminAnalytics          = lazy(() => import("../pages/AdminAnalytics.jsx"));
+
+// ── Full-screen loading spinner ──────────────────────────────
+const PageSpinner = () => (
+  <div style={{
+    minHeight: "100vh",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    background: "var(--bg, #FAFAFA)",
+  }}>
+    <div style={{
+      width: 36, height: 36,
+      border: "3px solid rgba(249,115,22,0.15)",
+      borderTopColor: "#F97316",
+      borderRadius: "50%",
+      animation: "_spin 0.7s linear infinite",
+    }}/>
+    <style>{`@keyframes _spin { to { transform: rotate(360deg); } }`}</style>
+  </div>
+);
+
+const MyRoute = () => (
+  <HelmetProvider>
+    <Router>
+      <Suspense fallback={<PageSpinner />}>
+        <Routes>
+
+          {/* ── Public ─────────────────────────────────────── */}
+          <Route path="/"               element={<LandingPage />} />
+          <Route path="/login"          element={<Login />} />
+          <Route path="/accounts/create"element={<Signup />} />
+          <Route path="/password-reset" element={<ForgotPassword />} />
+          <Route path="*" element={<NotFound />} />
+          <Route path="/reseller"       element={<ResellerPage />} />
+          <Route path="/pricing"        element={<PricingPage />} />
+
+          {/* ── Developer Documentation ─────────────────────── */}
+          <Route path="/developers"     element={<DeveloperDocs />} />
+          <Route path="/docs"           element={<DeveloperDocs />} />
+
+          {/* ── Reseller Portal (own auth context) ─────────── */}
+          <Route path="/reseller/dashboard" element={
+            <ResellerAuthProvider>
+              <ResellerDashboard />
+            </ResellerAuthProvider>
+          } />
+
+          {/* ── Authenticated user routes ────────────────────── */}
+          <Route path="/app"            element={<PrivateRoute element={<Dashboard />}          allowedRoles={["user","admin"]} />} />
+          <Route path="/contacts"       element={<PrivateRoute element={<GalaxyContactPage />}  allowedRoles={["user","admin"]} />} />
+          <Route path="/profile"        element={<PrivateRoute element={<UserProfile />}        allowedRoles={["user","admin"]} />} />
+          <Route path="/support"        element={<PrivateRoute element={<SupportSection />}     allowedRoles={["user","admin"]} />} />
+          <Route path="/history"        element={<PrivateRoute element={<TransactionHistory />} allowedRoles={["user","admin"]} />} />
+          <Route path="/auto-schedule"  element={<PrivateRoute element={<AutoBuyPage />}        allowedRoles={["user","admin"]} />} />
+          <Route path="/data"           element={<PrivateRoute element={<BuyDataForm />}        allowedRoles={["user","admin"]} />} />
+          <Route path="/airtime"        element={<PrivateRoute element={<Airtime />}            allowedRoles={["user","admin"]} />} />
+          <Route path="/cable"          element={<PrivateRoute element={<Cable />}              allowedRoles={["user","admin"]} />} />
+          <Route path="/account/generate" element={<PrivateRoute element={<AccountCard />}     allowedRoles={["user","admin"]} />} />
+          <Route path="/paystack"       element={<PrivateRoute element={<PaystackForm />}       allowedRoles={["user","admin"]} />} />
+          <Route path="/notifications"  element={<PrivateRoute element={<NotificationsPage />} allowedRoles={["user","admin"]} />} />
+          <Route path="/notifications/preferences" element={<PrivateRoute element={<NotificationPreferences />} allowedRoles={["user","admin"]} />} />
+          <Route path="/refferal"       element={<PrivateRoute element={<ReferralPage />}       allowedRoles={["user","admin"]} />} />
+          <Route path="/analytics"      element={<PrivateRoute element={<AnalyticsPage />}      allowedRoles={["user","admin"]} />} />
+          <Route path="/pin/update"     element={<PrivateRoute element={<UpdatePinPage />}      allowedRoles={["user","admin"]} />} />
+
+          {/* ── Admin only ───────────────────────────────────── */}
+          <Route path="/admin"          element={<PrivateRoute element={<Admin />}              allowedRoles={["admin"]} />} />
+          <Route path="/admin/notifications" element={<PrivateRoute element={<NotificationCenter />} allowedRoles={["admin"]} />} />
+          <Route path="/admin/analytics" element={<PrivateRoute element={<AdminAnalytics />}    allowedRoles={["admin"]} />} />
+          <Route path="/admin/:model"   element={<PrivateRoute element={<ModelDetail />}        allowedRoles={["admin"]} />} />
+
+        </Routes>
+      </Suspense>
+    </Router>
+  </HelmetProvider>
+);
+
+export default MyRoute;

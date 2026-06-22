@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Default title (overridden per-page by react-helmet-async) -->
+    <title>PayStar – Nigeria's #1 VTU Platform | Cheap Data, Airtime & Bills</title>
+
+    <!-- ── Favicons ── -->
+    <link rel="icon"             type="image/x-icon"  href="/paystar.png" />
+    <link rel="icon"             type="image/png" sizes="32x32" href="/paystar.png" />
+    <link rel="icon"             type="image/png" sizes="16x16" href="/paystar.png" />
+    <link rel="apple-touch-icon" sizes="180x180"  href="/paystar.png" />
+    <link rel="icon"             type="image/png" sizes="192x192" href="/paystar.png" />
+    <link rel="icon"             type="image/png" sizes="512x512" href="/paystar.png" />
+    <link rel="manifest"         href="/site.webmanifest" />
+    <meta name="msapplication-TileColor" content="#F97316" />
+    <meta name="msapplication-TileImage" content="/paystar.png" />
+    <meta name="theme-color"     content="#F97316" />
+
+    <!-- ── PWA ── -->
+    <meta name="mobile-web-app-capable"          content="yes" />
+    <meta name="apple-mobile-web-app-capable"    content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title"      content="PayStar" />
+    <meta name="application-name"                content="PayStar" />
+    <meta name="format-detection"                content="telephone=no" />
+
+    <!-- ── Performance: preconnect to third-party origins ── -->
+    <link rel="preconnect"  href="https://fonts.googleapis.com" />
+    <link rel="preconnect"  href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect"  href="https://ella.ng" />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://ella.ng" />
+
+    <!-- ── Global / site-wide structured data that never changes ── -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "PayStar",
+      "legalName": "PayStar Technologies Ltd",
+      "url": "https://paystar.com.ng",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://paystar.com.ng/paystar.png",
+        "width": 200,
+        "height": 60
+      },
+      "description": "Nigeria's fastest VTU platform for cheap data bundles, instant airtime, cable TV, electricity bills and exam pins.",
+      "foundingDate": "2023",
+      "areaServed": { "@type": "Country", "name": "Nigeria" },
+      "contactPoint": [{
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "availableLanguage": "English",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      }],
+      "sameAs": [
+        "https://twitter.com/PayStarNG",
+        "https://www.facebook.com/profile.php?id=61585753491612",
+        "https://instagram.com/paystarng1",
+        "https://wa.me/2348080891605"
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "PayStar",
+      "url": "https://paystar.com.ng",
+      "description": "Nigeria's #1 VTU Platform for cheap data, airtime, cable TV, electricity and exam pins",
+      "inLanguage": "en-NG",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://paystar.com.ng/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "PayStar",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "url": "https://paystar.com.ng",
+      "description": "Nigeria's fastest VTU platform — buy data, airtime, pay bills instantly",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "NGN",
+        "description": "Free to sign up and use"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "12847",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <!-- commemt -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
