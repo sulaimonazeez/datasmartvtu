@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en-NG">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PayStar – You're Offline</title>
+  <meta name="theme-color" content="#F97316" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #F97316;
+      --primary-dark: #EA580C;
+      --bg: #FAFAFA;
+      --text: #18181B;
+      --text2: #52525B;
+      --text3: #A1A1AA;
+      --border: #E4E4E7;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+    }
+
+    .icon-wrap {
+      width: 96px;
+      height: 96px;
+      background: linear-gradient(135deg, #FFF7ED, #FED7AA);
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249,115,22,0.25); }
+      50%       { transform: scale(1.05); box-shadow: 0 0 0 16px rgba(249,115,22,0); }
+    }
+
+    .wifi-icon {
+      width: 48px;
+      height: 48px;
+      color: #F97316;
+    }
+
+    h1 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--text2);
+      line-height: 1.6;
+      max-width: 300px;
+      margin: 0 auto 2rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      border-radius: 100px;
+      padding: 0.3rem 0.875rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #DC2626;
+      border-radius: 50%;
+      animation: blink 1.4s ease infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.875rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(249,115,22,0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      margin-bottom: 0.75rem;
+      width: 100%;
+      max-width: 280px;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(249,115,22,0.35); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid rgba(249,115,22,0.3);
+      box-shadow: none;
+    }
+    .btn-ghost:hover { background: rgba(249,115,22,0.06); box-shadow: none; }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .cached-pages {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .cached-pages h3 {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.875rem;
+    }
+
+    .page-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.4rem;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .page-link:hover { border-color: rgba(249,115,22,0.3); background: rgba(249,115,22,0.04); }
+
+    .page-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .reconnected {
+      display: none;
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16A34A;
+      color: white;
+      padding: 0.625rem 1.25rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 999;
+      animation: slideDown 0.3s ease;
+      white-space: nowrap;
+    }
+    @keyframes slideDown {
+      from { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+      to   { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reconnected" id="reconnected">✅ Back online! Redirecting…</div>
+
+  <div class="icon-wrap">
+    <svg class="wifi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="1" y1="1" x2="23" y2="23"/>
+      <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+      <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+      <path d="M10.71 5.05A16 16 0 0 1 22.56 9"/>
+      <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+      <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+      <circle cx="12" cy="20" r="1" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <div class="status-badge">
+    <div class="status-dot"></div>
+    No connection
+  </div>
+
+  <h1>You're offline</h1>
+  <p>PayStar needs an internet connection for live data. Try connecting to Wi-Fi or check your mobile data.</p>
+
+  <div class="actions">
+    <button class="btn" onclick="tryReload()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+      </svg>
+      Try Again
+    </button>
+    <a href="/app" class="btn btn-ghost">Go to Dashboard</a>
+  </div>
+
+  <div class="cached-pages">
+    <h3>Available offline</h3>
+    <a href="/app" class="page-link">
+      <div class="page-icon" style="background:#FFF7ED;">🏠</div>
+      Dashboard
+    </a>
+    <a href="/history" class="page-link">
+      <div class="page-icon" style="background:#F0FDF4;">📋</div>
+      Transaction History
+    </a>
+    <a href="/profile" class="page-link">
+      <div class="page-icon" style="background:#EFF6FF;">👤</div>
+      Profile
+    </a>
+    <a href="/notifications" class="page-link">
+      <div class="page-icon" style="background:#F5F3FF;">🔔</div>
+      Notifications
+    </a>
+  </div>
+
+  <script>
+    function tryReload() {
+      window.location.reload();
+    }
+
+    // Detect when back online
+    window.addEventListener('online', () => {
+      const badge = document.getElementById('reconnected');
+      badge.style.display = 'block';
+      setTimeout(() => {
+        const prev = sessionStorage.getItem('paystar-offline-from') || '/app';
+        window.location.href = prev;
+      }, 1500);
+    });
+
+    // Store where we came from
+    const ref = document.referrer;
+    if (ref && !ref.includes('offline')) {
+      sessionStorage.setItem('paystar-offline-from', ref);
+    }
+  </script>
+</body>
+</html>

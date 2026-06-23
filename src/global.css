@@ -524,3 +524,166 @@ input[type="number"] { -moz-appearance: textfield; }
   .page-header { padding: 0.875rem 1rem; }
   .app-container { padding: 0 1rem; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   PWA & Mobile Enhancement Styles
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Safe area support ── */
+:root {
+  --safe-top:    env(safe-area-inset-top,    0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left:   env(safe-area-inset-left,   0px);
+  --safe-right:  env(safe-area-inset-right,  0px);
+}
+
+/* ── Standalone PWA mode adjustments ── */
+@media (display-mode: standalone) {
+  /* Push content below status bar on standalone mode */
+  body {
+    padding-top: var(--safe-top);
+  }
+  /* Remove browser chrome compensations not needed in standalone */
+  .page-header {
+    padding-top: max(1rem, var(--safe-top));
+  }
+}
+
+/* ── Bottom nav safe area ── */
+.bottom-nav {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+}
+
+/* ── Touch improvements ── */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+a, button, [role="button"] {
+  touch-action: manipulation; /* prevent double-tap zoom on tappables */
+}
+input, textarea, select {
+  touch-action: auto; /* allow normal scroll inside inputs */
+}
+
+/* ── Prevent pull-to-refresh on PWA ── */
+@media (display-mode: standalone) {
+  html { overscroll-behavior-y: none; }
+}
+
+/* ── Native-feel page transitions ── */
+.route-enter { animation: fadeUp 0.3s ease forwards; }
+.route-exit  { animation: fadeOut 0.2s ease forwards; }
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-8px); }
+}
+
+/* ── PWA Network banner clearance ── */
+.pwa-offline-aware {
+  padding-top: 36px; /* space for network banner */
+}
+
+/* ── Smooth scroll for all lists ── */
+.scroll-smooth {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Haptic-friendly press states ── */
+.haptic {
+  transition: transform 0.1s ease;
+}
+.haptic:active {
+  transform: scale(0.96);
+}
+
+/* ── Loading skeleton shimmer improvement ── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg3) 0%,
+    rgba(255,255,255,0.6) 50%,
+    var(--bg3) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+/* ── Notification badge ── */
+.notif-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  background: var(--error);
+  color: #fff;
+  border-radius: 100px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 2px solid var(--bg2);
+  animation: scaleIn 0.2s ease;
+}
+
+/* ── Pull-to-refresh indicator ── */
+.ptr-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--primary-dim);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Success checkmark animation ── */
+@keyframes checkDraw {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+.check-animated {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: checkDraw 0.5s ease forwards 0.1s;
+}
+
+/* ── Offline-aware opacity ── */
+.offline-dim {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(0.3);
+}
+
+/* ── Install prompt slide-up ── */
+@keyframes installSlide {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+.install-prompt { animation: installSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ── Reduced motion support ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .skeleton { animation: none; background: var(--bg3); }
+}
+
+/* ── High contrast support ── */
+@media (forced-colors: active) {
+  .btn-primary { forced-color-adjust: none; background: ButtonText; color: ButtonFace; }
+  .badge { forced-color-adjust: none; }
+}
+
+/* ── Print styles ── */
+@media print {
+  .bottom-nav, .page-header, .install-prompt, .update-banner { display: none !important; }
+}

@@ -84,6 +84,8 @@ Allow: /logo.png
 Allow: /paystar.png
 Allow: /favicon.ico
 Allow: /site.webmanifest
+Allow: /sw.js
+Allow: /offline.html
 Allow: /sitemap.xml
 
 # ── Private / authenticated pages ──────────────────────────
