@@ -424,7 +424,7 @@ const LandingPage = () => {
       {/* ── FOOTER ── */}
       <footer style={{ background:"var(--text)", padding:"3rem 1.5rem 2rem" }}>
         <div style={{ maxWidth:1100, margin:"0 auto" }}>
-          <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr", gap:"3rem", marginBottom:"3rem", flexWrap:"wrap" }}>
+          <div className="footer-grid">
             <div>
               <p style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.3rem", color:"var(--primary)", marginBottom:"0.75rem" }}>PayStar</p>
               <p style={{ fontSize:"0.85rem", color:"rgba(255,255,255,0.5)", lineHeight:1.75, maxWidth:260 }}>Nigeria's fastest VTU platform. Instant data, airtime, cable TV and bill payments for everyone.</p>
@@ -437,14 +437,21 @@ const LandingPage = () => {
               <div key={col.title}>
                 <p style={{ fontWeight:700, fontSize:"0.82rem", color:"rgba(255,255,255,0.7)", marginBottom:"1rem", letterSpacing:"0.06em", textTransform:"uppercase" }}>{col.title}</p>
                 <div style={{ display:"flex", flexDirection:"column", gap:"0.5rem" }}>
-                  {col.links.map(l => <a key={l} href="#" style={{ fontSize:"0.82rem", color:"rgba(255,255,255,0.45)", textDecoration:"none", transition:"color 0.2s" }}>{l}</a>)}
+                  {col.links.map(l => {
+                  const footerLinks = {"Buy Data": "/data", "Buy Airtime": "/airtime", "Cable TV": "/cable", "Electricity": "#coming-soon", "Exam Pins": "#coming-soon", "Auto-Schedule": "/auto-schedule", "About Us": "/about", "Blog": "/blog", "Careers": "/careers", "Press": "/press", "Privacy Policy": "/privacy", "Terms of Service": "/terms", "Refund Policy": "/refund", "CBN Compliance": "/compliance"};
+                  const href = footerLinks[l] || "#";
+                  const isExternal = href.startsWith("http");
+                  return isExternal
+                    ? <a key={l} href={href} target="_blank" rel="noopener noreferrer" style={{ fontSize:"0.82rem", color:"rgba(255,255,255,0.45)", textDecoration:"none", transition:"color 0.2s" }}>{l}</a>
+                    : <Link key={l} to={href} style={{ fontSize:"0.82rem", color:"rgba(255,255,255,0.45)", textDecoration:"none", transition:"color 0.2s" }}>{l}</Link>;
+                })}
                 </div>
               </div>
             ))}
           </div>
           <div style={{ borderTop:"1px solid rgba(255,255,255,0.1)", paddingTop:"1.5rem", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:"1rem" }}>
             <p style={{ fontSize:"0.78rem", color:"rgba(255,255,255,0.3)" }}>© {new Date().getFullYear()} PayStar. All rights reserved.</p>
-            <p style={{ fontSize:"0.78rem", color:"rgba(255,255,255,0.3)" }}>Licensed by CBN | RC: 123456789</p>
+            <p style={{ fontSize:"0.78rem", color:"rgba(255,255,255,0.3)" }}>CBN Licensed Financial Services</p>
           </div>
         </div>
       </footer>

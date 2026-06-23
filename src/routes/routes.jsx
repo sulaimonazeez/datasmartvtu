@@ -44,6 +44,12 @@ const NotificationCenter      = lazy(() => import("../pages/NotificationCenter.j
 const NotificationPreferences = lazy(() => import("../pages/NotificationPreferences.jsx"));
 const AdminAnalytics          = lazy(() => import("../pages/AdminAnalytics.jsx"));
 
+
+// ── Legal & Info pages ───────────────────────────────────────
+const PrivacyPolicy     = lazy(() => import("../pages/PrivacyPolicy.jsx"));
+const TermsOfService    = lazy(() => import("../pages/TermsOfService.jsx"));
+const RefundPolicy      = lazy(() => import("../pages/RefundPolicy.jsx"));
+
 // ── Full-screen loading spinner ──────────────────────────────
 const PageSpinner = () => (
   <div style={{
@@ -81,6 +87,10 @@ const MyRoute = () => (
 
           {/* ── Developer Documentation ─────────────────────── */}
           <Route path="/developers"     element={<DeveloperDocs />} />
+          <Route path="/privacy"    element={<PrivacyPolicy />} />
+          <Route path="/terms"      element={<TermsOfService />} />
+          <Route path="/refund"     element={<RefundPolicy />} />
+
           <Route path="/docs"           element={<DeveloperDocs />} />
 
           {/* ── Reseller Portal (own auth context) ─────────── */}

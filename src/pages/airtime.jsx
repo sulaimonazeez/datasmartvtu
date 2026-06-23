@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
-import React, { useState, useRef, useContext } from "react";
-import { ArrowLeft, Phone, Wallet } from "lucide-react";
+import React, { useState, useRef } from "react";
+import { ArrowLeft, Phone } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import axiosInstance from "../api/utilities.jsx";
 import PinModal from "../components/ui/pinModal.jsx";
@@ -8,6 +8,7 @@ import TransactionModal from "../components/ui/transactionResponse.jsx";
 import { BottomNav } from "../components/dashboard/BottomNav.jsx";
 import { emitBalanceUpdate } from "../context/balanceEvents.js";
 import { getErrorMessage } from "../utils/getErrorMessage.js";
+import { useToast } from "../context/ToastContext.jsx";
 
 const NETWORKS = [
   { id: "mtn",     label: "MTN",     logo: "https://ella.ng/assets/images/icons/mtn.png" },
@@ -20,13 +21,15 @@ const QUICK_AMOUNTS = [100, 200, 500, 1000, 2000, 5000];
 
 const Airtime = () => {
   const navigate = useNavigate();
-  const [network, setNetwork]     = useState("");
-  const [phone, setPhone]         = useState("");
-  const [amount, setAmount]       = useState("");
-  const [loading, setLoading]     = useState(false);
-  const [pinOpen, setPinOpen]     = useState(false);
+  const toast = useToast();
+
+  const [network, setNetwork]         = useState("");
+  const [phone, setPhone]             = useState("");
+  const [amount, setAmount]           = useState("");
+  const [loading, setLoading]         = useState(false);
+  const [pinOpen, setPinOpen]         = useState(false);
   const [transaction, setTransaction] = useState(null);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen]     = useState(false);
 
   const idempotencyKeyRef = useRef(null);
   const getIdempotencyKey = () => {
@@ -73,9 +76,13 @@ const Airtime = () => {
         setPinOpen(false);
         return true;
       }
-      alert("Incorrect PIN");
+      // Wrong PIN — show inline error in PinModal (return false triggers its error state)
+      toast.error("Incorrect PIN", "Please check your PIN and try again.");
       return false;
-    } catch (err) { alert(err.message); return false; }
+    } catch (err) {
+      toast.error("PIN verification failed", getErrorMessage(err));
+      return false;
+    }
   };
 
   return (
@@ -101,6 +108,7 @@ const Airtime = () => {
         <div className="page-header">
           <button
             onClick={() => navigate(-1)}
+            aria-label="Go back"
             style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text2)", padding: 4 }}
           >
             <ArrowLeft size={20}/>
@@ -118,16 +126,25 @@ const Airtime = () => {
           {/* Network */}
           <div style={{ marginBottom: "1.5rem" }}>
             <p className="input-label">Select Network</p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: "0.6rem" }}>
+            <div
+              role="radiogroup"
+              aria-label="Select network"
+              style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: "0.6rem" }}
+            >
               {NETWORKS.map(n => (
                 <button
                   key={n.id}
+                  role="radio"
+                  aria-checked={network === n.id}
                   className={`network-btn ${network === n.id ? "selected" : ""}`}
                   onClick={() => setNetwork(n.id)}
                 >
                   <img
                     src={n.logo}
-                    alt={n.label}
+                    alt={`${n.label} logo`}
+                    width={36}
+                    height={36}
+                    loading="lazy"
                     style={{ width: 36, height: 36, objectFit: "contain", borderRadius: "50%" }}
                   />
                   <span>{n.label}</span>
@@ -138,19 +155,23 @@ const Airtime = () => {
 
           {/* Phone */}
           <div style={{ marginBottom: "1.25rem" }}>
-            <label className="input-label">Phone Number</label>
+            <label htmlFor="airtime-phone" className="input-label">Phone Number</label>
             <div style={{ position: "relative" }}>
               <Phone
                 size={16}
+                aria-hidden="true"
                 style={{
                   position: "absolute", left: 12, top: "50%",
                   transform: "translateY(-50%)", color: "var(--text3)",
                 }}
               />
               <input
+                id="airtime-phone"
                 className="input"
                 style={{ paddingLeft: 38 }}
                 type="tel"
+                inputMode="tel"
+                autoComplete="tel"
                 placeholder="08012345678"
                 value={phone}
                 onChange={e => setPhone(e.target.value)}
@@ -161,7 +182,7 @@ const Airtime = () => {
 
           {/* Quick amounts */}
           <div style={{ marginBottom: "1.25rem" }}>
-            <label className="input-label">Amount (₦)</label>
+            <label htmlFor="airtime-amount" className="input-label">Amount (₦)</label>
             <div style={{
               display: "grid", gridTemplateColumns: "repeat(3,1fr)",
               gap: "0.5rem", marginBottom: "0.75rem",
@@ -170,6 +191,7 @@ const Airtime = () => {
                 <button
                   key={a}
                   onClick={() => setAmount(String(a))}
+                  aria-pressed={amount === String(a)}
                   style={{
                     padding: "0.65rem",
                     border: amount === String(a) ? "2px solid var(--primary)" : "1.5px solid var(--border)",
@@ -185,8 +207,10 @@ const Airtime = () => {
               ))}
             </div>
             <input
+              id="airtime-amount"
               className="input"
               type="number"
+              inputMode="numeric"
               placeholder="Or enter custom amount"
               value={amount}
               onChange={e => setAmount(e.target.value)}

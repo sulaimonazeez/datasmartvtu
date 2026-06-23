@@ -3,23 +3,22 @@
  *
  * Asks user to enable push notifications after they've used the app
  * for a while. Only shows once per session unless they said "not now".
- *
- * Integrates with usePushNotifications.
  */
 
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { usePWA } from '../../context/PWAContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
+import axiosInstance from '../../api/utilities.jsx';
 
 export default function NotificationPrompt() {
-  const { push, network } = usePWA();
+  const { push } = usePWA();
   const { permission, requestPermission, subscribe } = push;
   const toast = useToast();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
     if (!('Notification' in window)) return;
-    if (permission !== 'default') return; // already decided
+    if (permission !== 'default') return;
     const dismissed = sessionStorage.getItem('paystar-notif-prompt') === 'true';
     if (dismissed) return;
 
@@ -31,10 +30,24 @@ export default function NotificationPrompt() {
   const handleEnable = async () => {
     setShow(false);
     const result = await requestPermission();
+
     if (result === 'granted') {
-      toast.success('Notifications enabled', 'You\'ll get real-time updates on your transactions.');
-      // Attempt to subscribe (VAPID key would be provided by backend)
-      // subscribe(process.env.VITE_VAPID_PUBLIC_KEY);
+      toast.success('Notifications enabled', "You'll get real-time updates on your transactions.");
+
+      // Subscribe to push and send subscription to backend
+      const vapidKey = import.meta.env.VITE_VAPID_PUBLIC_KEY;
+      if (vapidKey) {
+        const sub = await subscribe(vapidKey);
+        if (sub) {
+          try {
+            await axiosInstance.post('/api/push/subscribe', sub.toJSON());
+          } catch (err) {
+            console.warn('[PWA] Failed to register push subscription with backend:', err);
+          }
+        }
+      } else {
+        console.warn('[PWA] VITE_VAPID_PUBLIC_KEY is not set — push subscription skipped.');
+      }
     } else {
       toast.info('Notifications off', 'You can enable them anytime in Settings → Notifications.');
     }
@@ -87,56 +100,36 @@ const inner = {
 };
 
 const iconWrap = {
-  width: 40,
-  height: 40,
+  width: 40, height: 40,
   background: '#FFF7ED',
   borderRadius: 10,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  fontSize: '1.1rem',
-  flexShrink: 0,
+  display: 'flex', alignItems: 'center', justifyContent: 'center',
+  fontSize: '1.1rem', flexShrink: 0,
 };
 
 const title = {
   fontFamily: "'Plus Jakarta Sans', sans-serif",
-  fontWeight: 700,
-  fontSize: '0.85rem',
-  color: '#18181B',
-  marginBottom: '0.1rem',
+  fontWeight: 700, fontSize: '0.85rem',
+  color: '#18181B', marginBottom: '0.1rem',
 };
 
-const subtitle = {
-  fontSize: '0.75rem',
-  color: '#71717A',
-  lineHeight: 1.4,
-};
+const subtitle = { fontSize: '0.75rem', color: '#71717A', lineHeight: 1.4 };
 
 const actions = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '0.25rem',
-  flexShrink: 0,
+  display: 'flex', flexDirection: 'column', gap: '0.25rem', flexShrink: 0,
 };
 
 const btnEnable = {
   padding: '0.45rem 0.875rem',
-  background: '#F97316',
-  color: '#fff',
-  border: 'none',
-  borderRadius: 8,
-  fontSize: '0.78rem',
-  fontWeight: 700,
-  cursor: 'pointer',
-  whiteSpace: 'nowrap',
+  background: '#F97316', color: '#fff',
+  border: 'none', borderRadius: 8,
+  fontSize: '0.78rem', fontWeight: 700,
+  cursor: 'pointer', whiteSpace: 'nowrap',
 };
 
 const btnDismiss = {
   padding: '0.4rem 0.5rem',
-  background: 'transparent',
-  color: '#71717A',
-  border: 'none',
-  fontSize: '0.72rem',
-  cursor: 'pointer',
-  textAlign: 'center',
+  background: 'transparent', color: '#71717A',
+  border: 'none', fontSize: '0.72rem',
+  cursor: 'pointer', textAlign: 'center',
 };
