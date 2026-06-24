@@ -15,7 +15,7 @@ const CHANNELS = [
   { value: "email",  label: "Email" },
   { value: "in-app", label: "In-app" },
   { value: "sms",    label: "SMS",  disabled: true, note: "Coming soon" },
-  { value: "push",   label: "Push", disabled: true, note: "Coming soon" },
+  { value: "push",   label: "Push", disabled: false, note: "Coming soon" },
 ];
 
 const AUDIENCE_OPTIONS = [
