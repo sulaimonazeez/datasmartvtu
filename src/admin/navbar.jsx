@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { Link } from "react-router-dom";
-import { LayoutDashboard, ExternalLink, LogOut, Shield, Megaphone, BarChart3 } from "lucide-react";
+import { LayoutDashboard, ExternalLink, LogOut, Shield, Megaphone, BarChart3, Gift } from "lucide-react";
 import { AuthContext } from "../context/authContext.jsx";
 
 const NavBar = () => {
@@ -41,10 +41,11 @@ const NavBar = () => {
       {/* Nav */}
       <nav style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
         {[
-          { to: "/admin", icon: LayoutDashboard, label: "Dashboard" },
-          { to: "/admin/analytics", icon: BarChart3, label: "Analytics" },
-          { to: "/admin/notifications", icon: Megaphone, label: "Notification Center" },
-          { to: "/app",   icon: ExternalLink,    label: "View Site"  },
+          { to: "/admin",                icon: LayoutDashboard, label: "Dashboard"          },
+          { to: "/admin/analytics",      icon: BarChart3,       label: "Analytics"          },
+          { to: "/admin/notifications",  icon: Megaphone,       label: "Notifications"      },
+          { to: "/admin/giveaway",       icon: Gift,            label: "Giveaway"           },
+          { to: "/app",                  icon: ExternalLink,    label: "View Site"          },
         ].map(({ to, icon: Icon, label }) => (
           <Link key={to} to={to} style={{
             display: "flex", alignItems: "center", gap: "0.4rem",

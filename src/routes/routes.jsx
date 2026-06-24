@@ -38,13 +38,15 @@ const ResellerDashboard = lazy(() => import("../pages/ResellerDashboard.jsx"));
 const DeveloperDocs     = lazy(() => import("../pages/DeveloperDocs.jsx"));
 
 // ── Admin ────────────────────────────────────────────────────
-const Admin             = lazy(() => import("../pages/admin.jsx"));
-const ModelDetail       = lazy(() => import("../admin/modelDetail.jsx"));
+const Admin                   = lazy(() => import("../pages/admin.jsx"));
+const ModelDetail             = lazy(() => import("../admin/modelDetail.jsx"));
 const NotificationCenter      = lazy(() => import("../pages/NotificationCenter.jsx"));
 const NotificationPreferences = lazy(() => import("../pages/NotificationPreferences.jsx"));
 const AdminAnalytics          = lazy(() => import("../pages/AdminAnalytics.jsx"));
-const GiveawayPage            = lazy(() => import("../pages/giveaway.jsx"));
+const GiveawayManagement      = lazy(() => import("../admin/giveaway/GiveawayManagement.jsx"));
 
+// ── App pages ────────────────────────────────────────────────
+const GiveawayPage            = lazy(() => import("../pages/giveaway.jsx"));
 
 // ── Legal & Info pages ───────────────────────────────────────
 const PrivacyPolicy     = lazy(() => import("../pages/PrivacyPolicy.jsx"));
@@ -116,15 +118,17 @@ const MyRoute = () => (
           <Route path="/notifications"  element={<PrivateRoute element={<NotificationsPage />} allowedRoles={["user","admin"]} />} />
           <Route path="/notifications/preferences" element={<PrivateRoute element={<NotificationPreferences />} allowedRoles={["user","admin"]} />} />
           <Route path="/refferal"       element={<PrivateRoute element={<ReferralPage />}       allowedRoles={["user","admin"]} />} />
-          <Route path="/giveaway"       element={<PrivateRoute element={<GiveawayPage />}        allowedRoles={["user","admin"]} />} />
+          <Route path="/giveaway"       element={<PrivateRoute element={<GiveawayPage />}       allowedRoles={["user","admin"]} />} />
           <Route path="/analytics"      element={<PrivateRoute element={<AnalyticsPage />}      allowedRoles={["user","admin"]} />} />
           <Route path="/pin/update"     element={<PrivateRoute element={<UpdatePinPage />}      allowedRoles={["user","admin"]} />} />
 
           {/* ── Admin only ───────────────────────────────────── */}
-          <Route path="/admin"          element={<PrivateRoute element={<Admin />}              allowedRoles={["admin"]} />} />
-          <Route path="/admin/notifications" element={<PrivateRoute element={<NotificationCenter />} allowedRoles={["admin"]} />} />
-          <Route path="/admin/analytics" element={<PrivateRoute element={<AdminAnalytics />}    allowedRoles={["admin"]} />} />
-          <Route path="/admin/:model"   element={<PrivateRoute element={<ModelDetail />}        allowedRoles={["admin"]} />} />
+          {/* NOTE: specific /admin/* routes must come BEFORE /admin/:model */}
+          <Route path="/admin"               element={<PrivateRoute element={<Admin />}               allowedRoles={["admin"]} />} />
+          <Route path="/admin/notifications" element={<PrivateRoute element={<NotificationCenter />}  allowedRoles={["admin"]} />} />
+          <Route path="/admin/analytics"     element={<PrivateRoute element={<AdminAnalytics />}      allowedRoles={["admin"]} />} />
+          <Route path="/admin/giveaway"      element={<PrivateRoute element={<GiveawayManagement />}  allowedRoles={["admin"]} />} />
+          <Route path="/admin/:model"        element={<PrivateRoute element={<ModelDetail />}         allowedRoles={["admin"]} />} />
 
         </Routes>
       </Suspense>
