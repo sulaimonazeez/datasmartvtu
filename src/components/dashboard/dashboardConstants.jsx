@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  Wifi, Phone, Tv, Zap, GraduationCap, RefreshCw, History, Gift, BarChart3,
+  Wifi, Phone, Tv, Zap, GraduationCap, RefreshCw, History, Gift, BarChart3, Sparkles,
 } from "lucide-react";
 
 export const SERVICES = [
@@ -13,6 +13,7 @@ export const SERVICES = [
   { name: "History",     icon: <History size={20} />,       color: "bg-slate-50 text-slate-600",  nav: "/history" },
   { name: "Analytics",   icon: <BarChart3 size={20} />,     color: "bg-indigo-50 text-indigo-600",nav: "/analytics" },
   { name: "Referral",    icon: <Gift size={20} />,          color: "bg-pink-50 text-pink-600",    nav: "/refferal" },
+  { name: "Giveaway",   icon: <Sparkles size={20} />,      color: "bg-orange-50 text-orange-600", nav: "/giveaway" },
 ];
 
 export const BOTTOM_TABS = [

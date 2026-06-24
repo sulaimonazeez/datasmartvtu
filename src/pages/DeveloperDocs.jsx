@@ -1,386 +1,423 @@
 // ═══════════════════════════════════════════════════════════
-// PayStar — Developer Documentation (Newbie-Friendly)
-// Simple, clear, step-by-step. Anyone can follow this.
+// PayStar — Developer Documentation v2
+// Clean, accurate, newbie-friendly. Every detail matches the backend.
+// Key fix: serviceId is an OPAQUE CODE from GET /plans — never hardcoded.
 // ═══════════════════════════════════════════════════════════
-import React, { useState, useEffect, useCallback, Component } from "react";
+import React, { useState, useEffect, useCallback, useRef, Component } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   Copy, CheckCheck, ChevronRight, Zap, Shield, AlertCircle,
-  CheckCircle2, Clock, Key, ArrowRight, Wifi, Phone, Tv,
+  CheckCircle2, Clock, Key, Wifi, Phone, Tv,
   Wallet, BarChart3, Settings, RefreshCw, HelpCircle,
-  BookOpen, Terminal, Star, ArrowLeft, ChevronDown, Menu, X,
-  Info, AlertTriangle, ThumbsUp
+  BookOpen, Terminal, Star, ChevronDown, Menu, X,
+  Info, AlertTriangle, ThumbsUp, Globe, Bell, ArrowRight,
+  Layers, Code2, PlayCircle, Hash, Database, Lock
 } from "lucide-react";
 
-/* ── Error Boundary Guard ────────────────────────────────── */
+/* ── Error Boundary ─────────────────────────────────────── */
 class DocErrorBoundary extends Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false };
-  }
-  static getDerivedStateFromError(error) { return { hasError: true }; }
-  componentDidCatch(error, errorInfo) { console.error("Docs Error:", error, errorInfo); }
+  constructor(props) { super(props); this.state = { hasError: false }; }
+  static getDerivedStateFromError() { return { hasError: true }; }
+  componentDidCatch(e, i) { console.error("Docs Error:", e, i); }
   render() {
-    if (this.state.hasError) {
-      return (
-        <div style={{ padding: "40px", textAlign: "center", background: "#0A0F1E", color: "#fff", height: "100vh" }}>
-          <h2>Oops! Something went wrong loading the documentation.</h2>
-          <button onClick={() => window.location.reload()} style={{ marginTop: "20px", padding: "10px 20px", background: "#FF6B35", border: "none", color: "#fff", borderRadius: "8px", cursor: "pointer" }}>
-            Refresh Page
-          </button>
-        </div>
-      );
-    }
+    if (this.state.hasError) return (
+      <div style={{ padding: 40, textAlign: "center", background: "#080C18", color: "#fff", height: "100vh" }}>
+        <h2>Something went wrong loading the docs.</h2>
+        <button onClick={() => window.location.reload()}
+          style={{ marginTop: 20, padding: "10px 22px", background: "#FF6B35", border: "none", color: "#fff", borderRadius: 8, cursor: "pointer", fontWeight: 700 }}>
+          Reload
+        </button>
+      </div>
+    );
     return this.props.children;
   }
 }
 
-/* ── CSS ─────────────────────────────────────────────────── */
+/* ══════════════════════════════════════════════════════════
+   STYLES
+══════════════════════════════════════════════════════════ */
 const DS = `
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  --bg:      #0A0F1E;
-  --bg2:     #0F1629;
-  --bg3:     #141D35;
+  --bg:      #080C18;
+  --bg2:     #0C1120;
+  --bg3:     #10172A;
+  --bg4:     #141E30;
   --card:    #111827;
-  --line:    rgba(255,255,255,0.07);
-  --line2:   rgba(255,255,255,0.12);
+  --line:    rgba(255,255,255,0.06);
+  --line2:   rgba(255,255,255,0.10);
   --orange:  #FF6B35;
   --orange2: #FF8C5A;
-  --odim:    rgba(255,107,53,0.1);
+  --odim:    rgba(255,107,53,0.10);
+  --oborder: rgba(255,107,53,0.22);
   --green:   #22C55E;
-  --gdim:    rgba(34,197,94,0.1);
+  --gdim:    rgba(34,197,94,0.08);
+  --gborder: rgba(34,197,94,0.20);
   --blue:    #60A5FA;
-  --bdim:    rgba(96,165,250,0.1);
+  --bdim:    rgba(96,165,250,0.08);
+  --bborder: rgba(96,165,250,0.20);
   --yellow:  #FBBF24;
-  --ydim:    rgba(251,191,36,0.1);
-  --red:     #EF4444;
-  --rdim:    rgba(239,68,68,0.1);
+  --ydim:    rgba(251,191,36,0.08);
+  --yborder: rgba(251,191,36,0.20);
+  --red:     #F87171;
+  --rdim:    rgba(248,113,113,0.08);
+  --rborder: rgba(248,113,113,0.20);
+  --purple:  #A78BFA;
+  --pdim:    rgba(167,139,250,0.08);
   --text:    #E2E8F0;
   --text2:   #94A3B8;
-  --text3:   #475569;
-  --head:    'Plus Jakarta Sans', sans-serif;
+  --text3:   #4B5563;
+  --text4:   #374151;
+  --head:    'Inter', sans-serif;
   --mono:    'JetBrains Mono', monospace;
-  --r:       8px;
-  --r2:      14px;
-  --r3:      20px;
+  --r:       6px;
+  --r2:      12px;
+  --r3:      16px;
 }
 
-.dw * { box-sizing:border-box; margin:0; padding:0; }
-.dw a { color:var(--orange); text-decoration:none; }
-.dw a:hover { text-decoration:underline; }
-.dw button { font-family:var(--head); cursor:pointer; }
+.dw * { box-sizing: border-box; margin: 0; padding: 0; }
+.dw a { color: var(--orange); text-decoration: none; }
+.dw a:hover { text-decoration: underline; }
+.dw button { font-family: var(--head); cursor: pointer; }
+.dw { background: var(--bg); color: var(--text); font-family: var(--head); font-size: 15px; line-height: 1.7; min-height: 100vh; }
 
-.dw {
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--head);
-  font-size:15px;
-  line-height:1.7;
-  min-height:100vh;
-}
-
-/* NAV */
+/* ── NAV ── */
 .dw-nav {
-  position:sticky; top:0; z-index:100;
-  background:rgba(10,15,30,0.92);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--line);
-  padding:0 28px;
-  height:60px;
-  display:flex; align-items:center; justify-content:space-between;
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(8,12,24,0.95); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px; height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
 }
-.dw-logo { display:flex; align-items:center; gap:10px; font-family:var(--head); font-size:17px; font-weight:800; color:var(--text); }
-.dw-logo-mark { width:30px;height:30px;background:linear-gradient(135deg,var(--orange),#FF2E7E);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;font-weight:800; }
-.dw-logo span { color:var(--orange); }
-.dw-nav-right { display:flex; align-items:center; gap:8px; }
-.dw-nav-btn { padding:7px 14px; border-radius:var(--r); font-size:13px; font-weight:600; color:var(--text2); background:transparent; border:none; transition:all .15s; }
-.dw-nav-btn:hover { color:var(--text); background:rgba(255,255,255,.05); }
-.dw-cta { padding:8px 16px; background:var(--orange); color:#fff; border-radius:var(--r); font-size:13px; font-weight:700; border:none; transition:all .15s; }
-.dw-cta:hover { background:var(--orange2); }
-.dw-ham { display:none; background:none; border:none; color:var(--text2); }
-@media(max-width:860px){ .dw-ham{display:flex;} .dw-nav-right .dw-nav-btn{display:none;} }
+.dw-logo { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; color: var(--text); text-decoration: none !important; }
+.dw-logo-mark { width: 28px; height: 28px; background: linear-gradient(135deg, #FF6B35, #FF2E7E); border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; font-weight: 900; }
+.dw-logo span { color: var(--orange); }
+.dw-logo-tag { font-family: var(--mono); font-size: 10px; color: var(--text3); margin-left: 4px; }
+.dw-nav-links { display: flex; align-items: center; gap: 4px; }
+.dw-nav-btn { padding: 6px 12px; border-radius: var(--r); font-size: 13px; font-weight: 500; color: var(--text2); background: transparent; border: none; transition: all .15s; }
+.dw-nav-btn:hover { color: var(--text); background: rgba(255,255,255,.05); }
+.dw-nav-cta { padding: 7px 16px; background: var(--orange); color: #fff; border-radius: var(--r); font-size: 13px; font-weight: 700; border: none; transition: all .15s; }
+.dw-nav-cta:hover { background: var(--orange2); }
+.dw-ham { display: none; background: none; border: none; color: var(--text2); padding: 4px; }
+@media(max-width:880px) { .dw-ham { display: flex; } .dw-nav-links { display: none; } }
 
-/* LAYOUT */
-.dw-body { display:flex; min-height:calc(100vh - 60px); }
+/* ── HERO ── */
+.dw-hero {
+  padding: 56px 52px 48px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,107,53,.04) 0%, transparent 100%);
+}
+.dw-hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 4px 12px; border-radius: 20px;
+  background: var(--gdim); border: 1px solid var(--gborder);
+  font-size: 11.5px; font-weight: 600; color: var(--green);
+  margin-bottom: 20px; letter-spacing: 0.3px;
+}
+.dw-hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse-dot 2s ease-in-out infinite; }
+@keyframes pulse-dot { 0%,100% { opacity:1; } 50% { opacity:.4; } }
+.dw-h1 { font-size: 40px; font-weight: 900; color: var(--text); letter-spacing: -1px; line-height: 1.15; margin-bottom: 16px; }
+.dw-lead { font-size: 16px; color: var(--text2); line-height: 1.8; max-width: 600px; margin-bottom: 32px; }
+.dw-hero-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 680px; }
+.dw-hero-card { padding: 16px 18px; background: var(--bg3); border: 1px solid var(--line2); border-radius: var(--r2); }
+.dw-hero-card-icon { color: var(--orange); margin-bottom: 8px; }
+.dw-hero-card-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.dw-hero-card-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+@media(max-width:640px) { .dw-hero { padding: 32px 20px 28px; } .dw-h1 { font-size: 28px; } .dw-hero-cards { grid-template-columns: 1fr; } }
 
-/* SIDEBAR */
+/* ── LAYOUT ── */
+.dw-body { display: flex; min-height: calc(100vh - 58px); }
+
+/* ── SIDEBAR ── */
 .dw-sidebar {
-  width:248px; flex-shrink:0;
-  background:var(--bg2);
-  border-right:1px solid var(--line);
-  padding:20px 0 40px;
-  position:sticky; top:60px;
-  height:calc(100vh - 60px);
-  overflow-y:auto;
+  width: 240px; flex-shrink: 0;
+  background: var(--bg2); border-right: 1px solid var(--line);
+  padding: 20px 0 60px;
+  position: sticky; top: 58px;
+  height: calc(100vh - 58px); overflow-y: auto;
 }
-.dw-sidebar::-webkit-scrollbar { width:3px; }
-.dw-sidebar::-webkit-scrollbar-thumb { background:var(--line2); }
-.dw-sb-group { margin-bottom:8px; }
-.dw-sb-label {
-  font-size:10px; font-weight:700; color:var(--text3);
-  letter-spacing:1.2px; text-transform:uppercase;
-  padding:14px 20px 6px;
-}
+.dw-sidebar::-webkit-scrollbar { width: 3px; }
+.dw-sidebar::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 2px; }
+.dw-sb-group { margin-bottom: 4px; }
+.dw-sb-label { font-size: 10px; font-weight: 700; color: var(--text3); letter-spacing: 1.2px; text-transform: uppercase; padding: 16px 18px 6px; }
 .dw-sb-btn {
-  display:flex; align-items:center; gap:10px;
-  width:100%; padding:9px 20px;
-  background:none; border:none; border-left:2px solid transparent;
-  font-size:13.5px; font-weight:500; color:var(--text2);
-  text-align:left; transition:all .15s;
+  display: flex; align-items: center; gap: 9px;
+  width: 100%; padding: 8px 18px;
+  background: none; border: none; border-left: 2px solid transparent;
+  font-size: 13px; font-weight: 500; color: var(--text2);
+  text-align: left; transition: all .12s;
 }
-.dw-sb-btn:hover { color:var(--text); background:rgba(255,255,255,.03); }
-.dw-sb-btn.on { color:var(--orange); border-left-color:var(--orange); background:var(--odim); font-weight:600; }
-.dw-sb-divider { height:1px; background:var(--line); margin:10px 20px; }
+.dw-sb-btn:hover { color: var(--text); background: rgba(255,255,255,.03); }
+.dw-sb-btn.on { color: var(--orange); border-left-color: var(--orange); background: var(--odim); font-weight: 600; }
+.dw-sb-divider { height: 1px; background: var(--line); margin: 8px 0; }
+@media(max-width:880px) { .dw-sidebar { display: none; } }
 
-/* Mobile sidebar */
+/* ── MOBILE SIDEBAR ── */
 .dw-mob-sidebar {
-  position:fixed; inset:0 auto 0 0; width:260px; z-index:300;
-  background:var(--bg2); border-right:1px solid var(--line2);
-  padding:20px 0; transform:translateX(-100%);
-  transition:transform .25s; overflow-y:auto;
+  position: fixed; inset: 0 auto 0 0; width: 252px; z-index: 400;
+  background: var(--bg2); border-right: 1px solid var(--line2);
+  padding: 0 0 40px; transform: translateX(-100%);
+  transition: transform .22s; overflow-y: auto;
 }
-.dw-mob-sidebar.open { transform:translateX(0); }
-.dw-mob-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:299; }
-.dw-mob-overlay.open { display:block; }
+.dw-mob-sidebar.open { transform: translateX(0); }
+.dw-mob-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 399; }
+.dw-mob-overlay.open { display: block; }
+.dw-mob-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
 
-/* CONTENT */
-.dw-content {
-  flex:1; padding:48px 52px;
-  max-width:800px;
-  overflow-x:hidden;
+/* ── CONTENT ── */
+.dw-content { flex: 1; padding: 48px 52px 80px; max-width: 820px; overflow-x: hidden; }
+.dw-content::-webkit-scrollbar { width: 4px; }
+@media(max-width:880px) { .dw-content { padding: 28px 20px 60px; } }
+
+/* ── SECTION ── */
+.dw-section { margin-bottom: 72px; scroll-margin-top: 78px; }
+
+/* ── TYPOGRAPHY ── */
+.dw-h2 { font-size: 24px; font-weight: 800; color: var(--text); letter-spacing: -0.4px; margin-bottom: 10px; }
+.dw-h3 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; margin-top: 28px; }
+.dw-h4 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; margin-top: 20px; }
+.dw-p { color: var(--text2); margin-bottom: 14px; line-height: 1.8; font-size: 14.5px; }
+.ic { font-family: var(--mono); font-size: 12px; background: rgba(255,255,255,.07); border: 1px solid var(--line2); padding: 2px 6px; border-radius: 4px; color: var(--orange); }
+
+/* ── ENDPOINT BADGE ── */
+.dw-ep { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: var(--bg3); border: 1px solid var(--line2); border-radius: var(--r2); margin: 14px 0; font-family: var(--mono); font-size: 13px; }
+.dw-ep-method { font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 5px; }
+.dw-ep-method.get  { background: var(--bdim); color: var(--blue); border: 1px solid var(--bborder); }
+.dw-ep-method.post { background: var(--gdim); color: var(--green); border: 1px solid var(--gborder); }
+.dw-ep-method.put  { background: var(--ydim); color: var(--yellow); border: 1px solid var(--yborder); }
+.dw-ep-path { color: var(--text); flex: 1; }
+.dw-ep-base { color: var(--text3); }
+
+/* ── CODE BLOCK ── */
+.dw-code-wrap { position: relative; margin: 12px 0; border-radius: var(--r2); overflow: hidden; border: 1px solid var(--line2); }
+.dw-code-top { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: rgba(255,255,255,.025); border-bottom: 1px solid var(--line); }
+.dw-code-lang { font-family: var(--mono); font-size: 10.5px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; }
+.dw-copy-btn { display: flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 5px; background: rgba(255,255,255,.05); border: 1px solid var(--line2); font-family: var(--mono); font-size: 10.5px; color: var(--text2); transition: all .12s; }
+.dw-copy-btn:hover { background: rgba(255,255,255,.09); color: var(--text); }
+.dw-code-body { background: #060A14; padding: 18px 20px; font-family: var(--mono); font-size: 12.5px; line-height: 1.9; color: #C9D1D9; overflow-x: auto; white-space: pre; }
+.dw-code-body::-webkit-scrollbar { height: 4px; }
+.dw-code-body::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 2px; }
+
+/* ── LANG TABS ── */
+.dw-tab-bar { display: flex; gap: 0; background: rgba(255,255,255,.02); border-bottom: 1px solid var(--line); padding: 0 16px; }
+.dw-tab { padding: 8px 14px; font-family: var(--mono); font-size: 11px; font-weight: 600; background: transparent; border: none; color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; transition: all .12s; }
+.dw-tab.on { color: var(--orange); border-bottom-color: var(--orange); }
+
+/* ── PARAMS TABLE ── */
+.dw-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+.dw-table th { text-align: left; padding: 9px 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text3); border-bottom: 1px solid var(--line2); }
+.dw-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dw-table tr:last-child td { border-bottom: none; }
+.dw-table td:first-child { font-family: var(--mono); font-size: 12px; color: var(--orange); white-space: nowrap; }
+.dw-table td:nth-child(2) { font-family: var(--mono); font-size: 11px; color: var(--blue); }
+.dw-table td:nth-child(3) { font-size: 12px; color: var(--text3); font-weight: 700; }
+.dw-table td:nth-child(4) { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.dw-req-yes { color: var(--orange) !important; }
+.dw-req-no  { color: var(--text3) !important; }
+
+/* ── CALLOUT BOXES ── */
+.dw-box { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--r2); margin: 16px 0; font-size: 13.5px; line-height: 1.7; }
+.dw-box-icon { flex-shrink: 0; margin-top: 1px; }
+.dw-box.info   { background: var(--bdim); border: 1px solid var(--bborder); color: #93C5FD; }
+.dw-box.tip    { background: var(--gdim); border: 1px solid var(--gborder); color: #86EFAC; }
+.dw-box.warn   { background: var(--ydim); border: 1px solid var(--yborder); color: #FDE68A; }
+.dw-box.danger { background: var(--rdim); border: 1px solid var(--rborder); color: #FCA5A5; }
+
+/* ── STEPS ── */
+.dw-step { display: flex; gap: 14px; padding: 14px 16px; background: var(--bg3); border: 1px solid var(--line); border-radius: var(--r2); }
+.dw-step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--odim); border: 1px solid var(--oborder); color: var(--orange); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.dw-step-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.dw-steps { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+
+/* ── RESPONSE TABS ── */
+.dw-resp-wrap { border: 1px solid var(--line2); border-radius: var(--r2); overflow: hidden; margin: 14px 0; }
+.dw-resp-tabs { display: flex; background: var(--bg3); border-bottom: 1px solid var(--line); }
+.dw-resp-tab { padding: 8px 14px; font-size: 12px; font-weight: 600; background: none; border: none; color: var(--text3); cursor: pointer; transition: all .12s; border-bottom: 2px solid transparent; }
+.dw-resp-tab.on { color: var(--text); border-bottom-color: var(--text3); }
+
+/* ── ERROR TABLE ── */
+.dw-err-row { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+.dw-err-row:last-child { border-bottom: none; }
+.dw-err-code { font-family: var(--mono); font-size: 14px; font-weight: 700; min-width: 40px; margin-top: 1px; }
+.dw-err-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.dw-err-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ── FAQ ── */
+.dw-faq-item { border: 1px solid var(--line); border-radius: var(--r2); margin: 8px 0; overflow: hidden; }
+.dw-faq-q { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px 16px; background: none; border: none; text-align: left; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; transition: background .12s; gap: 12px; }
+.dw-faq-q:hover { background: rgba(255,255,255,.025); }
+.dw-faq-a { padding: 0 16px 14px; font-size: 13.5px; color: var(--text2); line-height: 1.8; }
+
+/* ── SERVICE ID EXPLORER ── */
+.dw-explorer { border: 1px solid var(--oborder); border-radius: var(--r3); overflow: hidden; margin: 16px 0; background: var(--bg3); }
+.dw-explorer-header { padding: 16px 20px; background: var(--odim); border-bottom: 1px solid var(--oborder); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.dw-explorer-title { font-size: 14px; font-weight: 700; color: var(--orange); display: flex; align-items: center; gap: 8px; }
+.dw-explorer-subtitle { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.dw-explorer-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.dw-explorer-select { padding: 6px 12px; background: var(--bg4); border: 1px solid var(--line2); border-radius: var(--r); font-size: 12.5px; color: var(--text); font-family: var(--head); cursor: pointer; }
+.dw-explorer-btn { padding: 6px 14px; background: var(--orange); color: #fff; border: none; border-radius: var(--r); font-size: 12.5px; font-weight: 700; font-family: var(--head); cursor: pointer; transition: background .12s; display: flex; align-items: center; gap: 6px; }
+.dw-explorer-btn:hover { background: var(--orange2); }
+.dw-explorer-btn:disabled { background: var(--text4); cursor: not-allowed; }
+.dw-explorer-body { padding: 16px 20px; }
+.dw-explorer-note { font-size: 12.5px; color: var(--text2); margin-bottom: 12px; line-height: 1.6; }
+.dw-explorer-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.dw-explorer-table th { text-align: left; padding: 7px 10px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text3); border-bottom: 1px solid var(--line2); }
+.dw-explorer-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.dw-explorer-table tr:last-child td { border-bottom: none; }
+.dw-explorer-table tr:hover td { background: rgba(255,255,255,.02); }
+.dw-sid { font-family: var(--mono); color: var(--orange); background: var(--odim); border: 1px solid var(--oborder); padding: 2px 7px; border-radius: 4px; font-size: 11.5px; cursor: pointer; transition: background .12s; }
+.dw-sid:hover { background: rgba(255,107,53,.18); }
+.dw-sid-copied { background: var(--gdim) !important; border-color: var(--gborder) !important; color: var(--green) !important; }
+.dw-explorer-empty { text-align: center; padding: 24px; color: var(--text3); font-size: 13px; }
+.dw-explorer-error { padding: 12px 16px; background: var(--rdim); border: 1px solid var(--rborder); border-radius: var(--r); font-size: 13px; color: var(--red); }
+.dw-network-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+.dw-network-MTN     { background: rgba(255,204,0,.12); color: #FACC15; }
+.dw-network-AIRTEL  { background: rgba(239,68,68,.12); color: #F87171; }
+.dw-network-GLO     { background: rgba(34,197,94,.12); color: #4ADE80; }
+.dw-network-9MOBILE { background: rgba(96,165,250,.12); color: var(--blue); }
+.dw-network-DSTV    { background: rgba(167,139,250,.12); color: var(--purple); }
+.dw-network-GOTV    { background: rgba(251,191,36,.12); color: var(--yellow); }
+.dw-network-STARTIMES { background: rgba(34,197,94,.12); color: #4ADE80; }
+.dw-price-tag { font-family: var(--mono); font-size: 12px; color: var(--green); }
+.dw-loading-dots::after { content: ''; animation: loading-dots 1.2s steps(4, end) infinite; }
+@keyframes loading-dots { 0%{content:''} 25%{content:'.'} 50%{content:'..'} 75%{content:'...'} 100%{content:''} }
+.dw-spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.2); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── WEBHOOK PAYLOAD ── */
+.dw-webhook-flow { display: flex; flex-direction: column; gap: 0; margin: 16px 0; }
+.dw-webhook-step { display: flex; gap: 14px; }
+.dw-webhook-line { display: flex; flex-direction: column; align-items: center; }
+.dw-webhook-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); border: 2px solid var(--bg3); flex-shrink: 0; margin-top: 5px; }
+.dw-webhook-bar { width: 2px; flex: 1; background: var(--line2); margin: 2px 0; }
+.dw-webhook-content { padding: 0 0 20px; flex: 1; }
+.dw-webhook-label { font-size: 12px; font-weight: 700; color: var(--orange); margin-bottom: 3px; }
+.dw-webhook-text { font-size: 13px; color: var(--text2); }
+
+/* ── FOOTER ── */
+.dw-footer { border-top: 1px solid var(--line); padding-top: 40px; margin-top: 8px; }
+.dw-footer-title { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.dw-footer-sub { font-size: 14px; color: var(--text2); margin-bottom: 24px; line-height: 1.7; }
+.dw-footer-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.dw-btn-primary { padding: 10px 22px; font-size: 14px; font-weight: 700; background: var(--orange); color: #fff; border: none; border-radius: var(--r); cursor: pointer; font-family: var(--head); transition: background .12s; }
+.dw-btn-primary:hover { background: var(--orange2); }
+.dw-btn-ghost { padding: 10px 22px; font-size: 14px; font-weight: 600; background: var(--bg3); color: var(--text); border: 1px solid var(--line2); border-radius: var(--r); cursor: pointer; font-family: var(--head); transition: all .12s; }
+.dw-btn-ghost:hover { background: var(--bg4); }
+.dw-footer-legal { font-size: 12px; color: var(--text3); margin-top: 28px; }
+.dw-footer-legal a { color: var(--text3); }
+.dw-footer-legal a:hover { color: var(--text2); text-decoration: none; }
+
+/* ── DIVIDER ── */
+.dw-divider { height: 1px; background: var(--line); margin: 32px 0; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px) {
+  .dw-ep { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .dw-table { font-size: 12px; }
+  .dw-table th, .dw-table td { padding: 7px 8px; }
 }
-.dw-content::-webkit-scrollbar { width:4px; }
-@media(max-width:860px){
-  .dw-sidebar { display:none; }
-  .dw-content { padding:28px 20px; }
-}
-
-/* SECTION */
-.dw-section { margin-bottom:64px; scroll-margin-top:80px; }
-.dw-anchor  { display:block; }
-
-/* TYPOGRAPHY */
-.dw-h1 { font-size:38px; font-weight:800; color:var(--text); letter-spacing:-0.5px; line-height:1.2; margin-bottom:16px; }
-.dw-h2 { font-size:26px; font-weight:800; color:var(--text); letter-spacing:-0.3px; margin-bottom:12px; margin-top:40px; }
-.dw-h3 { font-size:18px; font-weight:700; color:var(--text); margin-bottom:10px; margin-top:28px; }
-.dw-p  { color:var(--text2); margin-bottom:14px; line-height:1.8; font-size:15px; }
-.dw-lead { font-size:17px; color:var(--text2); line-height:1.8; margin-bottom:28px; }
-
-/* CODE */
-.dw-code-wrap { position:relative; margin:16px 0; border-radius:var(--r2); overflow:hidden; border:1px solid var(--line2); }
-.dw-code-top { display:flex; align-items:center; justify-content:space-between; padding:10px 16px; background:rgba(255,255,255,.03); border-bottom:1px solid var(--line); }
-.dw-code-lang { font-family:var(--mono); font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:1px; }
-.dw-copy-btn { display:flex; align-items:center; gap:5px; padding:4px 10px; border-radius:6px; background:rgba(255,255,255,.06); border:1px solid var(--line2); font-family:var(--mono); font-size:11px; color:var(--text2); transition:all .15s; }
-.dw-copy-btn:hover { background:rgba(255,255,255,.1); color:var(--text); }
-.dw-code-body {
-  background:#0D1117; padding:20px;
-  font-family:var(--mono); font-size:13px;
-  line-height:1.85; color:#C9D1D9;
-  overflow-x:auto; white-space:pre;
-}
-.dw-code-body::-webkit-scrollbar { height:4px; }
-.dw-code-body::-webkit-scrollbar-thumb { background:var(--line2); }
-
-/* Inline code */
-.ic { font-family:var(--mono); font-size:12.5px; background:rgba(255,255,255,.07); border:1px solid var(--line2); padding:2px 7px; border-radius:5px; color:var(--orange); }
-
-/* LANG TABS */
-.dw-tabs { display:flex; gap:4px; padding:12px 16px 0; background:rgba(255,255,255,.02); }
-.dw-tab { padding:6px 14px; border-radius:6px 6px 0 0; font-family:var(--mono); font-size:11px; font-weight:600; border:1px solid transparent; cursor:pointer; transition:all .15s; background:transparent; color:var(--text3); border-bottom:none; }
-.dw-tab.on { background:#0D1117; color:var(--orange); border-color:var(--line2); }
-
-/* CALLOUT */
-.dw-box { display:flex; gap:14px; padding:16px 18px; border-radius:var(--r2); margin:18px 0; font-size:14px; line-height:1.7; }
-.dw-box-info    { background:var(--bdim); border:1px solid rgba(96,165,250,.2); color:var(--blue); }
-.dw-box-tip     { background:var(--gdim); border:1px solid rgba(34,197,94,.2);  color:var(--green); }
-.dw-box-warn    { background:var(--ydim); border:1px solid rgba(251,191,36,.2); color:var(--yellow); }
-.dw-box-danger  { background:var(--rdim); border:1px solid rgba(239,68,68,.2);  color:var(--red); }
-.dw-box-icon    { flex-shrink:0; margin-top:2px; }
-
-/* ENDPOINT BADGE */
-.dw-ep { display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:var(--r); background:var(--bg3); border:1px solid var(--line2); font-family:var(--mono); font-size:13px; margin:10px 0 18px; }
-.dw-method { padding:3px 9px; border-radius:5px; font-size:11px; font-weight:700; letter-spacing:.4px; }
-.GET  { background:var(--gdim); color:var(--green); }
-.POST { background:var(--bdim); color:var(--blue); }
-.PUT  { background:var(--ydim); color:var(--yellow); }
-
-/* PARAM TABLE */
-.dw-table { width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; }
-.dw-table th { padding:10px 14px; font-size:10px; font-weight:700; color:var(--text3); text-transform:uppercase; letter-spacing:1px; text-align:left; border-bottom:1px solid var(--line2); background:var(--bg3); }
-.dw-table td { padding:12px 14px; border-bottom:1px solid var(--line); color:var(--text2); vertical-align:top; }
-.dw-table tbody tr:last-child td { border-bottom:none; }
-.dw-table tbody tr:hover td { background:rgba(255,255,255,.02); }
-.tag-req { padding:2px 7px; border-radius:4px; font-family:var(--mono); font-size:10px; font-weight:700; background:var(--rdim); color:var(--red); border:1px solid rgba(239,68,68,.2); }
-.tag-opt { padding:2px 7px; border-radius:4px; font-family:var(--mono); font-size:10px; font-weight:700; background:var(--bdim); color:var(--blue); border:1px solid rgba(96,165,250,.2); }
-
-/* RESPONSE TABS */
-.dw-resp { border:1px solid var(--line2); border-radius:var(--r2); overflow:hidden; margin:14px 0; }
-.dw-resp-tabs { display:flex; background:rgba(255,255,255,.03); border-bottom:1px solid var(--line); }
-.dw-resp-tab { padding:8px 16px; font-family:var(--mono); font-size:11px; border:none; background:transparent; color:var(--text3); cursor:pointer; font-weight:500; }
-.dw-resp-tab.on { color:var(--orange); background:var(--odim); }
-
-/* STEP */
-.dw-step { display:flex; gap:16px; margin-bottom:20px; }
-.dw-step-num { width:32px; height:32px; border-radius:50%; background:var(--odim); border:2px solid rgba(255,107,53,.35); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:13px; font-weight:700; color:var(--orange); flex-shrink:0; margin-top:2px; }
-.dw-step-body { flex:1; }
-.dw-step-title { font-weight:700; font-size:16px; color:var(--text); margin-bottom:6px; }
-
-/* HERO */
-.dw-hero { padding:64px 52px 48px; position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
-.dw-hero::before { content:''; position:absolute; top:-100px; left:-50px; width:600px; height:500px; background:radial-gradient(ellipse,rgba(255,107,53,.06) 0%,transparent 60%); pointer-events:none; }
-.dw-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:100px; background:var(--odim); border:1px solid rgba(255,107,53,.25); font-size:12px; font-weight:600; color:var(--orange); margin-bottom:22px; }
-.dw-dot { width:6px;height:6px;border-radius:50%;background:var(--orange);animation:dw-pulse 2s infinite; }
-@keyframes dw-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
-@media(max-width:860px) { .dw-hero { padding:40px 20px 32px; } .dw-h1 { font-size:26px; } }
-
-/* QUICK CARDS */
-.dw-quick { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:28px; }
-.dw-qcard { background:var(--bg3); border:1px solid var(--line); border-radius:var(--r2); padding:16px 18px; cursor:pointer; transition:all .18s; }
-.dw-qcard:hover { border-color:rgba(255,107,53,.3); background:rgba(255,107,53,.04); }
-.dw-qcard-icon { color:var(--orange); margin-bottom:8px; }
-.dw-qcard-title { font-size:13px; font-weight:700; color:var(--text); margin-bottom:4px; }
-.dw-qcard-desc  { font-size:12px; color:var(--text3); line-height:1.6; }
-@media(max-width:640px){ .dw-quick { grid-template-columns:1fr 1fr; } }
-
-/* STATUS BADGE */
-.st-success { padding:3px 9px; border-radius:4px; font-family:var(--mono); font-size:11px; font-weight:700; background:var(--gdim); color:var(--green); }
-.st-pending { padding:3px 9px; border-radius:4px; font-family:var(--mono); font-size:11px; font-weight:700; background:var(--ydim); color:var(--yellow); }
-.st-failed  { padding:3px 9px; border-radius:4px; font-family:var(--mono); font-size:11px; font-weight:700; background:var(--rdim); color:var(--red); }
-
-/* ERROR TABLE */
-.dw-errs { border:1px solid var(--line2); border-radius:var(--r2); overflow:hidden; margin-top:16px; }
-.dw-err-row { display:flex; gap:16px; padding:14px 18px; border-bottom:1px solid var(--line); align-items:flex-start; }
-.dw-err-row:last-child { border-bottom:none; }
-.dw-err-code { font-family:var(--mono); font-size:15px; font-weight:700; min-width:42px; }
-.dw-err-body p:first-child { font-weight:700; font-size:14px; margin-bottom:3px; }
-.dw-err-body p:last-child  { font-size:13px; color:var(--text3); line-height:1.6; }
-
-/* FAQ */
-.dw-faq-item { border:1px solid var(--line); border-radius:var(--r2); margin-bottom:8px; overflow:hidden; }
-.dw-faq-q { display:flex; justify-content:space-between; align-items:center; padding:16px 18px; cursor:pointer; font-weight:600; font-size:14px; background:var(--bg3); border:none; width:100%; text-align:left; color:var(--text); }
-.dw-faq-a { padding:0 18px; max-height:0; overflow:hidden; transition:max-height .3s, padding .3s; }
-.dw-faq-a.open { max-height:400px; padding:16px 18px; }
-
-/* SCROLL */
-.dw * { scrollbar-width:thin; scrollbar-color:var(--line2) transparent; }
 `;
 
-/* ── Copy button with error catch ─────────────────────────── */
-function Cp({ text }) {
-  const [ok, setOk] = useState(false);
-  const go = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setOk(true); setTimeout(() => setOk(false), 2000);
-    } catch (err) {
-      console.error("Clipboard failed", err);
-      alert("Failed to copy to clipboard.");
-    }
+/* ══════════════════════════════════════════════════════════
+   SMALL UTILITY COMPONENTS
+══════════════════════════════════════════════════════════ */
+function CopyBtn({ text, label = "Copy" }) {
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard.writeText(text).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
   return (
-    <button className="dw-copy-btn" onClick={go}>
-      {ok ? <><CheckCheck size={12} color="#22C55E"/> Copied!</> : <><Copy size={12}/> Copy</>}
+    <button className="dw-copy-btn" onClick={copy}>
+      {copied ? <CheckCheck size={11} /> : <Copy size={11} />}
+      {copied ? "Copied!" : label}
     </button>
   );
 }
 
-/* ── Code block ──────────────────────────────────────────── */
 function Code({ lang = "javascript", label, code }) {
   return (
     <div className="dw-code-wrap">
       <div className="dw-code-top">
         <span className="dw-code-lang">{label || lang}</span>
-        <Cp text={code}/>
+        <CopyBtn text={code} />
       </div>
-      <div className="dw-code-body">{code}</div>
+      <pre className="dw-code-body">{code}</pre>
     </div>
   );
 }
 
-/* ── Multi-language code block ───────────────────────────── */
 function LangCode({ tabs }) {
-  const [i, setI] = useState(0);
+  const [active, setActive] = useState(0);
   return (
     <div className="dw-code-wrap">
-      <div className="dw-tabs">
-        {tabs.map((t, idx) => (
-          <button key={t.lang} className={`dw-tab ${i===idx?"on":""}`} onClick={() => setI(idx)}>{t.lang}</button>
+      <div className="dw-tab-bar">
+        {tabs.map((t, i) => (
+          <button key={i} className={`dw-tab ${active === i ? "on" : ""}`} onClick={() => setActive(i)}>
+            {t.lang}
+          </button>
         ))}
       </div>
-      <div className="dw-code-top" style={{borderTop:"none", background:"transparent"}}>
-        <span/>
-        <Cp text={tabs[i].code}/>
+      <div className="dw-code-top" style={{ borderTop: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0 }}>
+        <span className="dw-code-lang">{tabs[active].lang}</span>
+        <CopyBtn text={tabs[active].code} />
       </div>
-      <div className="dw-code-body">{tabs[i].code}</div>
+      <pre className="dw-code-body">{tabs[active].code}</pre>
     </div>
   );
 }
 
-/* ── Callout box ─────────────────────────────────────────── */
-function Box({ type="info", children }) {
-  const cfg = {
-    info:   { cls:"dw-box-info",   icon:<Info size={16}/> },
-    tip:    { cls:"dw-box-tip",    icon:<ThumbsUp size={16}/> },
-    warn:   { cls:"dw-box-warn",   icon:<AlertTriangle size={16}/> },
-    danger: { cls:"dw-box-danger", icon:<AlertCircle size={16}/> },
-  };
-  const c = cfg[type];
-  return (
-    <div className={`dw-box ${c.cls}`}>
-      <div className="dw-box-icon">{c.icon}</div>
-      <div>{children}</div>
-    </div>
-  );
-}
-
-/* ── Endpoint header ─────────────────────────────────────── */
-function Ep({ method, path, desc }) {
-  return (
-    <div>
-      <div className="dw-ep">
-        <span className={`dw-method ${method}`}>{method}</span>
-        <span style={{fontFamily:"var(--mono)", color:"#E2E8F0"}}>/api{path}</span>
-      </div>
-      {desc && <p className="dw-p">{desc}</p>}
-    </div>
-  );
-}
-
-/* ── Response tabs ───────────────────────────────────────── */
 function RespTabs({ tabs }) {
-  const [i, setI] = useState(0);
+  const [active, setActive] = useState(0);
   return (
-    <div className="dw-resp">
+    <div className="dw-resp-wrap">
       <div className="dw-resp-tabs">
-        {tabs.map((t,idx) => (
-          <button key={t.label} className={`dw-resp-tab ${i===idx?"on":""}`} onClick={() => setI(idx)}>{t.label}</button>
+        {tabs.map((t, i) => (
+          <button key={i} className={`dw-resp-tab ${active === i ? "on" : ""}`} onClick={() => setActive(i)}>
+            {t.label}
+          </button>
         ))}
       </div>
-      <div className="dw-code-top" style={{borderTop:"none"}}>
-        <span style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--text3)"}}>json</span>
-        <Cp text={tabs[i].code}/>
-      </div>
-      <div className="dw-code-body">{tabs[i].code}</div>
+      <pre className="dw-code-body" style={{ borderRadius: 0 }}>{tabs[active].code}</pre>
     </div>
   );
 }
 
-/* ── Param table ─────────────────────────────────────────── */
+function Ep({ method, path }) {
+  const m = method.toLowerCase();
+  return (
+    <div className="dw-ep">
+      <span className={`dw-ep-method ${m}`}>{method}</span>
+      <span className="dw-ep-path">
+        <span className="dw-ep-base">https://paystar.com.ng/api</span>
+        {path}
+      </span>
+      <CopyBtn text={`https://paystar.com.ng/api${path}`} label="Copy URL" />
+    </div>
+  );
+}
+
 function Params({ rows }) {
   return (
     <table className="dw-table">
-      <thead><tr><th>Field</th><th>Type</th><th>Required?</th><th>What it means</th></tr></thead>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Type</th>
+          <th>Required</th>
+          <th>Description</th>
+        </tr>
+      </thead>
       <tbody>
         {rows.map(r => (
           <tr key={r.name}>
-            <td><code className="ic">{r.name}</code></td>
-            <td style={{fontFamily:"var(--mono)",fontSize:12,color:"var(--blue)"}}>{r.type}</td>
-            <td><span className={r.req?"tag-req":"tag-opt"}>{r.req?"Yes":"No"}</span></td>
-            <td style={{fontSize:13.5,color:"var(--text2)"}}>{r.desc}</td>
+            <td>{r.name}</td>
+            <td>{r.type}</td>
+            <td className={r.req ? "dw-req-yes" : "dw-req-no"}>{r.req ? "Yes" : "No"}</td>
+            <td>{r.desc}</td>
           </tr>
         ))}
       </tbody>
@@ -388,90 +425,235 @@ function Params({ rows }) {
   );
 }
 
-/* ── FAQ item ────────────────────────────────────────────── */
+function Box({ type = "info", children }) {
+  const icons = { info: <Info size={15} />, tip: <CheckCircle2 size={15} />, warn: <AlertTriangle size={15} />, danger: <AlertCircle size={15} /> };
+  return (
+    <div className={`dw-box ${type}`}>
+      <span className="dw-box-icon">{icons[type]}</span>
+      <div>{children}</div>
+    </div>
+  );
+}
+
 function FAQ({ q, children }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="dw-faq-item">
-      <button className="dw-faq-q" onClick={() => setOpen(!open)}>
-        {q}
-        <ChevronDown size={16} style={{transform:open?"rotate(180deg)":"none",transition:"transform .25s",flexShrink:0}}/>
+      <button className="dw-faq-q" onClick={() => setOpen(o => !o)}>
+        <span>{q}</span>
+        <ChevronDown size={15} style={{ flexShrink: 0, transition: "transform .2s", transform: open ? "rotate(180deg)" : "none" }} />
       </button>
-      <div className={`dw-faq-a ${open?"open":""}`}>
-        <p style={{fontSize:14,color:"var(--text2)",lineHeight:1.8}}>{children}</p>
+      {open && <div className="dw-faq-a">{children}</div>}
+    </div>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════
+   LIVE SERVICE ID EXPLORER
+   Hits GET /api/reseller/v1/plans (public, no auth needed for
+   docs display — adjust if your route is auth-gated)
+══════════════════════════════════════════════════════════ */
+function ServiceIdExplorer() {
+  const [type, setType] = useState("data");
+  const [network, setNetwork] = useState("");
+  const [plans, setPlans] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [fetched, setFetched] = useState(false);
+  const [copiedId, setCopiedId] = useState(null);
+
+  const BASE = typeof window !== "undefined"
+    ? (import.meta?.env?.VITE_API_URL || "")
+    : "";
+
+  const fetchPlans = async () => {
+    setLoading(true);
+    setError(null);
+    setPlans([]);
+    try {
+      const params = new URLSearchParams({ type });
+      if (type === "data" && network) params.set("network", network);
+      // Use the public plans endpoint (no auth). If your setup requires auth,
+      // this falls back gracefully with a clear error message.
+      const res = await fetch(`${BASE}/api/reseller/v1/plans?${params}`);
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.success) {
+        setPlans(json.data || []);
+        setFetched(true);
+      } else {
+        setError(json.message || `Error ${res.status}. Make sure you are logged in to the reseller dashboard, or this endpoint may require authentication.`);
+      }
+    } catch (e) {
+      setError("Network error — make sure the PayStar backend is running and accessible.");
+    }
+    setLoading(false);
+  };
+
+  const copyId = (id) => {
+    navigator.clipboard.writeText(id).catch(() => {});
+    setCopiedId(id);
+    setTimeout(() => setCopiedId(null), 1500);
+  };
+
+  const networkClass = (n) => {
+    if (!n) return "";
+    const key = String(n).toUpperCase().replace(/\s/g, "");
+    return `dw-network-${key}`;
+  };
+
+  return (
+    <div className="dw-explorer">
+      <div className="dw-explorer-header">
+        <div>
+          <div className="dw-explorer-title"><Hash size={15} /> Live serviceId Explorer</div>
+          <div className="dw-explorer-subtitle">Fetch real serviceId codes from your PayStar account</div>
+        </div>
+        <div className="dw-explorer-controls">
+          <select className="dw-explorer-select" value={type} onChange={e => { setType(e.target.value); setNetwork(""); setPlans([]); setFetched(false); }}>
+            <option value="data">Data plans</option>
+            <option value="cable">Cable TV plans</option>
+          </select>
+          {type === "data" && (
+            <select className="dw-explorer-select" value={network} onChange={e => setNetwork(e.target.value)}>
+              <option value="">All networks</option>
+              <option value="MTN">MTN</option>
+              <option value="Airtel">Airtel</option>
+              <option value="Glo">Glo</option>
+              <option value="9mobile">9mobile</option>
+            </select>
+          )}
+          <button className="dw-explorer-btn" onClick={fetchPlans} disabled={loading}>
+            {loading ? <span className="dw-spinner" /> : <PlayCircle size={13} />}
+            {loading ? "Loading" : "Fetch Plans"}
+          </button>
+        </div>
+      </div>
+      <div className="dw-explorer-body">
+        <p className="dw-explorer-note">
+          Click any <strong>serviceId</strong> to copy it. Use the copied value directly in your <code className="ic">POST /v1/data</code> or <code className="ic">POST /v1/cable</code> request body.{" "}
+          <strong>Never hardcode a serviceId</strong> — always fetch fresh from this endpoint because IDs change when plans are updated.
+        </p>
+
+        {error && <div className="dw-explorer-error">⚠️ {error}</div>}
+
+        {!fetched && !loading && !error && (
+          <div className="dw-explorer-empty">
+            <Database size={24} style={{ color: "var(--text3)", marginBottom: 8 }} /><br />
+            Click <strong>Fetch Plans</strong> to load live serviceIds from your account
+          </div>
+        )}
+
+        {fetched && !error && plans.length === 0 && (
+          <div className="dw-explorer-empty">No plans found for these filters.</div>
+        )}
+
+        {plans.length > 0 && (
+          <div style={{ overflowX: "auto" }}>
+            <table className="dw-explorer-table">
+              <thead>
+                <tr>
+                  <th>serviceId (click to copy)</th>
+                  {type === "data" && <th>Network</th>}
+                  {type === "cable" && <th>Provider</th>}
+                  <th>{type === "data" ? "Plan" : "Package"}</th>
+                  {type === "data" && <th>Validity</th>}
+                  <th>Your Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {plans.map((p, i) => (
+                  <tr key={i}>
+                    <td>
+                      <span
+                        className={`dw-sid ${copiedId === p.serviceID ? "dw-sid-copied" : ""}`}
+                        onClick={() => copyId(p.serviceID)}
+                        title="Click to copy">
+                        {copiedId === p.serviceID ? "✓ Copied!" : p.serviceID}
+                      </span>
+                    </td>
+                    {type === "data" && (
+                      <td><span className={`dw-network-badge ${networkClass(p.network)}`}>{p.network}</span></td>
+                    )}
+                    {type === "cable" && (
+                      <td><span className={`dw-network-badge ${networkClass(p.provider)}`}>{p.provider}</span></td>
+                    )}
+                    <td style={{ color: "var(--text)", fontSize: 12 }}>{type === "data" ? p.dataPlan : p.planName}</td>
+                    {type === "data" && <td style={{ color: "var(--text3)", fontSize: 12 }}>{p.validity || "—"}</td>}
+                    <td><span className="dw-price-tag">₦{Number(p.resellerPrice).toFixed(2)}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style={{ fontSize: 11.5, color: "var(--text3)", marginTop: 10 }}>
+              {plans.length} plan{plans.length !== 1 ? "s" : ""} returned · Prices include your configured markup
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
 /* ══════════════════════════════════════════════════════════
-   ALL CODE SNIPPETS
+   CODE SNIPPETS
 ══════════════════════════════════════════════════════════ */
 const C = {
+signJS: `const crypto = require("crypto");
 
-signJS:
-`// ─── Step 1: Copy this function into your project ───────────
-// This is the ONLY complex part. Copy it once, use it forever.
+const API_KEY    = process.env.PAYSTAR_API_KEY;    // psk_...
+const API_SECRET = process.env.PAYSTAR_API_SECRET; // pss_...
 
-const crypto = require("crypto"); // built into Node.js — no install needed
-
-function signRequest(apiKey, apiSecret, bodyObject) {
-  // Every request needs a timestamp (seconds, not milliseconds)
-  const timestamp = Math.floor(Date.now() / 1000).toString();
-
-  // Turn the request body into a string and hash it
-  const bodyString = JSON.stringify(bodyObject || {});
-  const bodyHash   = crypto.createHash("sha256").update(bodyString).digest("hex");
-
-  // Build the signing string:  "yourKey:timestamp:bodyHash"
-  const payload    = apiKey + ":" + timestamp + ":" + bodyHash;
-
-  // Hash your secret (we store it hashed for security)
-  const secretHash = crypto.createHash("sha256").update(apiSecret).digest("hex");
-
-  // Create the final signature
+/**
+ * signRequest — call this before every POST/PUT/GET request.
+ *
+ * How it works (plain English):
+ *  1. Hash the request body so no one can tamper with it in transit.
+ *  2. Build a string: apiKey + ":" + timestamp + ":" + bodyHash
+ *  3. Hash your secret (we store it hashed, so you sign with the hash).
+ *  4. HMAC that string using your hashed secret as the key.
+ *
+ * ⚠️  Important: The secret is sha256-hashed before use as the HMAC key.
+ *     This is intentional and different from most APIs — don't skip step 3.
+ */
+function signRequest(body = {}) {
+  const timestamp  = Math.floor(Date.now() / 1000).toString(); // seconds, not ms
+  const bodyHash   = crypto.createHash("sha256").update(JSON.stringify(body)).digest("hex");
+  const payload    = \`\${API_KEY}:\${timestamp}:\${bodyHash}\`;
+  const secretHash = crypto.createHash("sha256").update(API_SECRET).digest("hex"); // step 3
   const signature  = crypto.createHmac("sha256", secretHash).update(payload).digest("hex");
 
-  // Return headers to add to your request
   return {
-    "Content-Type":          "application/json",
-    "x-api-key":             apiKey,
-    "x-timestamp":           timestamp,
-    "x-paystar-signature":   signature,
+    "Content-Type":         "application/json",
+    "x-api-key":            API_KEY,
+    "x-timestamp":          timestamp,
+    "x-paystar-signature":  signature,
   };
 }
 
-// ─── That's it! Here's how you use it: ─────────────────────
-const API_KEY    = "psk_your_api_key_here";
-const API_SECRET = "pss_your_secret_here";
-
-async function callPayStar(path, body) {
-  const headers = signRequest(API_KEY, API_SECRET, body || {});
-  const res = await fetch("https://paystar.com.ng/api" + path, {
-    method: body ? "POST" : "GET",
-    headers: headers,
-    body:    body ? JSON.stringify(body) : undefined,
+// ── Helper: make any signed API call ─────────────────────
+async function callPayStar(path, method = "GET", body = null) {
+  const payload = body || {};
+  const res = await fetch(\`https://paystar.com.ng/api/reseller/v1\${path}\`, {
+    method,
+    headers: signRequest(payload),
+    body: method === "GET" ? undefined : JSON.stringify(payload),
   });
   return res.json();
 }`,
 
-signPy:
-`# ─── Step 1: Copy this function into your project ──────────
-# Requires: pip install requests
-import hashlib, hmac, json, time, requests
+signPy: `import hashlib, hmac, time, json
+import requests
 
-API_KEY    = "psk_your_api_key_here"
-API_SECRET = "pss_your_secret_here"
-BASE_URL   = "https://paystar.com.ng/api"
+API_KEY    = os.environ["PAYSTAR_API_KEY"]    # psk_...
+API_SECRET = os.environ["PAYSTAR_API_SECRET"] # pss_...
 
-def sign_request(body_dict=None):
-    """Returns the headers needed for any PayStar API call."""
-    body_dict   = body_dict or {}
+def sign_request(body: dict = {}) -> dict:
+    """Returns the three headers needed for every PayStar request."""
     timestamp   = str(int(time.time()))
-    body_str    = json.dumps(body_dict, separators=(',', ':'))
+    body_str    = json.dumps(body, separators=(",", ":"))  # compact JSON, same as JS
     body_hash   = hashlib.sha256(body_str.encode()).hexdigest()
     payload     = f"{API_KEY}:{timestamp}:{body_hash}"
-    secret_hash = hashlib.sha256(API_SECRET.encode()).hexdigest()
+    secret_hash = hashlib.sha256(API_SECRET.encode()).hexdigest()   # hash first!
     signature   = hmac.new(secret_hash.encode(), payload.encode(), hashlib.sha256).hexdigest()
     return {
         "Content-Type":        "application/json",
@@ -480,133 +662,182 @@ def sign_request(body_dict=None):
         "x-paystar-signature": signature,
     }
 
-def call_paystar(path, body=None):
-    """Make a signed request to PayStar. body=None for GET requests."""
-    headers = sign_request(body)
-    if body:
-        return requests.post(BASE_URL + path, json=body, headers=headers).json()
-    return requests.get(BASE_URL + path, headers=headers).json()`,
+def call_paystar(path: str, method: str = "GET", body: dict = None) -> dict:
+    url     = f"https://paystar.com.ng/api/reseller/v1{path}"
+    payload = body or {}
+    resp    = requests.request(method, url, headers=sign_request(payload),
+                               json=payload if method != "GET" else None)
+    return resp.json()`,
 
-signPHP:
-`<?php
-// ─── Step 1: Copy this function into your project ──────────
-define('API_KEY',    'psk_your_api_key_here');
-define('API_SECRET', 'pss_your_secret_here');
-define('BASE_URL',   'https://paystar.com.ng/api');
+signPHP: `<?php
+function signRequest(array $body = []): array {
+    $apiKey    = getenv("PAYSTAR_API_KEY");
+    $apiSecret = getenv("PAYSTAR_API_SECRET");
+    $timestamp = (string) time();
 
-function sign_request(array $body = []): array {
-    $timestamp   = (string) time();
-    $body_str    = json_encode($body, JSON_UNESCAPED_SLASHES);
-    $body_hash   = hash('sha256', $body_str);
-    $payload     = API_KEY . ':' . $timestamp . ':' . $body_hash;
-    $secret_hash = hash('sha256', API_SECRET);
-    $signature   = hash_hmac('sha256', $payload, $secret_hash);
+    // Compact JSON — must match what you actually send in the body
+    $bodyStr    = json_encode($body, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    $bodyHash   = hash("sha256", $bodyStr);
+    $payload    = "{$apiKey}:{$timestamp}:{$bodyHash}";
+    $secretHash = hash("sha256", $apiSecret); // hash the secret first!
+    $signature  = hash_hmac("sha256", $payload, $secretHash);
+
     return [
-        'Content-Type: application/json',
-        'x-api-key: '             . API_KEY,
-        'x-timestamp: '           . $timestamp,
-        'x-paystar-signature: '   . $signature,
+        "Content-Type"         => "application/json",
+        "x-api-key"            => $apiKey,
+        "x-timestamp"          => $timestamp,
+        "x-paystar-signature"  => $signature,
     ];
 }
 
-function call_paystar(string $path, array $body = null) {
-    $ch = curl_init(BASE_URL . $path);
-    $headers = sign_request($body ?? []);
+function callPayStar(string $path, string $method = "GET", array $body = []): array {
+    $url     = "https://paystar.com.ng/api/reseller/v1{$path}";
+    $headers = signRequest($body);
+
+    $ch = curl_init($url);
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_HTTPHEADER     => $headers,
-        CURLOPT_POST           => $body !== null,
-        CURLOPT_POSTFIELDS     => $body ? json_encode($body) : null,
+        CURLOPT_CUSTOMREQUEST  => $method,
+        CURLOPT_HTTPHEADER     => array_map(
+            fn($k, $v) => "$k: $v", array_keys($headers), $headers
+        ),
+        CURLOPT_POSTFIELDS => $method !== "GET" ? json_encode($body) : null,
     ]);
-    return json_decode(curl_exec($ch), true);
-}
-?>`,
+    $result = json_decode(curl_exec($ch), true);
+    curl_close($ch);
+    return $result;
+}`,
 
-balanceCode:
-`// Check your wallet balance — no request body needed for GET
-const data = await callPayStar("/reseller/v1/balance");
-console.log("Balance: ₦" + data.data.balance);
-// Output: Balance: ₦15000.00`,
+balanceCode: `// Check your wallet balance before making purchases
+const balance = await callPayStar("/balance");
 
-balanceResp:
-`{
+console.log("Balance:", balance.data.balance);    // e.g. 15230.50
+console.log("Profit:", balance.data.totalProfit); // total profit earned
+console.log("Currency:", balance.data.currency);  // NGN`,
+
+balanceResp: `{
   "success": true,
   "data": {
-    "balance":     15000.00,   // your spendable wallet balance in Naira
-    "totalProfit": 3200.00,    // total profit you've earned all time
-    "currency":    "NGN"
+    "balance":      15230.50,   // your current wallet balance in Naira
+    "totalProfit":  4210.00,    // cumulative profit across all transactions
+    "currency":     "NGN"
   }
 }`,
 
-plansCode:
-`// Get all MTN data plans (with YOUR reseller price shown)
-const data = await callPayStar("/reseller/v1/plans?type=data&network=MTN");
+plansCode: `// ── Step 1: Fetch available plans ───────────────────────────
+// Always call this FIRST. The serviceId values in the response
+// are what you use when buying — do NOT hardcode them.
 
-// Each plan shows what YOU charge your customers
-data.data.forEach(plan => {
-  console.log(plan.dataPlan, "→ ₦" + plan.resellerPrice);
-});
-// Output:
-// 1GB → ₦250.00
-// 2GB → ₦480.00
-// 5GB → ₦1150.00`,
+// Get all MTN data plans
+const mtnPlans = await callPayStar("/plans?type=data&network=MTN");
 
-plansResp:
-`{
+// Get all data plans (all networks)
+const allPlans = await callPayStar("/plans?type=data");
+
+// Get cable TV plans (DSTV, GOtv, Startimes)
+const cablePlans = await callPayStar("/plans?type=cable");
+
+console.log(mtnPlans.data);
+// [
+//   {
+//     "serviceID":     "207",             // ← this is the serviceId you use when buying
+//     "network":       "MTN",
+//     "dataPlan":      "500MB - 30 Days",
+//     "baseCost":      97,
+//     "resellerPrice": 117,               // what you charge your customer (includes your markup)
+//     "currency":      "NGN"
+//   },
+//   { "serviceID": "208", "network": "MTN", "dataPlan": "1GB - 30 Days", ... },
+//   ...
+// ]
+
+// ── Step 2: Let your customer pick a plan ────────────────────
+const chosen = mtnPlans.data.find(p => p.dataPlan.includes("1GB"));
+console.log("Customer selected:", chosen.dataPlan, "— serviceId:", chosen.serviceID);
+// → "Customer selected: 1GB - 30 Days — serviceId: 208"`,
+
+plansResp: `// Data plans response
+{
   "success": true,
-  "count": 24,
+  "count":   8,
   "data": [
     {
-      "serviceID":     "MTN-1GB-30",    // ← use this in buyData
+      "serviceID":     "207",           // ← opaque code, not a human-readable slug
       "network":       "MTN",
-      "dataPlan":      "1GB",
+      "dataPlan":      "500MB - 30 Days",
       "validity":      "30 Days",
-      "baseCost":      230.00,          // what PayStar charges you
-      "resellerPrice": 250.00,          // what you charge your customer
+      "baseCost":      97,              // PayStar's cost to you
+      "resellerPrice": 117,             // your selling price (base + markup)
+      "currency":      "NGN"
+    },
+    {
+      "serviceID":     "208",
+      "network":       "MTN",
+      "dataPlan":      "1GB - 30 Days",
+      "validity":      "30 Days",
+      "baseCost":      199,
+      "resellerPrice": 219,
+      "currency":      "NGN"
+    }
+  ]
+}
+
+// Cable plans response
+{
+  "success": true,
+  "count":   12,
+  "data": [
+    {
+      "serviceID":     "DSTV-COMPACT-MONTHLY",
+      "provider":      "DSTV",
+      "planName":      "DStv Compact",
+      "baseCost":      9000,
+      "resellerPrice": 9100,
       "currency":      "NGN"
     }
   ]
 }`,
 
-buyDataCode:
-`// ─── Buy 1GB of MTN data for a customer ────────────────────
-// IMPORTANT: idempotencyKey must be unique per request.
-// Use any unique string — uuid, order ID, timestamp+random, etc.
-// If your request fails mid-way, retry with the SAME key — safe!
+buyDataCode: `// ── Buy data for a customer ─────────────────────────────────
+const { randomUUID } = require("crypto"); // built-in to Node.js — no install needed
 
-const { randomUUID } = require("crypto"); // built into Node.js
+// STEP 1: Get fresh plans (never hardcode a serviceId)
+const plans = await callPayStar("/plans?type=data&network=MTN");
+const plan  = plans.data.find(p => p.dataPlan.includes("1GB")); // let your customer choose
 
+if (!plan) throw new Error("No matching plan found — fetch plans and retry");
+
+// STEP 2: Buy it
 const body = {
-  serviceId:      "MTN-1GB-30",      // from GET /plans
+  serviceId:      plan.serviceID,     // ← from GET /plans, not hardcoded
   phoneNumber:    "08012345678",      // your customer's number
-  idempotencyKey: randomUUID(),       // unique key — prevents double charge
+  idempotencyKey: randomUUID(),       // unique per purchase attempt (see note below)
 };
 
-const result = await callPayStar("/reseller/v1/data", body);
+const result = await callPayStar("/data", "POST", body);
 
-if (result.status === "SUCCESS") {
-  console.log("✅ Data sent! Reference:", result.reference);
+if (result.success && result.status === "SUCCESS") {
+  console.log("✅ Data sent! Ref:", result.reference);
 } else if (result.status === "PENDING") {
-  console.log("⏳ Processing... check back in 60 seconds");
+  console.log("⏳ Still processing. Ref:", result.reference, "— check back in ~60s");
 } else {
   console.log("❌ Failed:", result.message);
-  // Wallet was automatically refunded — nothing lost
+  // Your wallet was automatically refunded — no money lost
 }`,
 
-buyDataResp:
-`// ✅ Success (HTTP 200)
+buyDataResp: `// ✅ SUCCESS — data delivered (HTTP 200)
 {
   "success":           true,
   "status":            "SUCCESS",
   "message":           "Data bundle sent successfully",
-  "reference":         "RS-DAT-1746123456-A1B2C",
+  "reference":         "RS-DAT-1746123456-A1B2C",  // store this for records
   "providerReference": "INL-9876543"
 }`,
 
-buyDataPending:
-`// ⏳ Still Processing (HTTP 202)
-// This means the provider received the request but hasn't confirmed yet.
-// Poll GET /transactions with the reference in ~60 seconds.
+buyDataPending: `// ⏳ PENDING — provider is still processing (HTTP 202)
+// DO NOT retry with a new request. The transaction is live.
+// Poll GET /transactions?serviceType=data in ~60 seconds,
+// or listen for a webhook event (see Webhooks section).
 {
   "success":   true,
   "status":    "PENDING",
@@ -614,63 +845,63 @@ buyDataPending:
   "reference": "RS-DAT-1746123456-A1B2C"
 }`,
 
-buyDataFailed:
-`// ❌ Failed (HTTP 400)
-// Wallet is AUTOMATICALLY REFUNDED. Your customer was not charged.
+buyDataFailed: `// ❌ FAILED — did not go through (HTTP 400/500)
+// 💸 Your wallet is AUTOMATICALLY REFUNDED within seconds.
+// Your customer was not charged.
 {
   "success": false,
   "status":  "FAILED",
-  "message": "Number not active on this network"
+  "message": "Number not active on this network",
+  "error":   { "code": "BAD_REQUEST" }
 }`,
 
-buyAirtimeCode:
-`const body = {
-  network:        "mtn",          // mtn | airtel | glo | 9mobile  (lowercase)
-  phoneNumber:    "08012345678",  // your customer's number
-  amount:         500,            // amount in Naira (min ₦50, max ₦50,000)
-  idempotencyKey: randomUUID(),
-};
+buyAirtimeCode: `// Airtime — no serviceId needed, just network name + amount
+const { randomUUID } = require("crypto");
 
-const result = await callPayStar("/reseller/v1/airtime", body);
-console.log(result.status); // "SUCCESS"`,
-
-buyCableCode:
-`// Step 1: Get available cable plans
-const plans = await callPayStar("/reseller/v1/plans?type=cable");
-// plans.data contains DSTV, GOtv, Startimes options
-
-// Step 2: Subscribe
 const body = {
-  serviceID:      "DSTV-COMPACT",  // serviceID from step 1
-  cardNumber:     "1234567890",    // customer's IUC/smart card number (numbers only)
+  network:        "mtn",         // mtn | airtel | glo | 9mobile  (must be lowercase)
+  phoneNumber:    "08012345678",
+  amount:         500,           // Naira — minimum ₦50, maximum ₦50,000
   idempotencyKey: randomUUID(),
 };
 
-const result = await callPayStar("/reseller/v1/cable", body);
+const result = await callPayStar("/airtime", "POST", body);
 console.log(result.status); // "SUCCESS"`,
 
-txCode:
-`// Get your last 20 transactions
-const data = await callPayStar("/reseller/v1/transactions?page=1&limit=20");
+buyCableCode: `// ── Subscribe to a cable TV plan ───────────────────────────
+const { randomUUID } = require("crypto");
 
-// Filter by status
-const failed = await callPayStar("/reseller/v1/transactions?status=failed");
+// STEP 1: Get cable plans
+const plans = await callPayStar("/plans?type=cable");
+const plan  = plans.data.find(p => p.planName.includes("DStv Compact"));
 
-// Filter by service type
-const dataOnly = await callPayStar("/reseller/v1/transactions?serviceType=data");`,
+// STEP 2: Subscribe
+const body = {
+  serviceID:      plan.serviceID,   // from GET /plans?type=cable
+  cardNumber:     "1234567890",     // customer's IUC / smart card number (digits only)
+  idempotencyKey: randomUUID(),
+};
 
-txResp:
-`{
+const result = await callPayStar("/cable", "POST", body);
+console.log(result.status); // "SUCCESS"`,
+
+txCode: `// Transaction history — paginated, filterable
+const all     = await callPayStar("/transactions?page=1&limit=20");
+const failed  = await callPayStar("/transactions?status=failed");
+const dataOnly = await callPayStar("/transactions?serviceType=data");
+const combined = await callPayStar("/transactions?status=success&serviceType=data&page=2");`,
+
+txResp: `{
   "success": true,
   "data": [
     {
-      "serviceType":      "data",
-      "recipient":        "08012345678",
-      "amountCharged":    250.00,        // what you charged
-      "profit":           20.00,         // your profit on this transaction
-      "status":           "success",
-      "reference":        "RS-DAT-1746...",
-      "createdAt":        "2025-05-01T10:23:45.000Z"
+      "serviceType":   "data",
+      "recipient":     "08012345678",
+      "amountCharged": 219.00,       // what you charged your customer
+      "profit":        20.00,        // your profit on this transaction
+      "status":        "success",
+      "reference":     "RS-DAT-1746...",
+      "createdAt":     "2025-05-01T10:23:45.000Z"
     }
   ],
   "pagination": {
@@ -678,111 +909,200 @@ txResp:
   }
 }`,
 
-pricingCode:
-`// Set how much profit you make on each service type.
-// Price your customer pays = base cost + your markup.
+dashCode: `// Dashboard summary — wallet, last-30-day stats, recent transactions
+const dash = await callPayStar("/dashboard");
+
+console.log(dash.data.account.walletBalance);          // current balance
+console.log(dash.data.last30Days.totalVolume);         // revenue last 30 days
+console.log(dash.data.last30Days.totalProfit);         // profit last 30 days
+console.log(dash.data.last30Days.transactionCount);    // number of transactions
+console.log(dash.data.recentTransactions);             // last 10 transactions`,
+
+pricingCode: `// Set your markup — how much profit you make per service
+// Formula: customer pays = baseCost + flatMarkup + (baseCost × percentMarkup / 100)
 //
-// Example: Data base cost is ₦230
-//   flatMarkup: 20  → you charge ₦250  (profit: ₦20)
-//   percentMarkup: 5 → you charge ₦241.50 (profit: ₦11.50)
+// Example with flatMarkup only:
+//   baseCost ₦199 + flatMarkup ₦20 = customer pays ₦219 → you profit ₦20
+//
+// Example with percentMarkup only:
+//   baseCost ₦199 + 5% = customer pays ₦208.95 → you profit ₦9.95
 
 const body = {
   rules: [
-    { serviceType: "data",        flatMarkup: 20,  percentMarkup: 0 },
-    { serviceType: "airtime",     flatMarkup: 0,   percentMarkup: 2 },
-    { serviceType: "cable",       flatMarkup: 100, percentMarkup: 0 },
-    { serviceType: "electricity", flatMarkup: 50,  percentMarkup: 0 },
+    { serviceType: "data",    flatMarkup: 20,  percentMarkup: 0 },   // ₦20 flat per data tx
+    { serviceType: "airtime", flatMarkup: 0,   percentMarkup: 2 },   // 2% on airtime
+    { serviceType: "cable",   flatMarkup: 100, percentMarkup: 0 },   // ₦100 flat on cable
   ],
 };
 
-const result = await callPayStar("/reseller/v1/pricing", body);
-// result.success === true`,
+const result = await callPayStar("/pricing", "PUT", body);
+// Rules are upserted: sending one rule leaves other service types unchanged.`,
 
-rotateCode:
-`// Rotate your API key — use this if you think your key was exposed.
-// Your OLD key stays working for 10 minutes so in-flight requests don't fail.
-// After rotation, update your app with the new credentials immediately.
+rotateCode: `// Rotate API key — do this if your credentials were accidentally exposed
+// (e.g. pushed to GitHub, sent in an email by mistake)
+//
+// Your OLD key remains valid for 10 minutes after rotation
+// so in-flight requests don't fail while you deploy the new key.
 
-const result = await callPayStar("/reseller/auth/rotate-key", {});
-console.log("New key:", result.credentials.apiKey);
-console.log("New secret:", result.credentials.apiSecret);
-// ⚠️ Save these right now — the secret is only shown once!`,
+const result = await callPayStar("/auth/rotate-key", "POST");
+// ⚠️ Save the new credentials immediately — the secret is shown ONCE
+const newKey    = result.credentials?.apiKey;
+const newSecret = result.credentials?.apiSecret;
+console.log("New key:", newKey, "— update your .env file now!");`,
 
-fullExample:
-`// ─── Complete working example: buy data for a customer ──────
+webhookCode: `// ── Receiving a webhook ─────────────────────────────────────
+// PayStar POSTs to your URL when a PENDING transaction resolves.
+// You must verify the HMAC signature to reject forged requests.
+
 const crypto = require("crypto");
+const express = require("express");
+const app = express();
 
-const API_KEY    = process.env.PAYSTAR_API_KEY;
-const API_SECRET = process.env.PAYSTAR_API_SECRET;
+// ⚠️ Must use raw body for signature verification
+app.use("/webhook/paystar", express.raw({ type: "application/json" }));
 
-function signRequest(body) {
-  const timestamp  = Math.floor(Date.now() / 1000).toString();
-  const bodyHash   = crypto.createHash("sha256").update(JSON.stringify(body || {})).digest("hex");
-  const payload    = \`\${API_KEY}:\${timestamp}:\${bodyHash}\`;
-  const secretHash = crypto.createHash("sha256").update(API_SECRET).digest("hex");
-  const signature  = crypto.createHmac("sha256", secretHash).update(payload).digest("hex");
-  return {
-    "Content-Type": "application/json",
-    "x-api-key": API_KEY, "x-timestamp": timestamp, "x-paystar-signature": signature,
-  };
-}
+app.post("/webhook/paystar", (req, res) => {
+  const rawBody    = req.body;               // Buffer
+  const incomingSig = req.headers["x-paystar-signature"];
+  const timestamp  = req.headers["x-timestamp"];
+  const secret     = process.env.PAYSTAR_WEBHOOK_SECRET;
 
-async function buyDataForCustomer(phoneNumber, planServiceId) {
-  const body = {
-    serviceId:      planServiceId,
-    phoneNumber:    phoneNumber,
-    idempotencyKey: crypto.randomUUID(),
-  };
+  // 1. Verify timestamp (replay protection — same 5-min window)
+  if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) {
+    return res.status(400).send("Timestamp too old");
+  }
 
-  const res  = await fetch("https://paystar.com.ng/api/reseller/v1/data", {
-    method: "POST",
-    headers: signRequest(body),
-    body: JSON.stringify(body),
-  });
+  // 2. Verify signature
+  const secretHash = crypto.createHash("sha256").update(secret).digest("hex");
+  const bodyHash   = crypto.createHash("sha256").update(rawBody).digest("hex");
+  const payload    = \`\${timestamp}:\${bodyHash}\`;
+  const expected   = crypto.createHmac("sha256", secretHash).update(payload).digest("hex");
 
-  const data = await res.json();
+  if (!crypto.timingSafeEqual(Buffer.from(incomingSig, "hex"), Buffer.from(expected, "hex"))) {
+    return res.status(401).send("Invalid signature");
+  }
 
-  switch (data.status) {
-    case "SUCCESS":
-      return { ok: true,  message: "Data sent! ✅", ref: data.reference };
-    case "PENDING":
-      return { ok: true,  message: "Processing... check back in 60s ⏳", ref: data.reference };
-    default:
-      return { ok: false, message: data.message || "Failed ❌" };
+  // 3. Parse + handle the event
+  const event = JSON.parse(rawBody.toString());
+  if (event.event === "transaction.updated") {
+    const { reference, status, amountCharged } = event.data;
+    if (status === "SUCCESS") {
+      console.log("Transaction", reference, "confirmed! ₦", amountCharged, "charged.");
+      // Update your order/delivery record here
+    } else if (status === "FAILED") {
+      console.log("Transaction", reference, "failed — wallet was refunded.");
+      // Mark order as failed in your system
+    }
+  }
+
+  // 4. Always respond 200 quickly (PayStar retries non-200 responses)
+  res.status(200).json({ received: true });
+});`,
+
+webhookPayload: `// What PayStar sends to your webhook URL
+{
+  "event": "transaction.updated",
+  "data": {
+    "reference":         "RS-DAT-1746123456-A1B2C",  // matches what you got when buying
+    "status":            "SUCCESS",                    // or "FAILED"
+    "providerReference": "INL-9876543",
+    "amountCharged":     219.00                        // Naira charged to your wallet
   }
 }
 
-// Usage
-const result = await buyDataForCustomer("08012345678", "MTN-1GB-30");
-console.log(result.message);`,
+// PayStar webhook headers (verify these)
+// x-timestamp:          1746000300
+// x-paystar-signature:  a1b2c3d4...  (HMAC-SHA256 over body)`,
+
+fullExample: `// ── Complete working example ────────────────────────────────
+const crypto  = require("crypto");
+const { randomUUID } = require("crypto");
+
+const API_KEY    = process.env.PAYSTAR_API_KEY;
+const API_SECRET = process.env.PAYSTAR_API_SECRET;
+const BASE       = "https://paystar.com.ng/api/reseller/v1";
+
+// Sign any request
+function sign(body = {}) {
+  const ts   = Math.floor(Date.now() / 1000).toString();
+  const bh   = crypto.createHash("sha256").update(JSON.stringify(body)).digest("hex");
+  const pl   = \`\${API_KEY}:\${ts}:\${bh}\`;
+  const sk   = crypto.createHash("sha256").update(API_SECRET).digest("hex");
+  const sig  = crypto.createHmac("sha256", sk).update(pl).digest("hex");
+  return { "Content-Type": "application/json", "x-api-key": API_KEY, "x-timestamp": ts, "x-paystar-signature": sig };
+}
+
+// Generic API caller
+async function api(path, method = "GET", body = null) {
+  const payload = body || {};
+  const r = await fetch(\`\${BASE}\${path}\`, {
+    method,
+    headers: sign(payload),
+    body: method === "GET" ? undefined : JSON.stringify(payload),
+  });
+  return r.json();
+}
+
+// Main: check balance, pick a plan, buy data
+(async () => {
+  // 1. Check balance
+  const { data: wallet } = await api("/balance");
+  console.log("Wallet balance: ₦" + wallet.balance);
+
+  // 2. Get available plans
+  const { data: plans } = await api("/plans?type=data&network=MTN");
+  const plan = plans.find(p => p.dataPlan.includes("1GB"));
+  if (!plan) return console.log("No 1GB MTN plan available right now");
+  console.log("Buying:", plan.dataPlan, "for ₦" + plan.resellerPrice, "| serviceId:", plan.serviceID);
+
+  // 3. Buy (wallet must have enough balance)
+  const result = await api("/data", "POST", {
+    serviceId:      plan.serviceID, // always from GET /plans — never hardcoded
+    phoneNumber:    "08012345678",
+    idempotencyKey: randomUUID(),   // unique per attempt
+  });
+
+  switch (result.status) {
+    case "SUCCESS": console.log("✅ Done! Ref:", result.reference); break;
+    case "PENDING": console.log("⏳ Processing. Ref:", result.reference); break;
+    default:        console.log("❌ Failed:", result.message);
+  }
+})();`,
 };
 
 /* ══════════════════════════════════════════════════════════
-   SIDEBAR NAVIGATION
+   NAVIGATION
 ══════════════════════════════════════════════════════════ */
 const NAV = [
-  { section: "Start Here", items: [
-    { id:"intro",       label:"What is this API?",   icon:<BookOpen size={14}/> },
-    { id:"get-keys",    label:"Get your API keys",   icon:<Key size={14}/> },
-    { id:"quickstart",  label:"Make your first call",icon:<Zap size={14}/> },
+  { section: "Getting Started", items: [
+    { id: "intro",       label: "What is this API?",    icon: <BookOpen size={13}/> },
+    { id: "get-keys",    label: "Get your API keys",    icon: <Key size={13}/> },
+    { id: "quickstart",  label: "Quick start",          icon: <Zap size={13}/> },
   ]},
-  { section: "Signing (Important!)", items: [
-    { id:"signing",     label:"How signing works",   icon:<Shield size={14}/> },
-    { id:"sign-code",   label:"Signing code",        icon:<Terminal size={14}/> },
+  { section: "Authentication", items: [
+    { id: "signing",     label: "How signing works",    icon: <Shield size={13}/> },
+    { id: "sign-code",   label: "Signing code",         icon: <Terminal size={13}/> },
   ]},
   { section: "API Endpoints", items: [
-    { id:"balance",     label:"Check balance",       icon:<Wallet size={14}/> },
-    { id:"plans",       label:"Get plans",           icon:<BarChart3 size={14}/> },
-    { id:"buy-data",    label:"Buy data",            icon:<Wifi size={14}/> },
-    { id:"buy-airtime", label:"Buy airtime",         icon:<Phone size={14}/> },
-    { id:"buy-cable",   label:"Buy cable TV",        icon:<Tv size={14}/> },
-    { id:"transactions",label:"Transaction history", icon:<Clock size={14}/> },
-    { id:"pricing",     label:"Set your prices",     icon:<Settings size={14}/> },
-    { id:"rotate",      label:"Rotate API key",      icon:<RefreshCw size={14}/> },
+    { id: "balance",     label: "Check balance",        icon: <Wallet size={13}/> },
+    { id: "service-ids", label: "serviceId explained",  icon: <Hash size={13}/> },
+    { id: "plans",       label: "Get plans",            icon: <BarChart3 size={13}/> },
+    { id: "buy-data",    label: "Buy data",             icon: <Wifi size={13}/> },
+    { id: "buy-airtime", label: "Buy airtime",          icon: <Phone size={13}/> },
+    { id: "buy-cable",   label: "Buy cable TV",         icon: <Tv size={13}/> },
+    { id: "transactions",label: "Transaction history",  icon: <Clock size={13}/> },
+    { id: "dashboard",   label: "Dashboard summary",    icon: <Layers size={13}/> },
+    { id: "pricing",     label: "Set your prices",      icon: <Settings size={13}/> },
+    { id: "rotate",      label: "Rotate API key",       icon: <RefreshCw size={13}/> },
+  ]},
+  { section: "Advanced", items: [
+    { id: "webhooks",    label: "Webhooks",             icon: <Bell size={13}/> },
+    { id: "idempotency", label: "Idempotency",          icon: <Shield size={13}/> },
   ]},
   { section: "Reference", items: [
-    { id:"errors",      label:"Error codes",         icon:<AlertCircle size={14}/> },
-    { id:"faq",         label:"FAQ",                 icon:<HelpCircle size={14}/> },
+    { id: "errors",      label: "Error codes",          icon: <AlertCircle size={13}/> },
+    { id: "rate-limits", label: "Rate limits",          icon: <Clock size={13}/> },
+    { id: "faq",         label: "FAQ",                  icon: <HelpCircle size={13}/> },
   ]},
 ];
 
@@ -795,7 +1115,7 @@ function DeveloperDocsContent() {
 
   const scrollTo = useCallback((id) => {
     const el = document.getElementById(id);
-    if (el) { el.scrollIntoView({ behavior:"smooth", block:"start" }); setActive(id); setMobOpen(false); }
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); setActive(id); setMobOpen(false); }
   }, []);
 
   useEffect(() => {
@@ -806,7 +1126,7 @@ function DeveloperDocsContent() {
         if (el && el.getBoundingClientRect().top <= 100) { setActive(id); break; }
       }
     };
-    window.addEventListener("scroll", handler, { passive:true });
+    window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
@@ -816,11 +1136,11 @@ function DeveloperDocsContent() {
         <div key={g.section} className="dw-sb-group">
           <p className="dw-sb-label">{g.section}</p>
           {g.items.map(item => (
-            <button key={item.id} className={`dw-sb-btn ${active===item.id?"on":""}`} onClick={() => scrollTo(item.id)}>
+            <button key={item.id} className={`dw-sb-btn ${active === item.id ? "on" : ""}`} onClick={() => scrollTo(item.id)}>
               {item.icon} {item.label}
             </button>
           ))}
-          <div className="dw-sb-divider"/>
+          <div className="dw-sb-divider" />
         </div>
       ))}
     </>
@@ -829,73 +1149,58 @@ function DeveloperDocsContent() {
   return (
     <div className="dw">
       <style>{DS}</style>
-
-      {/* SEO */}
       <Helmet>
         <title>PayStar Developer API Docs — Easy VTU API for Nigeria</title>
-        <meta name="description" content="Simple, beginner-friendly guide to integrating the PayStar VTU API. Buy data, airtime and cable TV for Nigerian customers. Step-by-step code examples in JavaScript, Python and PHP." />
-        <meta name="keywords" content="PayStar API, VTU API Nigeria, buy data API, airtime API Nigeria, reseller API docs, Nigeria fintech API, data bundle API integration" />
+        <meta name="description" content="Step-by-step documentation for the PayStar Reseller API. Buy data, airtime and cable TV for Nigerian customers. Working code examples in JavaScript, Python and PHP." />
         <link rel="canonical" href="https://paystar.com.ng/developers" />
-        <meta property="og:title"       content="PayStar Developer API — Nigeria VTU"/>
-        <meta property="og:description" content="Easy-to-follow API docs with working code examples. Integrate VTU services in under 30 minutes."/>
-        <meta property="og:url"         content="https://paystar.com.ng/developers"/>
-        <meta property="og:type"        content="website"/>
-        <meta name="twitter:card"       content="summary_large_image"/>
-        <script type="application/ld+json">{JSON.stringify({
-          "@context":"https://schema.org","@type":"TechArticle",
-          "headline":"PayStar VTU API Documentation",
-          "description":"Developer guide for the PayStar Reseller API — buy data, airtime and cable TV for Nigerian subscribers.",
-          "url":"https://paystar.com.ng/developers",
-          "author":{"@type":"Organization","name":"PayStar","url":"https://paystar.com.ng"},
-          "publisher":{"@type":"Organization","name":"PayStar","url":"https://paystar.com.ng"},
-        })}</script>
       </Helmet>
 
-      {/* ── Navbar ── */}
+      {/* ── Nav ── */}
       <header className="dw-nav">
-        <div style={{display:"flex",alignItems:"center",gap:12}}>
-          <button className="dw-ham" onClick={() => setMobOpen(true)}><Menu size={20}/></button>
-          <Link to="/" className="dw-logo" style={{textDecoration:"none"}}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <button className="dw-ham" onClick={() => setMobOpen(true)}><Menu size={19} /></button>
+          <Link to="/" className="dw-logo">
             <div className="dw-logo-mark">P</div>
             Pay<span>Star</span>
-            <span style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--text3)",marginLeft:6}}>/ docs</span>
+            <span className="dw-logo-tag">/ docs</span>
           </Link>
         </div>
-        <div className="dw-nav-right">
+        <div className="dw-nav-links">
           <button className="dw-nav-btn" onClick={() => scrollTo("quickstart")}>Quick Start</button>
+          <button className="dw-nav-btn" onClick={() => scrollTo("service-ids")}>serviceIds</button>
           <button className="dw-nav-btn" onClick={() => scrollTo("errors")}>Errors</button>
-          <Link to="/reseller/dashboard"><button className="dw-cta">Get API Access →</button></Link>
+          <Link to="/reseller/dashboard"><button className="dw-nav-cta">Dashboard →</button></Link>
         </div>
       </header>
 
-      {/* Mobile sidebar */}
-      <div className={`dw-mob-overlay ${mobOpen?"open":""}`} onClick={() => setMobOpen(false)}/>
-      <nav className={`dw-mob-sidebar ${mobOpen?"open":""}`}>
-        <div style={{padding:"16px 20px 12px",display:"flex",justifyContent:"space-between",alignItems:"center",borderBottom:"1px solid var(--line)"}}>
-          <span style={{fontWeight:700,fontSize:14}}>Navigation</span>
-          <button onClick={() => setMobOpen(false)} style={{background:"none",border:"none",color:"var(--text2)",display:"flex"}}><X size={18}/></button>
+      {/* ── Mobile sidebar ── */}
+      <div className={`dw-mob-overlay ${mobOpen ? "open" : ""}`} onClick={() => setMobOpen(false)} />
+      <nav className={`dw-mob-sidebar ${mobOpen ? "open" : ""}`}>
+        <div className="dw-mob-header">
+          <span style={{ fontWeight: 700, fontSize: 14 }}>Documentation</span>
+          <button onClick={() => setMobOpen(false)} style={{ background: "none", border: "none", color: "var(--text2)", display: "flex" }}><X size={17} /></button>
         </div>
-        <SidebarContent/>
+        <SidebarContent />
       </nav>
 
       {/* ── Hero ── */}
       <div className="dw-hero">
-        <div className="dw-badge"><div className="dw-dot"/> API v1 · Live</div>
-        <h1 className="dw-h1">PayStar Reseller API<br/><span style={{color:"var(--orange)"}}>Documentation</span></h1>
+        <div className="dw-hero-badge"><div className="dw-hero-dot" /> API v1 · Live</div>
+        <h1 className="dw-h1">PayStar Reseller API<br /><span style={{ color: "var(--orange)" }}>Documentation</span></h1>
         <p className="dw-lead">
-          Everything you need to start selling data, airtime and cable TV to your customers.
-          Works with JavaScript, Python, PHP — or any language that can make HTTP requests.
+          Everything you need to sell data, airtime and cable TV from your own app.
+          Works with any language that can make HTTP requests.
         </p>
-        <div className="dw-quick">
+        <div className="dw-hero-cards">
           {[
-            { icon:<Zap size={18}/>,       title:"5-minute setup",     desc:"Working code in your app within minutes." },
-            { icon:<Shield size={18}/>,    title:"Secure by default",  desc:"HMAC signing keeps your account safe." },
-            { icon:<ThumbsUp size={18}/>,  title:"Newbie friendly",    desc:"Plain English explanations throughout." },
+            { icon: <Zap size={16} />, title: "5-minute setup", desc: "Working code examples for every endpoint." },
+            { icon: <Hash size={16} />, title: "Live serviceId explorer", desc: "Fetch real plan codes from your account." },
+            { icon: <ThumbsUp size={16} />, title: "Newbie-friendly", desc: "Plain English everywhere, no jargon." },
           ].map(c => (
-            <div key={c.title} className="dw-qcard">
-              <div className="dw-qcard-icon">{c.icon}</div>
-              <p className="dw-qcard-title">{c.title}</p>
-              <p className="dw-qcard-desc">{c.desc}</p>
+            <div key={c.title} className="dw-hero-card">
+              <div className="dw-hero-card-icon">{c.icon}</div>
+              <div className="dw-hero-card-title">{c.title}</div>
+              <div className="dw-hero-card-desc">{c.desc}</div>
             </div>
           ))}
         </div>
@@ -903,447 +1208,507 @@ function DeveloperDocsContent() {
 
       {/* ── Layout ── */}
       <div className="dw-body">
-        <nav className="dw-sidebar"><SidebarContent/></nav>
+        <nav className="dw-sidebar"><SidebarContent /></nav>
 
         <main className="dw-content">
 
-          {/* ════════════════════════════════════════════════
-              INTRO
-          ════════════════════════════════════════════════ */}
+          {/* ═══ INTRO ═══ */}
           <div className="dw-section" id="intro">
             <h2 className="dw-h2">What is this API?</h2>
             <p className="dw-p">
-              The PayStar Reseller API lets you build apps that buy <strong>data bundles</strong>, <strong>airtime</strong>, and <strong>cable TV subscriptions</strong> for Nigerian phone numbers — automatically, from your code.
+              The PayStar Reseller API lets you build applications that buy <strong>data bundles</strong>, <strong>airtime</strong>, and <strong>cable TV subscriptions</strong> for Nigerian phone numbers — automatically, from your code.
             </p>
             <p className="dw-p">
-              Think of it this way: you fund your PayStar wallet, then your app calls our API to buy services for your customers. PayStar handles everything with the network providers behind the scenes.
+              Fund your PayStar wallet, then call our API to deliver services to your customers. PayStar handles everything with the network providers behind the scenes.
             </p>
-
-            <h3 className="dw-h3">What can I build with it?</h3>
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,margin:"12px 0"}}>
+            <h3 className="dw-h3">What can I build?</h3>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, margin: "10px 0" }}>
               {[
                 "A VTU website where customers buy data online",
-                "A WhatsApp bot that auto-tops up airtime",
-                "Automated data subscription for employees",
+                "A WhatsApp or Telegram bot for airtime top-ups",
+                "Automated data for employees or students",
                 "A mobile app that resells data bundles",
-                "A Telegram bot for instant VTU purchases",
-                "A web dashboard for your sub-resellers",
+                "A web dashboard for sub-resellers",
+                "Bulk data purchases via scheduled scripts",
               ].map(t => (
-                <div key={t} style={{display:"flex",gap:10,padding:"12px 14px",background:"var(--bg3)",borderRadius:"var(--r)",border:"1px solid var(--line)",fontSize:13,color:"var(--text2)"}}>
-                  <CheckCircle2 size={15} color="var(--green)" style={{flexShrink:0,marginTop:2}}/> {t}
+                <div key={t} style={{ display: "flex", gap: 9, padding: "11px 13px", background: "var(--bg3)", borderRadius: "var(--r)", border: "1px solid var(--line)", fontSize: 13, color: "var(--text2)", lineHeight: 1.5 }}>
+                  <CheckCircle2 size={14} color="var(--green)" style={{ flexShrink: 0, marginTop: 1 }} /> {t}
                 </div>
               ))}
             </div>
-
-            <h3 className="dw-h3">How does it work? (Simple version)</h3>
-            <div style={{display:"flex",flexDirection:"column",gap:12,margin:"12px 0"}}>
+            <h3 className="dw-h3">How does it work?</h3>
+            <div className="dw-steps">
               {[
-                { n:"1", t:"You fund your wallet", d:"Add money to your PayStar reseller wallet using your dashboard." },
-                { n:"2", t:"Your code calls the API", d:"Send a signed HTTP request with the service details (phone number, plan, etc.)" },
-                { n:"3", t:"We process it", d:"PayStar charges your wallet and sends the data/airtime to your customer instantly." },
-                { n:"4", t:"You get a response", d:"Your code receives SUCCESS, PENDING, or FAILED so you know what to tell your customer." },
+                { n: "1", t: "Fund your wallet", d: "Transfer money to your PayStar virtual account from your reseller dashboard." },
+                { n: "2", t: "Your code calls the API", d: "Send a signed HTTP request with the service details (phone, plan, etc.)." },
+                { n: "3", t: "PayStar processes it", d: "We charge your wallet and deliver the data/airtime to your customer instantly." },
+                { n: "4", t: "You get a response", d: 'Your code sees "SUCCESS", "PENDING", or "FAILED" and tells your customer what happened.' },
               ].map(s => (
                 <div key={s.n} className="dw-step">
                   <div className="dw-step-num">{s.n}</div>
-                  <div className="dw-step-body">
-                    <p className="dw-step-title">{s.t}</p>
-                    <p style={{fontSize:14,color:"var(--text2)"}}>{s.d}</p>
+                  <div>
+                    <div className="dw-step-title">{s.t}</div>
+                    <p style={{ fontSize: 13.5, color: "var(--text2)" }}>{s.d}</p>
                   </div>
                 </div>
               ))}
             </div>
-
             <Box type="info">
-              <strong>Base URL:</strong> All API calls start with{" "}
-              <code className="ic">https://paystar.com.ng/api</code>.
-              For example, to check your balance you call{" "}
-              <code className="ic">https://paystar.com.ng/api/reseller/v1/balance</code>.
+              <strong>Base URL:</strong> <code className="ic">https://paystar.com.ng/api/reseller/v1</code><br />
+              All reseller API endpoints start with this prefix.
             </Box>
           </div>
 
-          {/* ════════════════════════════════════════════════
-              GET KEYS
-          ════════════════════════════════════════════════ */}
+          {/* ═══ GET KEYS ═══ */}
           <div className="dw-section" id="get-keys">
             <h2 className="dw-h2">Get your API keys</h2>
             <p className="dw-p">
-              Unlike most APIs, you <strong>cannot self-register</strong> for API keys on this platform. This is intentional — it protects the network and ensures quality. Here's how to get access:
+              API credentials are issued through your reseller account. Register on the reseller portal, wait for admin approval, then retrieve your key from the dashboard.
             </p>
-            <div style={{display:"flex",flexDirection:"column",gap:12,margin:"16px 0"}}>
+            <div className="dw-steps">
               {[
-                { n:"1", t:"Contact PayStar",         d:'Email support@paystar.com.ng or WhatsApp us. Tell us about your business and what you want to build.' },
-                { n:"2", t:"Get provisioned",         d:"A PayStar admin creates your reseller account and generates your API key + secret." },
-                { n:"3", t:"Save your credentials",  d:"You receive an API Key (starts with psk_) and an API Secret (starts with pss_). Save them somewhere safe — the secret is shown ONCE." },
-                { n:"4", t:"Start building",          d:"Your account is active immediately. Use your key+secret in the code examples below." },
+                { n: "1", t: "Register a reseller account", d: 'Go to /reseller and sign up. You will receive an API key + secret immediately after registration.' },
+                { n: "2", t: "Wait for admin approval", d: 'New accounts start as "pending". A PayStar admin activates your account — this usually takes less than 24 hours. API calls to /v1/* return 403 until then.' },
+                { n: "3", t: "Save your credentials", d: 'Your API Key starts with psk_ and your API Secret starts with pss_. The secret is shown ONCE — save it to a secure place immediately.' },
+                { n: "4", t: "Add them to your environment", d: 'Never put credentials in source code. Use environment variables (.env file).' },
               ].map(s => (
                 <div key={s.n} className="dw-step">
                   <div className="dw-step-num">{s.n}</div>
-                  <div className="dw-step-body">
-                    <p className="dw-step-title">{s.t}</p>
-                    <p style={{fontSize:14,color:"var(--text2)"}}>{s.d}</p>
+                  <div>
+                    <div className="dw-step-title">{s.t}</div>
+                    <p style={{ fontSize: 13.5, color: "var(--text2)" }}>{s.d}</p>
                   </div>
                 </div>
               ))}
             </div>
-
-            <Box type="danger">
-              <strong>Never share your API Secret.</strong> Anyone who has both your API key AND secret can make purchases from your wallet. Keep the secret in an environment variable (<code className="ic">.env</code> file), never in your source code.
-            </Box>
-
             <h3 className="dw-h3">What your credentials look like</h3>
-            <Code lang="text" label="example credentials" code={`API Key:    psk_a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6
-API Secret: pss_x9y8z7w6v5u4x9y8z7w6v5u4x9y8z7w6v5u4x9y8z7w6v5u4x9y8z7w6v5u4x9y8z7`}/>
-            <p className="dw-p" style={{fontSize:13,marginTop:8}}>Store them in environment variables like this:</p>
-            <Code lang="bash" label=".env file" code={`PAYSTAR_API_KEY=psk_a1b2c3...
-PAYSTAR_API_SECRET=pss_x9y8z7...`}/>
+            <Code lang="text" label="example credentials" code={`API Key:    psk_a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6\nAPI Secret: pss_x9y8z7w6v5u4x9y8z7w6v5u4x9y8z7w6v5u4x9y8z7w6v5u4x9y8z7w6v5u4`} />
+            <Code lang="bash" label=".env file" code={`PAYSTAR_API_KEY=psk_a1b2c3...\nPAYSTAR_API_SECRET=pss_x9y8z7...`} />
+            <Box type="danger">
+              <strong>Never share your API Secret.</strong> Anyone with both your key and secret can drain your wallet. Never put secrets in frontend JavaScript, GitHub, or chat messages. Use environment variables only.
+            </Box>
           </div>
 
-          {/* ════════════════════════════════════════════════
-              QUICKSTART
-          ════════════════════════════════════════════════ */}
+          {/* ═══ QUICKSTART ═══ */}
           <div className="dw-section" id="quickstart">
-            <h2 className="dw-h2">Make your first API call</h2>
-            <p className="dw-p">
-              Let's buy 1GB of MTN data for a customer. This is a complete, working example — just add your API key and secret.
-            </p>
-
+            <h2 className="dw-h2">Quick start</h2>
+            <p className="dw-p">Buy 1GB of MTN data for a customer in under 20 lines of code.</p>
             <Box type="tip">
-              <strong>Before you start:</strong> Make sure your PayStar wallet has enough balance. Log in to your <a href="/reseller/dashboard">reseller dashboard</a> and fund your wallet first.
+              Make sure your PayStar wallet has enough balance first. Log in to your <Link to="/reseller/dashboard">reseller dashboard</Link> and fund it before running this.
             </Box>
-
-            <h3 className="dw-h3">Complete working example</h3>
-            <Code lang="javascript" label="Node.js" code={C.fullExample}/>
-
+            <Code lang="javascript" label="Node.js — complete working example" code={C.fullExample} />
             <h3 className="dw-h3">Run it</h3>
-            <Code lang="bash" label="terminal" code={`# Save as index.js, then run:
+            <Code lang="bash" label="terminal" code={`# 1. Create a .env file with your credentials
+# 2. Save the code above as index.js
+# 3. Run:
 node index.js
 
 # Expected output:
-# ✅ Data sent! Reference: RS-DAT-1746123456-A1B2C`}/>
-
-            <Box type="info">
-              That's it! Every other endpoint follows the same pattern: sign the request, send it, check the status. The only things that change are the URL and the body.
-            </Box>
+# Wallet balance: ₦15230.50
+# Buying: 1GB - 30 Days for ₦219 | serviceId: 208
+# ✅ Done! Ref: RS-DAT-1746123456-A1B2C`} />
           </div>
 
-          {/* ════════════════════════════════════════════════
-              HOW SIGNING WORKS
-          ════════════════════════════════════════════════ */}
+          {/* ═══ HOW SIGNING WORKS ═══ */}
           <div className="dw-section" id="signing">
             <h2 className="dw-h2">How signing works</h2>
             <p className="dw-p">
-              Every request must be "signed" so that PayStar knows it's really coming from you. Think of it like a wax seal on a letter — it proves you sent it and that nobody changed it on the way.
+              Every request must be "signed" so PayStar can verify it's genuinely from you and hasn't been tampered with. Think of it like a tamper-evident seal: it proves you sent it and that nobody changed it on the way.
             </p>
-
-            <h3 className="dw-h3">Why do I need to sign requests?</h3>
-            <p className="dw-p">
-              Without signing, anyone who got hold of your API key could make requests pretending to be you. With signing, they'd also need your <strong>secret</strong> — which they don't have.
-            </p>
-
-            <h3 className="dw-h3">What gets added to each request?</h3>
-            <p className="dw-p">You add 3 extra headers to every HTTP request:</p>
+            <h3 className="dw-h3">Three headers on every request</h3>
             <table className="dw-table">
-              <thead><tr><th>Header</th><th>Example value</th><th>What it is</th></tr></thead>
+              <thead><tr><th>Header</th><th>Example</th><th>Required</th><th>Description</th></tr></thead>
               <tbody>
                 {[
-                  { h:"x-api-key",           v:"psk_a1b2c3...",  d:"Your API key. Identifies who you are." },
-                  { h:"x-timestamp",         v:"1746000000",     d:"Current time in seconds (not milliseconds). Must be within 5 minutes of now." },
-                  { h:"x-paystar-signature", v:"a1b2c3d4e5...",  d:"A 64-character code proving the request is genuine. Computed from your secret." },
+                  { h: "x-api-key", v: "psk_a1b2c3...", d: "Your API key. Identifies your account." },
+                  { h: "x-timestamp", v: "1746000000", d: "Current Unix time in seconds (not milliseconds). Must be within 5 minutes of the server clock." },
+                  { h: "x-paystar-signature", v: "a1b2c3d4...", d: "64-character HMAC-SHA256 proving the request is genuine. Computed from your secret." },
                 ].map(r => (
                   <tr key={r.h}>
-                    <td><code className="ic">{r.h}</code></td>
-                    <td style={{fontFamily:"var(--mono)",fontSize:12,color:"var(--blue)"}}>{r.v}</td>
-                    <td style={{fontSize:13.5,color:"var(--text2)"}}>{r.d}</td>
+                    <td>{r.h}</td>
+                    <td>{r.v}</td>
+                    <td className="dw-req-yes">Yes</td>
+                    <td>{r.d}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-
-            <h3 className="dw-h3">How the signature is calculated (plain English)</h3>
-            <div style={{background:"var(--bg3)",border:"1px solid var(--line2)",borderRadius:"var(--r2)",padding:"20px",margin:"14px 0",fontFamily:"var(--mono)",fontSize:13,lineHeight:2.2}}>
-              <div style={{color:"var(--text3)"}}>{"// Step 1: Turn the request body into a single hash string"}</div>
-              <div><span style={{color:"#C084FC"}}>bodyHash</span>{" = "}<span style={{color:"var(--green)"}}>SHA256</span>(<span style={{color:"var(--orange)"}}>JSON.stringify(requestBody)</span>)</div>
-              <div style={{marginTop:6,color:"var(--text3)"}}>{"// Step 2: Combine key + timestamp + body hash into one string"}</div>
-              <div><span style={{color:"#C084FC"}}>payload</span>{" = "}<span style={{color:"var(--orange)"}}>apiKey</span>{" + \":\" + "}<span style={{color:"var(--blue)"}}>timestamp</span>{" + \":\" + "}<span style={{color:"#C084FC"}}>bodyHash</span></div>
-              <div style={{marginTop:6,color:"var(--text3)"}}>{"// Step 3: Sign the payload using your secret (hashed for security)"}</div>
-              <div><span style={{color:"#C084FC"}}>secretHash</span>{" = "}<span style={{color:"var(--green)"}}>SHA256</span>(<span style={{color:"var(--orange)"}}>apiSecret</span>)</div>
-              <div><span style={{color:"#C084FC"}}>signature</span>{" = "}<span style={{color:"var(--green)"}}>HMAC-SHA256</span>({" "}<span style={{color:"#C084FC"}}>secretHash</span>{", "}<span style={{color:"#C084FC"}}>payload</span>{" })"}</div>
+            <h3 className="dw-h3">The 4-step signature formula</h3>
+            <div style={{ background: "var(--bg3)", border: "1px solid var(--line2)", borderRadius: "var(--r2)", padding: "18px 20px", margin: "14px 0", fontFamily: "var(--mono)", fontSize: 12.5, lineHeight: 2.3 }}>
+              <div style={{ color: "var(--text3)" }}>{"// Step 1 — hash the request body"}</div>
+              <div><span style={{ color: "#C084FC" }}>bodyHash</span> = <span style={{ color: "var(--green)" }}>SHA256</span>(<span style={{ color: "var(--orange)" }}>JSON.stringify(body)</span>)</div>
+              <div style={{ marginTop: 6, color: "var(--text3)" }}>{"// Step 2 — build the string to sign"}</div>
+              <div><span style={{ color: "#C084FC" }}>payload</span> = <span style={{ color: "var(--orange)" }}>apiKey</span> + ":" + <span style={{ color: "var(--blue)" }}>timestamp</span> + ":" + <span style={{ color: "#C084FC" }}>bodyHash</span></div>
+              <div style={{ marginTop: 6, color: "var(--text3)" }}>{"// Step 3 — hash your secret (PayStar stores a hash, not the raw secret)"}</div>
+              <div><span style={{ color: "#C084FC" }}>signingKey</span> = <span style={{ color: "var(--green)" }}>SHA256</span>(<span style={{ color: "var(--orange)" }}>apiSecret</span>)</div>
+              <div style={{ marginTop: 6, color: "var(--text3)" }}>{"// Step 4 — compute the HMAC signature"}</div>
+              <div><span style={{ color: "#C084FC" }}>signature</span> = <span style={{ color: "var(--green)" }}>HMAC-SHA256</span>(<span style={{ color: "#C084FC" }}>signingKey</span>, <span style={{ color: "#C084FC" }}>payload</span>)</div>
             </div>
-
+            <Box type="warn">
+              <strong>The most common integration mistake:</strong> Most APIs have you sign with your raw secret. PayStar signs with <code className="ic">sha256(secret)</code> as the HMAC key — not the secret itself. Get this one detail right and everything works.
+            </Box>
             <Box type="tip">
-              <strong>Don't worry about understanding all of this.</strong> Just copy the <code className="ic">signRequest</code> function from the next section and call it. You never need to think about the steps above again.
+              Don't worry about understanding every step here. Just copy the <code className="ic">signRequest</code> function from the next section and call it. You never need to think about the formula again.
             </Box>
           </div>
 
-          {/* ════════════════════════════════════════════════
-              SIGNING CODE
-          ════════════════════════════════════════════════ */}
+          {/* ═══ SIGNING CODE ═══ */}
           <div className="dw-section" id="sign-code">
             <h2 className="dw-h2">Signing code</h2>
-            <p className="dw-p">
-              Copy the function for your language. Paste it into your project. That's the hard part done — every other code example in this page uses it.
-            </p>
+            <p className="dw-p">Copy the function for your language. Every code example on this page calls it.</p>
             <LangCode tabs={[
-              { lang:"JavaScript (Node.js)", code: C.signJS  },
-              { lang:"Python",               code: C.signPy  },
-              { lang:"PHP",                  code: C.signPHP },
-            ]}/>
+              { lang: "JavaScript (Node.js)", code: C.signJS },
+              { lang: "Python", code: C.signPy },
+              { lang: "PHP", code: C.signPHP },
+            ]} />
             <Box type="warn">
-              <strong>Common mistakes:</strong><br/>
-              • Using <code className="ic">Date.now()</code> directly — that's <em>milliseconds</em>. You need <code className="ic">Math.floor(Date.now() / 1000)</code> for seconds.<br/>
-              • Sending the body as a string but signing an object (or vice versa). Always sign whatever you're actually sending.<br/>
-              • Forgetting <code className="ic">Content-Type: application/json</code> header.
+              <strong>Common mistakes to avoid:</strong><br />
+              • Using <code className="ic">Date.now()</code> directly — that's milliseconds. You need <code className="ic">Math.floor(Date.now() / 1000)</code> for seconds.<br />
+              • Signing an object but sending a string (or vice versa). Always <code className="ic">JSON.stringify</code> the body before signing and sending.<br />
+              • Forgetting <code className="ic">Content-Type: application/json</code>.
             </Box>
           </div>
 
-          {/* ════════════════════════════════════════════════
-              BALANCE
-          ════════════════════════════════════════════════ */}
+          {/* ═══ BALANCE ═══ */}
           <div className="dw-section" id="balance">
             <h2 className="dw-h2">Check your balance</h2>
-            <p className="dw-p">
-              Check how much money is in your PayStar wallet before making purchases. This is a GET request — no body needed.
-            </p>
-            <Ep method="GET" path="/reseller/v1/balance"/>
-            <Code lang="javascript" code={C.balanceCode}/>
+            <p className="dw-p">Check how much money is in your wallet before making purchases. GET request — no body needed.</p>
+            <Ep method="GET" path="/reseller/v1/balance" />
+            <Code lang="javascript" code={C.balanceCode} />
             <h3 className="dw-h3">Response</h3>
-            <Code lang="json" code={C.balanceResp}/>
+            <Code lang="json" code={C.balanceResp} />
           </div>
 
-          {/* ════════════════════════════════════════════════
-              PLANS
-          ════════════════════════════════════════════════ */}
-          <div className="dw-section" id="plans">
-            <h2 className="dw-h2">Get available plans</h2>
+          {/* ═══ SERVICE IDs EXPLAINED ═══ */}
+          <div className="dw-section" id="service-ids">
+            <h2 className="dw-h2">Understanding serviceId</h2>
             <p className="dw-p">
-              Get the list of data or cable plans you can sell. The prices shown are <strong>your reseller price</strong> — what you charge your customers (including any markup you've set).
+              <code className="ic">serviceId</code> is the identifier you use when buying data or cable TV. It connects a specific plan (like "MTN 1GB – 30 days") to the API.
             </p>
-            <Ep method="GET" path="/reseller/v1/plans?type=data&network=MTN"/>
-            <Params rows={[
-              { name:"type",    type:"string", req:true,  desc:"data or cable — which type of plans do you want?" },
-              { name:"network", type:"string", req:false, desc:"For data plans only. Filter by: MTN, Airtel, Glo, 9mobile." },
-            ]}/>
-            <Code lang="javascript" code={C.plansCode}/>
-            <h3 className="dw-h3">Response</h3>
-            <Code lang="json" code={C.plansResp}/>
+            <Box type="danger">
+              <strong>Never hardcode a serviceId.</strong> These are opaque codes (like <code className="ic">207</code>, <code className="ic">208</code>) synced from our upstream provider — they are not human-readable slugs. They change when plans are updated. Always fetch them fresh from <code className="ic">GET /plans</code> and use the value you get back.
+            </Box>
+            <h3 className="dw-h3">Where serviceId comes from</h3>
+            <div style={{ background: "var(--bg3)", border: "1px solid var(--line2)", borderRadius: "var(--r2)", padding: "18px 20px", margin: "14px 0 18px" }}>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 14 }}>
+                <div style={{ background: "var(--bdim)", border: "1px solid var(--bborder)", borderRadius: "var(--r)", padding: "3px 9px", fontSize: 11.5, color: "var(--blue)", fontFamily: "var(--mono)", flexShrink: 0 }}>STEP 1</div>
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text)", marginBottom: 3 }}>Call <code className="ic">GET /plans</code> to fetch live plans</div>
+                  <div style={{ fontSize: 13, color: "var(--text2)" }}>You get back a list of plans. Each plan has a <code className="ic">serviceID</code> field — that's the code you need.</div>
+                </div>
+              </div>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+                <div style={{ background: "var(--gdim)", border: "1px solid var(--gborder)", borderRadius: "var(--r)", padding: "3px 9px", fontSize: 11.5, color: "var(--green)", fontFamily: "var(--mono)", flexShrink: 0 }}>STEP 2</div>
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text)", marginBottom: 3 }}>Pass that <code className="ic">serviceID</code> value into your purchase request</div>
+                  <div style={{ fontSize: 13, color: "var(--text2)" }}>Send it as <code className="ic">serviceId</code> in the POST /data body (or <code className="ic">serviceID</code> for cable). That's it.</div>
+                </div>
+              </div>
+            </div>
+            <h3 className="dw-h3">Live serviceId Explorer</h3>
+            <p className="dw-p">Use this tool to see the actual serviceId codes for your account right now. Click any code to copy it.</p>
+            <ServiceIdExplorer />
             <Box type="info">
-              Save the <code className="ic">serviceID</code> from each plan — you'll use it when buying data. For example, <code className="ic">MTN-1GB-30</code>.
+              If you cache plan lists in your own app's UI, refresh that cache at least once a day. Treat a <code className="ic">404 Plan not found</code> response as a signal to re-fetch <code className="ic">GET /plans</code> and try again with a fresh serviceId.
             </Box>
           </div>
 
-          {/* ════════════════════════════════════════════════
-              BUY DATA
-          ════════════════════════════════════════════════ */}
+          {/* ═══ PLANS ═══ */}
+          <div className="dw-section" id="plans">
+            <h2 className="dw-h2">Get plans</h2>
+            <p className="dw-p">
+              Returns all data or cable plans with your reseller price (base cost + your markup). Always call this before buying to get current serviceId values.
+            </p>
+            <Ep method="GET" path="/reseller/v1/plans?type=data&network=MTN" />
+            <Params rows={[
+              { name: "type",    type: "string", req: true,  desc: 'Required. "data" for mobile data plans, "cable" for DSTV/GOtv/Startimes.' },
+              { name: "network", type: "string", req: false, desc: "Data plans only. Filter by network: MTN, Airtel, Glo, or 9mobile. Omit to get all networks." },
+            ]} />
+            <Code lang="javascript" code={C.plansCode} />
+            <h3 className="dw-h3">Response</h3>
+            <Code lang="json" code={C.plansResp} />
+          </div>
+
+          {/* ═══ BUY DATA ═══ */}
           <div className="dw-section" id="buy-data">
             <h2 className="dw-h2">Buy data</h2>
             <p className="dw-p">
-              Purchase a data bundle for a customer. Your wallet is charged instantly. If the purchase fails for any reason, your wallet is <strong>automatically refunded</strong>.
+              Purchase a data bundle for a customer. Your wallet is charged at the reseller price. If the purchase fails for any reason, your wallet is <strong>automatically refunded</strong>.
             </p>
-            <Ep method="POST" path="/reseller/v1/data"/>
+            <Ep method="POST" path="/reseller/v1/data" />
             <Params rows={[
-              { name:"serviceId",       type:"string", req:true,  desc:"The plan ID from GET /plans. e.g. MTN-1GB-30" },
-              { name:"phoneNumber",     type:"string", req:true,  desc:"Your customer's Nigerian phone number. e.g. 08012345678" },
-              { name:"idempotencyKey",  type:"string", req:true,  desc:"A unique string you generate per purchase. See the note below." },
-            ]}/>
-            <Code lang="javascript" code={C.buyDataCode}/>
-
+              { name: "serviceId",      type: "string", req: true, desc: "The serviceID of the plan you want to buy. Get this from GET /plans — do not guess or hardcode it." },
+              { name: "phoneNumber",    type: "string", req: true, desc: "Your customer's Nigerian phone number. e.g. 08012345678" },
+              { name: "idempotencyKey", type: "string", req: true, desc: "A unique string you generate per purchase attempt (UUID recommended). Prevents double charges on retry." },
+            ]} />
+            <Code lang="javascript" code={C.buyDataCode} />
             <h3 className="dw-h3">Possible responses</h3>
             <RespTabs tabs={[
-              { label:"✅ Success (200)",    code: C.buyDataResp },
-              { label:"⏳ Pending (202)",    code: C.buyDataPending },
-              { label:"❌ Failed (400)",     code: C.buyDataFailed },
-            ]}/>
-
-            <Box type="warn">
-              <strong>About idempotencyKey — this is important!</strong><br/>
-              Generate a new unique key for each purchase (e.g. using <code className="ic">crypto.randomUUID()</code>).<br/>
-              If your internet cuts out and you're not sure if the request went through — <strong>retry with the same key</strong>. If the first request already succeeded, you'll get that result back without being charged twice.<br/>
-              Never reuse a key for a different purchase.
-            </Box>
+              { label: "✅ Success (200)",  code: C.buyDataResp },
+              { label: "⏳ Pending (202)",  code: C.buyDataPending },
+              { label: "❌ Failed (400)",   code: C.buyDataFailed },
+            ]} />
           </div>
 
-          {/* ════════════════════════════════════════════════
-              BUY AIRTIME
-          ════════════════════════════════════════════════ */}
+          {/* ═══ BUY AIRTIME ═══ */}
           <div className="dw-section" id="buy-airtime">
             <h2 className="dw-h2">Buy airtime</h2>
             <p className="dw-p">
-              Top up airtime on any Nigerian network. Minimum ₦50, maximum ₦50,000 per transaction.
+              Top up airtime on any Nigerian network. Airtime doesn't use serviceId — just specify the network name and amount.
             </p>
-            <Ep method="POST" path="/reseller/v1/airtime"/>
+            <Ep method="POST" path="/reseller/v1/airtime" />
             <Params rows={[
-              { name:"network",        type:"string", req:true,  desc:'Network name in lowercase. One of: "mtn", "airtel", "glo", "9mobile"' },
-              { name:"phoneNumber",    type:"string", req:true,  desc:"Customer's Nigerian phone number" },
-              { name:"amount",         type:"number", req:true,  desc:"Amount in Naira. Minimum 50, maximum 50000" },
-              { name:"idempotencyKey", type:"string", req:true,  desc:"Unique string per purchase — prevents double charge on retry" },
-            ]}/>
-            <Code lang="javascript" code={C.buyAirtimeCode}/>
+              { name: "network",        type: "string", req: true, desc: 'Network in lowercase. Exactly one of: "mtn", "airtel", "glo", "9mobile".' },
+              { name: "phoneNumber",    type: "string", req: true, desc: "Customer's Nigerian phone number." },
+              { name: "amount",         type: "number", req: true, desc: "Amount in Naira. Minimum ₦50." },
+              { name: "idempotencyKey", type: "string", req: true, desc: "Unique string per purchase attempt." },
+            ]} />
+            <Code lang="javascript" code={C.buyAirtimeCode} />
+            <Box type="info">
+              Airtime does not use <code className="ic">serviceId</code>. You just specify the network name — no need to call <code className="ic">GET /plans</code> first.
+            </Box>
           </div>
 
-          {/* ════════════════════════════════════════════════
-              BUY CABLE
-          ════════════════════════════════════════════════ */}
+          {/* ═══ BUY CABLE ═══ */}
           <div className="dw-section" id="buy-cable">
-            <h2 className="dw-h2">Buy cable TV subscription</h2>
+            <h2 className="dw-h2">Buy cable TV</h2>
             <p className="dw-p">
-              Subscribe or renew a DSTV, GOtv, or Startimes package. First get the available plans, then use the <code className="ic">serviceID</code> to subscribe.
+              Subscribe or renew a DSTV, GOtv, or Startimes package. Same two-step flow as data: fetch plans to get the serviceID, then use it to subscribe.
             </p>
-            <Ep method="POST" path="/reseller/v1/cable"/>
+            <Ep method="POST" path="/reseller/v1/cable" />
             <Params rows={[
-              { name:"serviceID",      type:"string", req:true,  desc:'Plan ID from GET /plans?type=cable. e.g. "DSTV-COMPACT"' },
-              { name:"cardNumber",     type:"string", req:true,  desc:"Customer's IUC or smart card number. Numbers only, 10-20 digits." },
-              { name:"idempotencyKey", type:"string", req:true,  desc:"Unique string per purchase" },
-            ]}/>
-            <Code lang="javascript" code={C.buyCableCode}/>
+              { name: "serviceID",      type: "string", req: true, desc: "Plan serviceID from GET /plans?type=cable. Note the capital D — matches the field name in the plans response." },
+              { name: "cardNumber",     type: "string", req: true, desc: "Customer's IUC (DSTV) or smart card number. Digits only, 10 or more characters." },
+              { name: "idempotencyKey", type: "string", req: true, desc: "Unique string per purchase attempt." },
+            ]} />
+            <Code lang="javascript" code={C.buyCableCode} />
           </div>
 
-          {/* ════════════════════════════════════════════════
-              TRANSACTIONS
-          ════════════════════════════════════════════════ */}
+          {/* ═══ TRANSACTIONS ═══ */}
           <div className="dw-section" id="transactions">
             <h2 className="dw-h2">Transaction history</h2>
-            <p className="dw-p">
-              Get a list of all purchases made through your reseller account. You only see your own transactions — never another reseller's.
-            </p>
-            <Ep method="GET" path="/reseller/v1/transactions"/>
+            <p className="dw-p">Paginated list of all purchases on your reseller account. You only see your own transactions.</p>
+            <Ep method="GET" path="/reseller/v1/transactions" />
             <Params rows={[
-              { name:"page",        type:"number", req:false, desc:"Page number. Default: 1" },
-              { name:"limit",       type:"number", req:false, desc:"How many per page. Default: 20, maximum: 100" },
-              { name:"status",      type:"string", req:false, desc:'Filter by result. One of: "success", "failed", "pending"' },
-              { name:"serviceType", type:"string", req:false, desc:'Filter by type. One of: "data", "airtime", "cable", "electricity"' },
-            ]}/>
-            <Code lang="javascript" code={C.txCode}/>
+              { name: "page",        type: "number", req: false, desc: "Page number. Default: 1." },
+              { name: "limit",       type: "number", req: false, desc: "Results per page. Default: 20, maximum: 100." },
+              { name: "status",      type: "string", req: false, desc: '"success", "failed", or "pending".' },
+              { name: "serviceType", type: "string", req: false, desc: '"data", "airtime", "cable", or "electricity".' },
+            ]} />
+            <Code lang="javascript" code={C.txCode} />
             <h3 className="dw-h3">Response</h3>
-            <Code lang="json" code={C.txResp}/>
+            <Code lang="json" code={C.txResp} />
           </div>
 
-          {/* ════════════════════════════════════════════════
-              PRICING
-          ════════════════════════════════════════════════ */}
+          {/* ═══ DASHBOARD ═══ */}
+          <div className="dw-section" id="dashboard">
+            <h2 className="dw-h2">Dashboard summary</h2>
+            <p className="dw-p">
+              Returns wallet balance, last-30-day volume and profit, status breakdown, your 10 most recent transactions, and your current pricing rules — all in one call.
+            </p>
+            <Ep method="GET" path="/reseller/v1/dashboard" />
+            <Code lang="javascript" code={C.dashCode} />
+            <Box type="tip">
+              Use this as your app's home screen data fetch. One request gives you everything you need to display a summary view.
+            </Box>
+          </div>
+
+          {/* ═══ PRICING ═══ */}
           <div className="dw-section" id="pricing">
             <h2 className="dw-h2">Set your prices</h2>
             <p className="dw-p">
-              You can add a markup on top of the base cost for each service. Your customers pay the marked-up price, you keep the difference as profit.
+              Add a markup on top of PayStar's base cost. Your customers pay the marked-up price; you keep the difference as profit.
             </p>
             <p className="dw-p">
-              <strong>Formula:</strong> Customer price = Base cost + Flat markup + (Base cost × Percent markup / 100)
+              <strong>Formula:</strong> Customer price = Base cost + Flat markup + (Base cost × Percent markup ÷ 100)
             </p>
-            <p className="dw-p" style={{fontSize:13,color:"var(--text3)"}}>
-              Example: Base cost ₦230, flat markup ₦20 → customer pays ₦250, you profit ₦20.
-            </p>
-            <Ep method="PUT" path="/reseller/v1/pricing"/>
-            <Code lang="javascript" code={C.pricingCode}/>
-            <Box type="tip">
-              You can also set pricing from your <a href="/reseller/dashboard">dashboard</a> without writing any code — just use the Pricing page in your portal.
+            <Ep method="PUT" path="/reseller/v1/pricing" />
+            <Params rows={[
+              { name: "rules",               type: "array",  req: true, desc: "Array of markup rules, one per service type." },
+              { name: "rules[].serviceType", type: "string", req: true, desc: '"data", "airtime", "cable", or "electricity".' },
+              { name: "rules[].flatMarkup",  type: "number", req: false, desc: "Fixed Naira amount added to every transaction. Default: 0." },
+              { name: "rules[].percentMarkup",type:"number", req: false, desc: "Percentage of base cost to add. 0–100. Default: 0." },
+            ]} />
+            <Code lang="javascript" code={C.pricingCode} />
+            <Box type="info">
+              Rules are <strong>upserted</strong> per service type — sending one rule leaves other service types unchanged. You can also set pricing visually from your <Link to="/reseller/dashboard">dashboard</Link>.
             </Box>
           </div>
 
-          {/* ════════════════════════════════════════════════
-              ROTATE KEY
-          ════════════════════════════════════════════════ */}
+          {/* ═══ ROTATE KEY ═══ */}
           <div className="dw-section" id="rotate">
             <h2 className="dw-h2">Rotate your API key</h2>
             <p className="dw-p">
-              If you think your API key or secret has been exposed (e.g. accidentally pushed to GitHub), rotate it immediately. You get a brand new key+secret, and the old one stops working after 10 minutes.
+              If your credentials were accidentally exposed (pushed to GitHub, sent in a message), rotate them immediately. The old key stays valid for <strong>10 minutes</strong> after rotation — enough time to deploy the new one without downtime.
             </p>
-            <Ep method="POST" path="/reseller/auth/rotate-key"/>
-            <Code lang="javascript" code={C.rotateCode}/>
+            <Ep method="POST" path="/reseller/auth/rotate-key" />
+            <p className="dw-p" style={{ fontSize: 13.5, color: "var(--text3)" }}>Auth: <code className="ic">Authorization: Bearer &lt;jwt&gt;</code> (your dashboard session token, not the API key)</p>
+            <Code lang="javascript" code={C.rotateCode} />
             <Box type="danger">
-              The new secret is shown <strong>only once</strong> in the response. Copy and save it immediately before closing the page or making another request. If you lose it, you'll need to contact PayStar support to reissue your credentials.
+              The new API secret is shown <strong>only once</strong> in the response. Copy it and save it immediately. If you lose it, you will need to contact PayStar support to reissue credentials.
             </Box>
           </div>
 
-          {/* ════════════════════════════════════════════════
-              ERRORS
-          ════════════════════════════════════════════════ */}
-          <div className="dw-section" id="errors">
-            <h2 className="dw-h2">Error codes</h2>
+          {/* ═══ WEBHOOKS ═══ */}
+          <div className="dw-section" id="webhooks">
+            <h2 className="dw-h2">Webhooks</h2>
             <p className="dw-p">
-              When something goes wrong, you get an HTTP status code plus a <code className="ic">message</code> field explaining what happened. Here's what each code means and how to fix it:
+              Some purchases return <code className="ic">PENDING</code> — the provider received your request but hasn't confirmed delivery yet. Instead of polling every few seconds, configure a webhook URL in your dashboard and PayStar will notify you the moment the status resolves.
             </p>
-            <div className="dw-errs">
+            <h3 className="dw-h3">How webhooks work</h3>
+            <div className="dw-webhook-flow">
               {[
-                { code:"400", color:"var(--yellow)", title:"Bad Request",           desc:"Something in your request is missing or wrong. Read the message field — it will tell you exactly which field has a problem." },
-                { code:"401", color:"var(--red)",    title:"Unauthorised",          desc:"Your API key is wrong, your timestamp is more than 5 minutes old, or your signature is wrong. Double-check your signing function and make sure your system clock is correct." },
-                { code:"402", color:"var(--orange)", title:"Not Enough Balance",    desc:'Your wallet doesn\'t have enough money. Fund it from your dashboard, then retry.' },
-                { code:"403", color:"var(--red)",    title:"Account Blocked",       desc:"Your account has been suspended. Check the message for the reason, then contact support@paystar.com.ng." },
-                { code:"404", color:"var(--text3)",  title:"Not Found",             desc:"The plan serviceID you used doesn't exist. Fetch the latest plans with GET /plans and use a serviceID from that list." },
-                { code:"429", color:"var(--orange)", title:"Too Many Requests",     desc:"You're sending requests too fast. Wait for the seconds shown in the Retry-After header before sending more." },
-                { code:"500", color:"var(--red)",    title:"Server Error",          desc:"Something went wrong on our end. Your wallet was NOT charged. It's safe to retry with the same idempotencyKey. If it keeps happening, contact us." },
-              ].map(e => (
-                <div key={e.code} className="dw-err-row">
-                  <div className="dw-err-code" style={{color:e.color}}>{e.code}</div>
-                  <div className="dw-err-body">
-                    <p>{e.title}</p>
-                    <p>{e.desc}</p>
+                { label: "You buy data", text: "Your app calls POST /data. You get back status: PENDING and a reference." },
+                { label: "PayStar waits for provider", text: "The provider (MTN, Airtel, etc.) confirms delivery. This can take seconds to a minute." },
+                { label: "PayStar POSTs to your URL", text: "We send a POST request to the webhook URL you configured in your dashboard, with the final status." },
+                { label: "Your server handles it", text: 'Verify the HMAC signature, update your order status, notify your customer — done.' },
+              ].map((s, i, arr) => (
+                <div key={i} className="dw-webhook-step">
+                  <div className="dw-webhook-line">
+                    <div className="dw-webhook-dot" />
+                    {i < arr.length - 1 && <div className="dw-webhook-bar" style={{ minHeight: 40 }} />}
+                  </div>
+                  <div className="dw-webhook-content">
+                    <div className="dw-webhook-label">{s.label}</div>
+                    <div className="dw-webhook-text">{s.text}</div>
                   </div>
                 </div>
               ))}
             </div>
-
-            <h3 className="dw-h3">What an error response looks like</h3>
-            <Code lang="json" code={`{
-  "success": false,
-  "message": "Insufficient wallet balance",   // always read this
-  "code":    "INSUFFICIENT_BALANCE",           // machine-readable code
-  "required":   5000.00,                       // how much you need
-  "available":  1200.00                        // how much you have
-}`}/>
+            <h3 className="dw-h3">Webhook payload</h3>
+            <Code lang="json" label="what PayStar sends to your URL" code={C.webhookPayload} />
+            <h3 className="dw-h3">Verifying + handling webhooks (Node.js)</h3>
+            <Code lang="javascript" code={C.webhookCode} />
+            <Box type="warn">
+              <strong>Always respond 200 immediately.</strong> PayStar retries deliveries that don't receive a 200 response, with exponential backoff. Process the event asynchronously after sending the 200.
+            </Box>
           </div>
 
-          {/* ════════════════════════════════════════════════
-              FAQ
-          ════════════════════════════════════════════════ */}
-          <div className="dw-section" id="faq">
-            <h2 className="dw-h2">Frequently Asked Questions</h2>
-
-            <FAQ q="My request failed halfway. Was my customer charged?">
-              No. If the transaction fails at any point — even after your wallet was debited — the money is <strong>automatically refunded</strong> to your wallet within seconds. Your customer was not charged.
-            </FAQ>
-
-            <FAQ q="What does 'PENDING' mean? Should I try again?">
-              PENDING means the provider received your request but hasn't sent the confirmation yet. <strong>Do not retry</strong> — this usually resolves to SUCCESS within 30–60 seconds. Check the transaction history with the reference number to see the final status.
-            </FAQ>
-
-            <FAQ q="I'm not sure if my request went through. Can I try again?">
-              Yes — just retry with the exact same <code className="ic">idempotencyKey</code> you used the first time. If the first request already succeeded, you'll get that original result back without being charged again. If it failed, the retry will attempt a fresh purchase.
-            </FAQ>
-
-            <FAQ q="My signature is being rejected with 401. What's wrong?">
-              The most common causes are: (1) Your system clock is wrong — the timestamp must be within 5 minutes of our server time. (2) You're signing the wrong thing — make sure you're signing the exact body object you're sending. (3) You're using milliseconds instead of seconds for the timestamp.
-            </FAQ>
-
-            <FAQ q="Can I use this API from a browser / frontend app?">
-              No. Never put your API key or secret in frontend code — anyone can see it in the browser. Always make API calls from your <strong>backend server</strong>, where credentials are hidden.
-            </FAQ>
-
-            <FAQ q="How do I check my wallet balance before a purchase?">
-              Call <code className="ic">GET /reseller/v1/balance</code> to get your current balance. Or check the <code className="ic">available</code> field in a 402 error response.
-            </FAQ>
-
-            <FAQ q="What networks are supported for airtime?">
-              MTN, Airtel, Glo, and 9mobile. Use lowercase in the <code className="ic">network</code> field: <code className="ic">mtn</code>, <code className="ic">airtel</code>, <code className="ic">glo</code>, <code className="ic">9mobile</code>.
-            </FAQ>
-
-            <FAQ q="How do I set prices for my customers?">
-              Use the <code className="ic">PUT /reseller/v1/pricing</code> endpoint (or the Pricing page in your dashboard) to add a markup per service type. Your customers will see the marked-up price in <code className="ic">GET /plans</code>.
-            </FAQ>
-          </div>
-
-          {/* ════════════════════════════════════════════════
-              FOOTER CTA
-          ════════════════════════════════════════════════ */}
-          <div style={{borderTop:"1px solid var(--line)",paddingTop:40,marginTop:16}}>
-            <p style={{fontFamily:"var(--head)",fontSize:22,fontWeight:800,color:"var(--text)",marginBottom:8}}>Ready to start building?</p>
-            <p style={{fontSize:15,color:"var(--text2)",marginBottom:24,lineHeight:1.7}}>
-              Contact us to get your API credentials, then follow the Quick Start guide above.
+          {/* ═══ IDEMPOTENCY ═══ */}
+          <div className="dw-section" id="idempotency">
+            <h2 className="dw-h2">Idempotency</h2>
+            <p className="dw-p">
+              Every purchase request (<code className="ic">POST /data</code>, <code className="ic">POST /airtime</code>, <code className="ic">POST /cable</code>) requires an <code className="ic">idempotencyKey</code> in the body. This protects your customers from being charged twice when a network error causes you to retry.
             </p>
-            <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
-              <Link to="/reseller/dashboard"><button className="dw-cta" style={{padding:"11px 22px",fontSize:15}}>Open Your Dashboard →</button></Link>
-              <a href="mailto:support@paystar.com.ng"><button style={{padding:"11px 22px",fontSize:15,fontFamily:"var(--head)",fontWeight:600,background:"var(--bg3)",color:"var(--text)",border:"1px solid var(--line2)",borderRadius:"var(--r)",cursor:"pointer"}}>📧 Email Support</button></a>
+            <h3 className="dw-h3">The rules</h3>
+            <div className="dw-steps">
+              {[
+                { n: "1", t: "Generate a new key per purchase attempt", d: "Use crypto.randomUUID() in Node.js, or any UUID v4 library. Each new customer purchase gets a new key." },
+                { n: "2", t: "If you're not sure a request went through — retry with the SAME key", d: "If your internet cuts out mid-request, retry with the exact same idempotencyKey. PayStar will return the original result instead of charging twice." },
+                { n: "3", t: "Never reuse a key for a different purchase", d: "One key = one purchase. Using the same key for a different customer or a different plan is wrong — it will return the original purchase's result." },
+              ].map(s => (
+                <div key={s.n} className="dw-step">
+                  <div className="dw-step-num">{s.n}</div>
+                  <div>
+                    <div className="dw-step-title">{s.t}</div>
+                    <p style={{ fontSize: 13.5, color: "var(--text2)" }}>{s.d}</p>
+                  </div>
+                </div>
+              ))}
             </div>
-            <p style={{fontSize:13,color:"var(--text3)",marginTop:28}}>
-              © {new Date().getFullYear()} PayStar Technologies Ltd · <a href="/reseller" style={{color:"var(--text3)"}}>Reseller Programme</a> · <a href="/" style={{color:"var(--text3)"}}>Home</a>
+            <Code lang="javascript" label="generating idempotency keys" code={`// Node.js (built-in, no install needed)
+const { randomUUID } = require("crypto");
+const key = randomUUID(); // "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+
+// Or store it before the request so you can retry with the same key
+const purchaseKey = randomUUID();
+// ... attempt purchase with purchaseKey ...
+// ... if it fails/times out, retry with purchaseKey again ...`} />
+            <Box type="info">
+              If you accidentally send the same <code className="ic">idempotencyKey</code> twice for the same purchase, you get back a <code className="ic">409 DUPLICATE_REQUEST</code> with the original result in the <code className="ic">data</code> field. You were not charged twice.
+            </Box>
+          </div>
+
+          {/* ═══ ERRORS ═══ */}
+          <div className="dw-section" id="errors">
+            <h2 className="dw-h2">Error codes</h2>
+            <p className="dw-p">Every error response follows the same shape. Always read the <code className="ic">message</code> field — it tells you exactly what went wrong.</p>
+            <Code lang="json" label="error response shape" code={`{
+  "success": false,
+  "message": "Insufficient wallet balance",   // human-readable — read this
+  "error":   { "code": "INSUFFICIENT_BALANCE" }, // machine-readable
+  "required":   5000.00,                       // (only on 402) amount you need
+  "available":  1200.00                        // (only on 402) amount you have
+}`} />
+            <div className="dw-divider" />
+            {[
+              { code: "400", color: "var(--yellow)", title: "Bad Request",        desc: "A required field is missing or has an invalid value. The message field will name the exact field. Fix it and resend." },
+              { code: "401", color: "var(--red)",    title: "Unauthorized",       desc: "Your signature is wrong, your API key is invalid, or your timestamp is more than 5 minutes old. Recheck your signing function — especially step 3 (hash the secret first)." },
+              { code: "402", color: "var(--orange)", title: "Insufficient Balance",desc: "Your wallet doesn't have enough Naira. Fund it from your dashboard, then retry. The response includes how much you need vs. how much you have." },
+              { code: "403", color: "var(--red)",    title: "Account Suspended",  desc: "Your account is pending or suspended. API calls will be rejected until a PayStar admin activates it. Check your email or contact support." },
+              { code: "404", color: "var(--text2)",  title: "Plan Not Found",     desc: "The serviceId you used doesn't exist. This usually means the plan was updated. Re-fetch GET /plans to get current serviceId values and retry." },
+              { code: "409", color: "var(--blue)",   title: "Duplicate Request",  desc: "Same idempotencyKey, same request — already processed. The original result is in the data field. You were not charged twice." },
+              { code: "429", color: "var(--yellow)", title: "Rate Limited",       desc: "You sent more than 60 requests per minute. Check the Retry-After header for how many seconds to wait before trying again." },
+              { code: "500", color: "var(--red)",    title: "Server Error",       desc: "Something went wrong on PayStar's end. Your wallet was not charged. Safe to retry with the same idempotencyKey. If it persists, contact support." },
+            ].map(e => (
+              <div key={e.code} className="dw-err-row">
+                <div className="dw-err-code" style={{ color: e.color }}>{e.code}</div>
+                <div>
+                  <div className="dw-err-title">{e.title}</div>
+                  <div className="dw-err-desc">{e.desc}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* ═══ RATE LIMITS ═══ */}
+          <div className="dw-section" id="rate-limits">
+            <h2 className="dw-h2">Rate limits</h2>
+            <p className="dw-p">
+              The API allows <strong>60 requests per minute</strong> per reseller account across all <code className="ic">/v1/*</code> endpoints. If you exceed this, you receive a <code className="ic">429 Too Many Requests</code> response.
+            </p>
+            <Code lang="json" label="429 response" code={`{
+  "success": false,
+  "message": "Rate limit exceeded",
+  "error": { "code": "RATE_LIMITED" },
+  "retryAfter": 23   // seconds to wait before retrying
+}`} />
+            <Box type="tip">
+              If you need to process large batches (bulk purchases for many customers), space your requests out or add a small delay between calls. The 60 req/min limit is generous for typical single-customer use cases.
+            </Box>
+          </div>
+
+          {/* ═══ FAQ ═══ */}
+          <div className="dw-section" id="faq">
+            <h2 className="dw-h2">FAQ</h2>
+            <FAQ q="My request failed halfway. Was my customer charged?">
+              No. If a transaction fails at any point — even after your wallet was initially debited — the money is <strong>automatically refunded</strong> within seconds. You can verify this by checking <code className="ic">GET /transactions</code> or your dashboard.
+            </FAQ>
+            <FAQ q="What does PENDING mean? Should I retry?">
+              PENDING means the provider received your request but hasn't confirmed delivery yet. <strong>Do not retry</strong> — doing so wastes your wallet balance. Instead, wait 60–120 seconds and check the status via <code className="ic">GET /transactions</code> using the reference you received. Or configure a webhook to be notified automatically.
+            </FAQ>
+            <FAQ q="What's the correct serviceId to use?">
+              Always fetch it from <code className="ic">GET /plans</code>. The <code className="ic">serviceID</code> field in the response is what you pass as <code className="ic">serviceId</code> when buying. Do not guess, construct, or hardcode it — the IDs are opaque codes from our upstream provider and they change when plans are updated.
+            </FAQ>
+            <FAQ q="My signature is being rejected with a 401. What's wrong?">
+              The most common causes: (1) You're using the raw apiSecret as the HMAC key instead of <code className="ic">sha256(apiSecret)</code>. (2) Your timestamp is in milliseconds — use seconds: <code className="ic">Math.floor(Date.now() / 1000)</code>. (3) Your system clock is wrong — sync with NTP. (4) You're signing a different body object than what you send.
+            </FAQ>
+            <FAQ q="Can I call this API from a browser / frontend app?">
+              No. Your API key and secret must <strong>never</strong> appear in frontend code — anyone can view the browser's source. Always make PayStar API calls from your backend server, where credentials are hidden from users.
+            </FAQ>
+            <FAQ q="How do I fund my wallet?">
+              Your dashboard shows a dedicated virtual account number. Transfer any amount from your bank to that account — it credits automatically, usually within seconds. No API call needed.
+            </FAQ>
+            <FAQ q="I registered but my account is still pending. What do I do?">
+              Accounts are manually reviewed for quality. Approval normally takes less than 24 hours. If it's been longer, email <a href="mailto:support@paystar.com.ng">support@paystar.com.ng</a> with your registered email.
+            </FAQ>
+            <FAQ q="Can I set different prices for different customers?">
+              Not currently at the API level — your markup rules apply to all transactions uniformly. You can build per-customer pricing logic in your own app by computing the difference between your <code className="ic">resellerPrice</code> and what you charge each customer.
+            </FAQ>
+          </div>
+
+          {/* ═══ FOOTER ═══ */}
+          <div className="dw-footer">
+            <div className="dw-footer-title">Ready to start building?</div>
+            <p className="dw-footer-sub">Register a reseller account to get your API credentials, then follow the Quick Start guide above. Most developers are making live calls within 15 minutes.</p>
+            <div className="dw-footer-btns">
+              <Link to="/reseller/dashboard"><button className="dw-btn-primary">Open Dashboard →</button></Link>
+              <Link to="/reseller"><button className="dw-btn-ghost">Learn about Reseller</button></Link>
+              <a href="mailto:support@paystar.com.ng"><button className="dw-btn-ghost">📧 Email Support</button></a>
+            </div>
+            <p className="dw-footer-legal">
+              © {new Date().getFullYear()} PayStar Technologies Ltd ·{" "}
+              <Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link> · <Link to="/">Home</Link>
             </p>
           </div>
 
@@ -1353,7 +1718,6 @@ node index.js
   );
 }
 
-// ── Default Export Wrapper with Guard ──────────────────────
 export default function DeveloperDocs() {
   return (
     <DocErrorBoundary>

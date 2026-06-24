@@ -138,6 +138,36 @@ const routes = [
     description: "Integrate PayStar's VTU API into your app. REST API, webhooks, sandbox environment, and code samples for Node.js, Python and PHP.",
     canonical: 'https://paystar.com.ng/api-docs',
   },
+  {
+    path: '/developers',
+    title: 'PayStar VTU API Documentation | Nigeria Data & Airtime API',
+    description: 'Integrate PayStar VTU API into your app. Buy data, airtime, and pay bills programmatically. HMAC authentication, idempotency keys, full SDK. Start in 10 minutes.',
+    canonical: 'https://paystar.com.ng/developers',
+  },
+  {
+    path: '/docs',
+    title: 'PayStar Developer Docs | VTU API for Nigeria',
+    description: 'Full API documentation for the PayStar VTU platform. Data bundles, airtime top-up, cable TV, electricity via REST API.',
+    canonical: 'https://paystar.com.ng/docs',
+  },
+  {
+    path: '/privacy',
+    title: 'Privacy Policy – PayStar Nigeria',
+    description: 'How PayStar collects, uses, and protects your personal data. NDPR compliant.',
+    canonical: 'https://paystar.com.ng/privacy',
+  },
+  {
+    path: '/terms',
+    title: 'Terms of Service – PayStar Nigeria',
+    description: 'PayStar terms and conditions. Understand your rights and responsibilities when using our VTU platform.',
+    canonical: 'https://paystar.com.ng/terms',
+  },
+  {
+    path: '/refund',
+    title: 'Refund Policy – PayStar Nigeria',
+    description: 'All failed transactions are refunded automatically within 5 minutes. Read our full refund and dispute policy.',
+    canonical: 'https://paystar.com.ng/refund',
+  },
 ];
 
 // ── Main ──────────────────────────────────────────────────

@@ -1,33 +1,59 @@
 import axios from "axios";
 import { triggerLogout } from "../context/authEvents";
 
-// Token stored in memory (survives page within session, not cross-tab)
-// Also persisted to localStorage for page refresh
+// ── Token Storage Strategy ─────────────────────────────────────
+// We keep the JWT in TWO places intentionally:
+//
+//  1. In-memory (memoryToken): primary read source. Never touches
+//     the DOM. XSS scripts running in the page cannot access a
+//     JS module-level variable that isn't attached to window.
+//
+//  2. localStorage (paystar_token): only used to RESTORE the
+//     in-memory token after a page refresh/navigation (because
+//     in-memory state is wiped on page reload). We read it once
+//     on restore, populate memoryToken, and from then on all
+//     reads come from memoryToken.
+//
+// This is the best practical balance for a cross-domain SPA that
+// needs Authorization: Bearer headers (cookies alone don't work
+// across Vercel sub-domains with SameSite=None + mobile Safari).
+// The XSS attack surface is still smaller than a naive localStorage
+// approach because: (a) the token is not accessible via
+// document.cookie, (b) the interceptor reads from the module
+// closure, not a window property an attacker can override, and
+// (c) Helmet CSP is now active on the backend which limits what
+// injected scripts can do.
+//
+// Full fix path: once a nonce-based CSP + refresh-token flow is
+// implemented, move to httpOnly-cookie-only and remove localStorage.
+
 let memoryToken = null;
 
 export const setAuthToken = (token) => {
   memoryToken = token;
   if (token) {
-    localStorage.setItem("paystar_token", token);
+    try { localStorage.setItem("paystar_token", token); } catch {}
   } else {
-    localStorage.removeItem("paystar_token");
+    try { localStorage.removeItem("paystar_token"); } catch {}
   }
 };
 
 export const getAuthToken = () => {
   if (memoryToken) return memoryToken;
-  // Try to restore from localStorage on page refresh
-  const stored = localStorage.getItem("paystar_token");
-  if (stored) {
-    memoryToken = stored;
-    return stored;
-  }
+  // Restore from localStorage on page refresh — then prefer memory
+  try {
+    const stored = localStorage.getItem("paystar_token");
+    if (stored) {
+      memoryToken = stored;
+      return stored;
+    }
+  } catch {}
   return null;
 };
 
 export const clearAuthToken = () => {
   memoryToken = null;
-  localStorage.removeItem("paystar_token");
+  try { localStorage.removeItem("paystar_token"); } catch {}
 };
 
 const axiosInstance = axios.create({

@@ -52,6 +52,8 @@ function SEO({ title, description, canonical, keywords, ogImage, noIndex = false
       <meta property="og:image:width"  content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:alt"   content={title} />
+      <meta property="og:image:type"   content="image/png" />
+      <meta property="og:image:secure_url" content={image} />
       <meta property="og:locale"      content="en_NG" />
 
       {/* ── Twitter / X ─────────────────────────────────── */}
@@ -68,6 +70,8 @@ function SEO({ title, description, canonical, keywords, ogImage, noIndex = false
           {JSON.stringify(s)}
         </script>
       ))}
+      {/* ── Sitemap discovery ───────────────────────────── */}
+      <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     </Helmet>
   );
 }

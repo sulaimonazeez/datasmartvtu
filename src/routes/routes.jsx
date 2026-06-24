@@ -43,6 +43,7 @@ const ModelDetail       = lazy(() => import("../admin/modelDetail.jsx"));
 const NotificationCenter      = lazy(() => import("../pages/NotificationCenter.jsx"));
 const NotificationPreferences = lazy(() => import("../pages/NotificationPreferences.jsx"));
 const AdminAnalytics          = lazy(() => import("../pages/AdminAnalytics.jsx"));
+const GiveawayPage            = lazy(() => import("../pages/giveaway.jsx"));
 
 
 // ── Legal & Info pages ───────────────────────────────────────
@@ -115,6 +116,7 @@ const MyRoute = () => (
           <Route path="/notifications"  element={<PrivateRoute element={<NotificationsPage />} allowedRoles={["user","admin"]} />} />
           <Route path="/notifications/preferences" element={<PrivateRoute element={<NotificationPreferences />} allowedRoles={["user","admin"]} />} />
           <Route path="/refferal"       element={<PrivateRoute element={<ReferralPage />}       allowedRoles={["user","admin"]} />} />
+          <Route path="/giveaway"       element={<PrivateRoute element={<GiveawayPage />}        allowedRoles={["user","admin"]} />} />
           <Route path="/analytics"      element={<PrivateRoute element={<AnalyticsPage />}      allowedRoles={["user","admin"]} />} />
           <Route path="/pin/update"     element={<PrivateRoute element={<UpdatePinPage />}      allowedRoles={["user","admin"]} />} />
 
