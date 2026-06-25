@@ -287,7 +287,7 @@ const ClaimForm = ({
   }
 
   if (type === "DATA") {
-    const planLabel = campaign.data_plan?.label || "Data Bundle";
+    const planLabel   = campaign.data_plan?.label   || "Data Bundle";
     const planNetwork = campaign.data_plan?.network || "";
     return (
       <div style={{ marginBottom: "0.25rem" }}>
@@ -313,9 +313,10 @@ const ClaimForm = ({
           </div>
         </div>
 
-        <p style={{ fontSize: "0.78rem", color: "var(--text2)", marginBottom: "1rem", lineHeight: 1.5 }}>
-          Enter the phone number you want the data sent to. The data plan is pre-selected by PayStar.
+        <p style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--text2)", marginBottom: "0.5rem" }}>
+          Select Network
         </p>
+        <NetworkSelector value={network} onChange={setNetwork} disabled={disabled} />
 
         <PhoneInput value={phone} onChange={setPhone} disabled={disabled} label="Recipient Phone Number" />
       </div>

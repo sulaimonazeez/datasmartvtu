@@ -10,6 +10,7 @@ import SEOHead from "../components/ui/seo.jsx";
 import { useToast } from "../context/ToastContext.jsx";
 
 import { usePullToRefresh } from "../hooks/usePullToRefresh.js";
+import { fetchActiveCampaign } from "../api/giveawayApi.js";
 import { SERVICES } from "../components/dashboard/dashboardConstants.jsx";
 import HeroHeader from "../components/dashboard/HeroHeader.jsx";
 import WalletCard from "../components/dashboard/WalletCard.jsx";
@@ -17,6 +18,7 @@ import ServicesGrid from "../components/dashboard/ServicesGrid.jsx";
 import ReferralBanner from "../components/dashboard/ReferralBanner.jsx";
 import TransactionList from "../components/dashboard/TransactionList.jsx";
 import { BottomNav } from "../components/dashboard/BottomNav.jsx";
+import GiveawayModal from "../components/dashboard/GiveawayModal.jsx";
 
 const Dashboard = () => {
   const { user } = useContext(AuthContext);
@@ -37,6 +39,7 @@ const Dashboard = () => {
   const [balanceVisible, setBalanceVisible] = useState(
     () => JSON.parse(localStorage.getItem("balVis") ?? "true")
   );
+  const [activeCampaign, setActiveCampaign] = useState(null);
 
   const abortRef = useRef(null);
 
@@ -55,12 +58,13 @@ const Dashboard = () => {
     setLoadError(false);
 
     try {
-      const [balR, txR, pinR, profR, notifR] = await Promise.allSettled([
+      const [balR, txR, pinR, profR, notifR, giveawayR] = await Promise.allSettled([
         axiosInstance.get("/api/balance",                          { signal: controller.signal }),
         axiosInstance.get("/api/transaction",                     { signal: controller.signal }),
         axiosInstance.get("/api/pin/status",                      { signal: controller.signal }),
         axiosInstance.get("/api/profile",                         { signal: controller.signal }),
         axiosInstance.get("/api/notifications?limit=1&unread=true",{ signal: controller.signal }),
+        fetchActiveCampaign(),
       ]);
 
       if (controller.signal.aborted) return;
@@ -76,6 +80,7 @@ const Dashboard = () => {
       if (pinR.status  === "fulfilled" && pinR.value.data?.status) setPinModal(true);
       if (profR.status === "fulfilled") setRefCode(profR.value.data?.referralCode ?? "");
       if (notifR.status === "fulfilled") setNotifCount(notifR.value.data?.unreadCount ?? 0);
+      if (giveawayR.status === "fulfilled") setActiveCampaign(giveawayR.value?.campaign || null);
     } catch (err) {
       if (!controller.signal.aborted) {
         console.error("Dashboard load failed:", err);
@@ -227,6 +232,72 @@ const Dashboard = () => {
         )}
 
         <ServicesGrid services={SERVICES} />
+
+        {/* ── Active Giveaway Banner ── */}
+        {activeCampaign && (
+          <div
+            onClick={() => navigate("/giveaway")}
+            style={{
+              marginTop: "1.25rem",
+              background: "linear-gradient(135deg, var(--primary) 0%, #C2410C 100%)",
+              borderRadius: "var(--r-xl)",
+              padding: "1rem 1.25rem",
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: "0.875rem",
+              boxShadow: "0 4px 20px var(--primary-glow)",
+              position: "relative",
+              overflow: "hidden",
+            }}
+          >
+            {/* Background sparkle */}
+            <div style={{
+              position: "absolute", top: -20, right: -20,
+              width: 100, height: 100, borderRadius: "50%",
+              background: "rgba(255,255,255,0.07)",
+            }} />
+            <div style={{
+              width: 44, height: 44, borderRadius: "var(--r)",
+              background: "rgba(255,255,255,0.2)",
+              backdropFilter: "blur(8px)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              flexShrink: 0, fontSize: "1.4rem",
+            }}>
+              🎁
+            </div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.4rem", marginBottom: "0.15rem" }}>
+                <span style={{
+                  fontSize: "0.62rem", fontWeight: 800, color: "#fff",
+                  background: "rgba(255,255,255,0.25)", borderRadius: 100,
+                  padding: "0.1rem 0.45rem", textTransform: "uppercase", letterSpacing: "0.06em",
+                }}>
+                  🔴 Live
+                </span>
+              </div>
+              <p style={{
+                fontFamily: "var(--font-display)", fontWeight: 800,
+                fontSize: "0.95rem", color: "#fff",
+                overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+              }}>
+                {activeCampaign.title}
+              </p>
+              <p style={{ fontSize: "0.74rem", color: "rgba(255,255,255,0.8)", marginTop: "0.1rem" }}>
+                {Math.max((activeCampaign.total_winners || 0) - (activeCampaign.claimed_count || 0), 0).toLocaleString()} slots left — tap to claim
+              </p>
+            </div>
+            <div style={{
+              width: 28, height: 28, borderRadius: "50%",
+              background: "rgba(255,255,255,0.2)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              flexShrink: 0,
+            }}>
+              <span style={{ color: "#fff", fontSize: "0.9rem" }}>›</span>
+            </div>
+          </div>
+        )}
+
         <ReferralBanner refCode={refCode} copied={copied} onCopy={copyRefCode} />
         <TransactionList
           loading={loading}
@@ -239,6 +310,7 @@ const Dashboard = () => {
 
       {pinModal && <SetPinModal onClose={() => setPinModal(false)} onSubmit={handlePinSubmit} loading={pinLoading} />}
       <PinSuccessModal open={successModal} onClose={() => setSuccessModal(false)} />
+      <GiveawayModal campaign={activeCampaign} alreadyClaimed={false} />
 
       <style>{`
         @keyframes ps-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
