@@ -8,12 +8,12 @@ import axios from "axios";
 import { setAuthToken, getAuthToken } from "../api/utilities.jsx";
 
 const Login = () => {
-  const [loading, setLoading]         = useState(false);
+  const [loading, setLoading]           = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
-  const [error, setError]             = useState("");
+  const [error, setError]               = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail]             = useState("");
-  const [password, setPassword]       = useState("");
+  const [email, setEmail]               = useState("");
+  const [password, setPassword]         = useState("");
 
   const { login } = useContext(AuthContext);
   const navigate  = useNavigate();
@@ -35,11 +35,11 @@ const Login = () => {
         });
         if (res.status === 200 && res.data.user) {
           login(res.data.user, token);
-          navigate("/app");
+          // Hard redirect — fresh page load, no stale React state
+          window.location.href = "/app";
           return;
         }
       } catch {
-        // Token stale — clear and show login form
         setAuthToken(null);
       }
       setCheckingAuth(false);
@@ -54,7 +54,6 @@ const Login = () => {
     setLoading(true);
     setError("");
     try {
-      // Step 1: Login — get token back in response body
       const loginRes = await axios.post(
         `${baseURL}/login`,
         { email, password },
@@ -66,12 +65,12 @@ const Login = () => {
 
       if (!token) throw new Error("No token received from server");
 
-      // Step 2: Store token
       setAuthToken(token);
-
-      // Step 3: Log user into React context (no extra /api/check call needed)
       login(user, token);
-      navigate("/app");
+
+      // Hard redirect — guarantees completely fresh React tree for new user.
+      // No stale balance, state, or cache from any previous session survives.
+      window.location.href = "/app";
 
     } catch (err) {
       setError(err.response?.data?.message || err.message || "Login failed. Please try again.");
@@ -182,9 +181,9 @@ const Login = () => {
             </form>
 
             <div style={{ display:"flex", alignItems:"center", gap:"0.75rem", margin:"1.5rem 0" }}>
-              <div style={{ flex:1, height:1, background:"var(--border)" }}/>
+              <div style={{ flex:1, height:1, background:"var(--border)"}}/> 
               <span style={{ color:"var(--text3)", fontSize:"0.78rem" }}>Don't have an account?</span>
-              <div style={{ flex:1, height:1, background:"var(--border)" }}/>
+              <div style={{ flex:1, height:1, background:"var(--border)"}}/>
             </div>
 
             <Link to="/accounts/create" className="btn btn-ghost" style={{ width:"100%", justifyContent:"center" }}>

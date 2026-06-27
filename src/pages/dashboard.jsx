@@ -8,7 +8,6 @@ import SetPinModal from "../components/ui/pinStatus.tsx";
 import PinSuccessModal from "../components/ui/pinSuccessfulModal.jsx";
 import SEOHead from "../components/ui/seo.jsx";
 import { useToast } from "../context/ToastContext.jsx";
-
 import { usePullToRefresh } from "../hooks/usePullToRefresh.js";
 import { fetchActiveCampaign } from "../api/giveawayApi.js";
 import { SERVICES } from "../components/dashboard/dashboardConstants.jsx";
@@ -21,10 +20,13 @@ import { BottomNav } from "../components/dashboard/BottomNav.jsx";
 import GiveawayModal from "../components/dashboard/GiveawayModal.jsx";
 
 const Dashboard = () => {
-  const { user } = useContext(AuthContext);
+  const { user, sessionVersion } = useContext(AuthContext);
   const navigate = useNavigate();
-  const toast = useToast();
+  const toast    = useToast();
 
+  // ── All financial state starts as null/empty ─────────────────────────────
+  // null means "not yet loaded" — WalletCard shows a skeleton for null balance.
+  // 0 would be a valid balance, so we can't use 0 as "not loaded".
   const [balance, setBalance]           = useState(null);
   const [commission, setCommission]     = useState(null);
   const [recentTxs, setRecentTxs]       = useState([]);
@@ -36,10 +38,10 @@ const Dashboard = () => {
   const [refCode, setRefCode]           = useState("");
   const [copied, setCopied]             = useState(false);
   const [notifCount, setNotifCount]     = useState(0);
+  const [activeCampaign, setActiveCampaign] = useState(null);
   const [balanceVisible, setBalanceVisible] = useState(
     () => JSON.parse(localStorage.getItem("balVis") ?? "true")
   );
-  const [activeCampaign, setActiveCampaign] = useState(null);
 
   const abortRef = useRef(null);
 
@@ -47,8 +49,23 @@ const Dashboard = () => {
     localStorage.setItem("balVis", JSON.stringify(balanceVisible));
   }, [balanceVisible]);
 
-  useEffect(() => onBalanceUpdate((nb) => setBalance(nb)), []);
+  // ── Reset ALL financial state immediately when session changes ───────────
+  // This fires synchronously before the new fetch starts — so there is zero
+  // window where User A's data could be visible while User B's data loads.
+  const resetState = useCallback(() => {
+    setBalance(null);
+    setCommission(null);
+    setRecentTxs([]);
+    setRefCode("");
+    setNotifCount(0);
+    setActiveCampaign(null);
+    setPinModal(false);
+    setSuccessModal(false);
+    setLoadError(false);
+    setLoading(true);
+  }, []);
 
+  // ── Main data fetch ───────────────────────────────────────────────────────
   const loadDashboard = useCallback(async ({ silent = false } = {}) => {
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -59,10 +76,10 @@ const Dashboard = () => {
 
     try {
       const [balR, txR, pinR, profR, notifR, giveawayR] = await Promise.allSettled([
-        axiosInstance.get("/api/balance",                          { signal: controller.signal }),
-        axiosInstance.get("/api/transaction",                     { signal: controller.signal }),
-        axiosInstance.get("/api/pin/status",                      { signal: controller.signal }),
-        axiosInstance.get("/api/profile",                         { signal: controller.signal }),
+        axiosInstance.get("/api/balance",                           { signal: controller.signal }),
+        axiosInstance.get("/api/transaction",                      { signal: controller.signal }),
+        axiosInstance.get("/api/pin/status",                       { signal: controller.signal }),
+        axiosInstance.get("/api/profile",                          { signal: controller.signal }),
         axiosInstance.get("/api/notifications?limit=1&unread=true",{ signal: controller.signal }),
         fetchActiveCampaign(),
       ]);
@@ -72,14 +89,14 @@ const Dashboard = () => {
       const allFailed = [balR, txR, pinR, profR, notifR].every((r) => r.status === "rejected");
       if (allFailed) { setLoadError(true); return; }
 
-      if (balR.status === "fulfilled") {
+      if (balR.status    === "fulfilled") {
         setBalance(balR.value.data?.balance ?? 0);
         setCommission(balR.value.data?.commission ?? 0);
       }
-      if (txR.status   === "fulfilled") setRecentTxs((txR.value.data?.transactions ?? []).slice(0, 4));
-      if (pinR.status  === "fulfilled" && pinR.value.data?.status) setPinModal(true);
-      if (profR.status === "fulfilled") setRefCode(profR.value.data?.referralCode ?? "");
-      if (notifR.status === "fulfilled") setNotifCount(notifR.value.data?.unreadCount ?? 0);
+      if (txR.status     === "fulfilled") setRecentTxs((txR.value.data?.transactions ?? []).slice(0, 4));
+      if (pinR.status    === "fulfilled" && pinR.value.data?.status) setPinModal(true);
+      if (profR.status   === "fulfilled") setRefCode(profR.value.data?.referralCode ?? "");
+      if (notifR.status  === "fulfilled") setNotifCount(notifR.value.data?.unreadCount ?? 0);
       if (giveawayR.status === "fulfilled") setActiveCampaign(giveawayR.value?.campaign || null);
     } catch (err) {
       if (!controller.signal.aborted) {
@@ -91,10 +108,25 @@ const Dashboard = () => {
     }
   }, []);
 
+  // ── Re-fetch whenever session changes (new login) ─────────────────────────
+  // sessionVersion increments on every login/restore. Using it as a dep
+  // ensures loadDashboard re-runs for each new authenticated session,
+  // even if the Dashboard component never unmounted (SPA navigation).
   useEffect(() => {
-    loadDashboard();
+    if (!user) return; // not logged in — nothing to fetch
+    resetState();      // wipe stale data synchronously first
+    loadDashboard();   // then fetch fresh data for this user
     return () => abortRef.current?.abort();
-  }, [loadDashboard]);
+  }, [sessionVersion, user?.id ?? user?._id]); // re-run on session change OR user switch
+
+  // ── Subscribe to real-time balance updates (purchases, wallet credits) ────
+  useEffect(() => {
+    // Only update balance if it's for THIS user's session
+    const unsub = onBalanceUpdate((nb) => {
+      if (nb !== undefined && nb !== null) setBalance(nb);
+    });
+    return unsub; // always clean up — prevents cross-user updates
+  }, [sessionVersion]); // re-subscribe on new session
 
   const { pullDistance, refreshing, handlers } = usePullToRefresh(
     () => loadDashboard({ silent: true })
@@ -130,25 +162,18 @@ const Dashboard = () => {
 
       <div {...handlers} style={{ background: "var(--bg)" }}>
         {/* Pull-to-refresh indicator */}
-        <div
-          style={{
-            height: pullDistance,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            overflow: "hidden",
-            transition: refreshing ? "none" : "height 0.2s ease",
-          }}
-        >
+        <div style={{
+          height: pullDistance,
+          display: "flex", alignItems: "center", justifyContent: "center",
+          overflow: "hidden",
+          transition: refreshing ? "none" : "height 0.2s ease",
+        }}>
           {(pullDistance > 0 || refreshing) && (
-            <RotateCw
-              size={18}
-              style={{
-                color: "var(--primary)",
-                animation: refreshing ? "ps-spin 0.6s linear infinite" : "none",
-                transform: refreshing ? "none" : `rotate(${pullDistance * 3}deg)`,
-              }}
-            />
+            <RotateCw size={18} style={{
+              color: "var(--primary)",
+              animation: refreshing ? "ps-spin 0.6s linear infinite" : "none",
+              transform: refreshing ? "none" : `rotate(${pullDistance * 3}deg)`,
+            }} />
           )}
         </div>
 
@@ -159,13 +184,11 @@ const Dashboard = () => {
           onBellClick={() => navigate("/notifications")}
         />
 
-        <div
-          style={{
-            position: "relative", zIndex: 2, marginTop: "-3rem",
-            padding: "0 1.25rem", maxWidth: 480,
-            marginLeft: "auto", marginRight: "auto",
-          }}
-        >
+        <div style={{
+          position: "relative", zIndex: 2, marginTop: "-3rem",
+          padding: "0 1.25rem", maxWidth: 480,
+          marginLeft: "auto", marginRight: "auto",
+        }}>
           <WalletCard
             balance={balance}
             commission={commission}
@@ -180,17 +203,14 @@ const Dashboard = () => {
 
       <div style={{ maxWidth: 480, margin: "0 auto", padding: "0 1.25rem" }}>
         {loadError && (
-          <div
-            role="alert"
-            style={{
-              marginTop: "1.5rem",
-              background: "var(--error-bg, #FEF2F2)",
-              border: "1px solid #FECACA",
-              borderRadius: "var(--r-lg)",
-              padding: "0.9rem 1rem",
-              display: "flex", alignItems: "center", gap: "0.75rem",
-            }}
-          >
+          <div role="alert" style={{
+            marginTop: "1.5rem",
+            background: "var(--error-bg, #FEF2F2)",
+            border: "1px solid #FECACA",
+            borderRadius: "var(--r-lg)",
+            padding: "0.9rem 1rem",
+            display: "flex", alignItems: "center", gap: "0.75rem",
+          }}>
             <AlertTriangle size={18} style={{ color: "var(--error)", flexShrink: 0 }} />
             <p style={{ fontSize: "0.8rem", color: "var(--text2)", flex: 1 }}>
               Couldn't load your latest data. It may be out of date.
@@ -209,18 +229,13 @@ const Dashboard = () => {
           </div>
         )}
 
-        {/* Empty state — shown to new users with no transactions */}
+        {/* Empty state */}
         {!loading && !loadError && recentTxs.length === 0 && (
-          <div
-            style={{
-              margin: "2rem 0",
-              padding: "2rem 1.5rem",
-              textAlign: "center",
-              background: "var(--bg2)",
-              border: "1px dashed var(--border)",
-              borderRadius: "var(--r-lg)",
-            }}
-          >
+          <div style={{
+            margin: "2rem 0", padding: "2rem 1.5rem",
+            textAlign: "center", background: "var(--bg2)",
+            border: "1px dashed var(--border)", borderRadius: "var(--r-lg)",
+          }}>
             <div style={{ fontSize: "2.5rem", marginBottom: "0.75rem" }}>💳</div>
             <p style={{ fontFamily: "var(--font-display)", fontWeight: 700, color: "var(--text)", marginBottom: "0.35rem" }}>
               No transactions yet
@@ -233,8 +248,8 @@ const Dashboard = () => {
 
         <ServicesGrid services={SERVICES} />
 
-        {/* ── Active Giveaway Banner ── */}
-        {activeCampaign && (
+        {/* Active Giveaway Banner */}
+        {!loading && activeCampaign && (
           <div
             onClick={() => navigate("/giveaway")}
             style={{
@@ -243,15 +258,11 @@ const Dashboard = () => {
               borderRadius: "var(--r-xl)",
               padding: "1rem 1.25rem",
               cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              gap: "0.875rem",
+              display: "flex", alignItems: "center", gap: "0.875rem",
               boxShadow: "0 4px 20px var(--primary-glow)",
-              position: "relative",
-              overflow: "hidden",
+              position: "relative", overflow: "hidden",
             }}
           >
-            {/* Background sparkle */}
             <div style={{
               position: "absolute", top: -20, right: -20,
               width: 100, height: 100, borderRadius: "50%",
@@ -259,8 +270,7 @@ const Dashboard = () => {
             }} />
             <div style={{
               width: 44, height: 44, borderRadius: "var(--r)",
-              background: "rgba(255,255,255,0.2)",
-              backdropFilter: "blur(8px)",
+              background: "rgba(255,255,255,0.2)", backdropFilter: "blur(8px)",
               display: "flex", alignItems: "center", justifyContent: "center",
               flexShrink: 0, fontSize: "1.4rem",
             }}>
@@ -310,7 +320,7 @@ const Dashboard = () => {
 
       {pinModal && <SetPinModal onClose={() => setPinModal(false)} onSubmit={handlePinSubmit} loading={pinLoading} />}
       <PinSuccessModal open={successModal} onClose={() => setSuccessModal(false)} />
-      <GiveawayModal campaign={activeCampaign} alreadyClaimed={false} />
+      {!loading && <GiveawayModal campaign={activeCampaign} alreadyClaimed={false} />}
 
       <style>{`
         @keyframes ps-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

@@ -20,7 +20,12 @@ const WalletCard = ({
   onAddMoney,
   onHistory,
 }) => {
-  const animatedBalance = useCountUp(balance ?? 0, { duration: 700 });
+  // CRITICAL: pass balance directly — do NOT coalesce null to 0 here.
+  // useCountUp has a null-reset guard that immediately zeros its internal
+  // state when it receives null, preventing User A's balance from animating
+  // on User B's screen. Using `balance ?? 0` destroys that guard by hiding
+  // the null before the hook ever sees it.
+  const animatedBalance = useCountUp(balance, { duration: 700 });
 
   return (
     <motion.div

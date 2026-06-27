@@ -39,14 +39,18 @@ const NEVER_CACHE_PATTERNS = [
   /\/auto-purchase/,
 ];
 
-// API paths safe to cache (read-only data)
-const CACHEABLE_API_PATTERNS = [
-  /\/api\/notifications/,
-  /\/api\/history/,
-  /\/api\/profile/,
-  /\/api\/balance/,
-  /\/api\/referral/,
-];
+// API paths safe to cache with staleWhileRevalidate.
+//
+// SECURITY RULE: NO per-user financial or identity data may appear here.
+// /api/balance, /api/profile, /api/history, /api/transaction, /api/referral
+// are ALL user-specific. Caching them with staleWhileRevalidate causes the
+// service worker to serve User A's data to User B on the first request after
+// login — before the network response arrives. This is the root cause of the
+// cross-user data leak.
+//
+// Only truly public, non-sensitive read endpoints belong here.
+// Currently there are none. The array is intentionally empty.
+const CACHEABLE_API_PATTERNS = [];
 
 // Background sync queue tag
 const SYNC_TAG = 'paystar-bg-sync';
