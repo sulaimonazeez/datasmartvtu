@@ -75,7 +75,7 @@ Allow: /api-docs
 Allow: /privacy-policy
 Allow: /terms
 Allow: /refund-policy
-
+Allow: /docs
 # Public assets
 Allow: /assets/
 Allow: /images/

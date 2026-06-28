@@ -192,7 +192,12 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-
+  <url>
+    <loc>https://paystar.com.ng/docs</loc>
+    <lastmod>2026-06-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
   <url>
     <loc>https://paystar.com.ng/terms</loc>
     <lastmod>2026-06-24</lastmod>
