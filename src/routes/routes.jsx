@@ -21,6 +21,7 @@ const TransactionHistory= lazy(() => import("../pages/history.jsx"));
 const BuyDataForm       = lazy(() => import("../pages/BuyDataForm.jsx"));
 const Airtime           = lazy(() => import("../pages/airtime.jsx"));
 const Cable             = lazy(() => import("../pages/cable.jsx"));
+const Electricity       = lazy(() => import("../pages/electricity.jsx"));
 const AccountCard       = lazy(() => import("../pages/accountCreation.jsx"));
 const PaystackForm      = lazy(() => import("../pages/paystackForm.jsx"));
 const UpdatePinPage     = lazy(() => import("../pages/pinUpdate.jsx"));
@@ -108,6 +109,7 @@ const MyRoute = () => (
           <Route path="/contacts"       element={<PrivateRoute element={<GalaxyContactPage />}  allowedRoles={["user","admin"]} />} />
           <Route path="/profile"        element={<PrivateRoute element={<UserProfile />}        allowedRoles={["user","admin"]} />} />
           <Route path="/support"        element={<PrivateRoute element={<SupportSection />}     allowedRoles={["user","admin"]} />} />
+          <Route path="/electricity" element={<PrivateRoute element={<Electricity />} allowedRoles={["user","admin"]} />} />
           <Route path="/history"        element={<PrivateRoute element={<TransactionHistory />} allowedRoles={["user","admin"]} />} />
           <Route path="/auto-schedule"  element={<PrivateRoute element={<AutoBuyPage />}        allowedRoles={["user","admin"]} />} />
           <Route path="/data"           element={<PrivateRoute element={<BuyDataForm />}        allowedRoles={["user","admin"]} />} />
