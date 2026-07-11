@@ -1,6 +1,7 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
+import axiosInstance from "../../api/utilities.jsx";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, XCircle, Clock, AlertTriangle, RefreshCw, X, ArrowRight } from "lucide-react";
+import { CheckCircle2, XCircle, Clock, AlertTriangle, RefreshCw, X, ArrowRight, Download } from "lucide-react";
 
 const STATUS = {
   success: {
@@ -71,7 +72,26 @@ const getConfig = (status) => {
 const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
   if (!open || !transaction || transaction.status === undefined) return null;
 
-  const { status, message, reference, amount, createdAt } = transaction;
+  const { status, message, reference, amount, createdAt, transactionId } = transaction;
+  const [downloading, setDownloading] = useState(false);
+
+  const downloadReceipt = async () => {
+    setDownloading(true);
+    try {
+      const axiosInstance = (await import('../../api/utilities.jsx')).default;
+      const res = await axiosInstance.get('/api/transaction/' + transactionId + '/receipt', { responseType: 'blob' });
+      const url = URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'PayStar-Receipt-' + (reference || transactionId) + '.pdf';
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      alert('Could not download receipt. Please try again.');
+    } finally {
+      setDownloading(false);
+    }
+  };
   const cfg = getConfig(status);
   const Icon = cfg.icon;
   const isSuccess = status === 200 || status === "SUCCESS";
@@ -234,6 +254,14 @@ const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
                     Closing automatically…
                   </p>
                 </div>
+              )}
+
+              {/* Download Receipt */}
+              {isSuccess && transactionId && (
+                <button onClick={downloadReceipt} disabled={downloading} style={{ width: "100%", marginBottom: "0.75rem", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem", padding: "0.75rem", borderRadius: "var(--r-lg)", background: "var(--bg)", border: "1.5px solid var(--border)", color: "var(--text2)", fontSize: "0.85rem", fontWeight: 600, cursor: downloading ? "not-allowed" : "pointer" }}>
+                  <Download size={15} />
+                  {downloading ? "Downloading..." : "Download Receipt"}
+                </button>
               )}
 
               {/* Actions */}

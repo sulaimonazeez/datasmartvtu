@@ -256,6 +256,7 @@ const Airtime = () => {
         status:    res.status,
         message:   res.data?.message || "Airtime purchased!",
         reference: res.data?.data?.reference,
+        transactionId: res.data?.data?.transactionId,
         amount:    res.data?.data?.amount,
       });
       setModalOpen(true);
