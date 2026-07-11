@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
+const Exam = lazy(() => import("../pages/exam.jsx"));
 import PrivateRoute from "../context/privateRoute.jsx";
 import { ResellerAuthProvider } from "../context/ResellerAuthContext.jsx";
 const NotFound = lazy(() => import("../pages/NotFound.jsx"));
@@ -106,6 +107,7 @@ const MyRoute = () => (
 
           {/* ── Authenticated user routes ────────────────────── */}
           <Route path="/app"            element={<PrivateRoute element={<Dashboard />}          allowedRoles={["user","admin"]} />} />
+          <Route path="/exam" element={<PrivateRoute element={<Exam />} allowedRoles={["user","admin"]} />} />
           <Route path="/contacts"       element={<PrivateRoute element={<GalaxyContactPage />}  allowedRoles={["user","admin"]} />} />
           <Route path="/profile"        element={<PrivateRoute element={<UserProfile />}        allowedRoles={["user","admin"]} />} />
           <Route path="/support"        element={<PrivateRoute element={<SupportSection />}     allowedRoles={["user","admin"]} />} />
