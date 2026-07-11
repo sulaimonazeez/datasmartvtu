@@ -28,7 +28,6 @@ const PaystackForm      = lazy(() => import("../pages/paystackForm.jsx"));
 const UpdatePinPage     = lazy(() => import("../pages/pinUpdate.jsx"));
 const NotificationsPage = lazy(() => import("../pages/notifications.jsx"));
 const GalaxyContactPage = lazy(() => import("../pages/contact.jsx"));
-
 // ── Marketing / info pages ──────────────────────────────────
 const PricingPage       = lazy(() => import("../pages/PricingPage"));
 const ResellerPage      = lazy(() => import("../pages/ResellerPage"));
@@ -107,7 +106,9 @@ const MyRoute = () => (
 
           {/* ── Authenticated user routes ────────────────────── */}
           <Route path="/app"            element={<PrivateRoute element={<Dashboard />}          allowedRoles={["user","admin"]} />} />
+          
           <Route path="/exam" element={<PrivateRoute element={<Exam />} allowedRoles={["user","admin"]} />} />
+          <Route path="/pin/update" element={<PrivateRoute element={<UpdatePinPage />} allowedRoles={["user","admin"]} />} />
           <Route path="/contacts"       element={<PrivateRoute element={<GalaxyContactPage />}  allowedRoles={["user","admin"]} />} />
           <Route path="/profile"        element={<PrivateRoute element={<UserProfile />}        allowedRoles={["user","admin"]} />} />
           <Route path="/support"        element={<PrivateRoute element={<SupportSection />}     allowedRoles={["user","admin"]} />} />
