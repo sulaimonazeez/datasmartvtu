@@ -25,7 +25,8 @@ const Cable             = lazy(() => import("../pages/cable.jsx"));
 const Electricity       = lazy(() => import("../pages/electricity.jsx"));
 const AccountCard       = lazy(() => import("../pages/accountCreation.jsx"));
 const PaystackForm      = lazy(() => import("../pages/paystackForm.jsx"));
-const UpdatePinPage     = lazy(() => import("../pages/pinUpdate.jsx"));
+const UpdatePinPage      = lazy(() => import("../pages/pinUpdate.jsx"));
+const ChangePasswordPage = lazy(() => import("../pages/changePassword.jsx"));
 const NotificationsPage = lazy(() => import("../pages/notifications.jsx"));
 const GalaxyContactPage = lazy(() => import("../pages/contact.jsx"));
 // ── Marketing / info pages ──────────────────────────────────
@@ -125,7 +126,8 @@ const MyRoute = () => (
           <Route path="/refferal"       element={<PrivateRoute element={<ReferralPage />}       allowedRoles={["user","admin"]} />} />
           <Route path="/giveaway"       element={<PrivateRoute element={<GiveawayPage />}       allowedRoles={["user","admin"]} />} />
           <Route path="/analytics"      element={<PrivateRoute element={<AnalyticsPage />}      allowedRoles={["user","admin"]} />} />
-          <Route path="/pin/update"     element={<PrivateRoute element={<UpdatePinPage />}      allowedRoles={["user","admin"]} />} />
+          <Route path="/pin/update"        element={<PrivateRoute element={<UpdatePinPage />}       allowedRoles={["user","admin"]} />} />
+          <Route path="/settings/change-password" element={<PrivateRoute element={<ChangePasswordPage />} allowedRoles={["user","admin"]} />} />
 
           {/* ── Admin only ───────────────────────────────────── */}
           {/* NOTE: specific /admin/* routes must come BEFORE /admin/:model */}

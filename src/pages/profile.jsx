@@ -3,7 +3,7 @@ import React, { useState, useEffect, useContext, useMemo } from "react";
 import {
   ArrowLeft, User, Mail, Phone, MapPin, Calendar,
   ChevronRight, Shield, Bell, HelpCircle, LogOut,
-  Copy, CheckCircle2, Gift, ExternalLink
+  Copy, CheckCircle2, Gift, ExternalLink, KeyRound
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -66,9 +66,15 @@ const UserProfile = () => {
   const menuItems = [
     {
       icon: <Shield size={18}/>, label: "Security & PIN",
-      sub: "Update PIN, change password",
+      sub: "Update PIN, 2FA settings",
       action: () => navigate("/pin/update"),
       color: "text-blue-600", bg: "bg-blue-50",
+    },
+    {
+      icon: <KeyRound size={18}/>, label: "Change Password",
+      sub: "Update your account password",
+      action: () => navigate("/settings/change-password"),
+      color: "text-orange-600", bg: "bg-orange-50",
     },
     {
       icon: <Bell size={18}/>, label: "Notifications",
