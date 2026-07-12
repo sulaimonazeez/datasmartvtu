@@ -72,7 +72,7 @@ const getConfig = (status) => {
 const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
   if (!open || !transaction || transaction.status === undefined) return null;
 
-  const { status, message, reference, amount, createdAt, transactionId } = transaction;
+  const { status, message, reference, amount, createdAt, transactionId, refundApplied } = transaction;
   const [downloading, setDownloading] = useState(false);
 
   const downloadReceipt = async () => {
@@ -198,9 +198,24 @@ const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
               }}>
                 {cfg.title}
               </h2>
-              <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "0.875rem", margin: "0 0 1.5rem", lineHeight: 1.6 }}>
+              <p style={{ textAlign: "center", color: "var(--text3)", fontSize: "0.875rem", margin: "0 0 1rem", lineHeight: 1.6 }}>
                 {message || "Your transaction has been processed."}
               </p>
+
+              {/* Refund notice */}
+              {refundApplied && amount && (
+                <div style={{
+                  display: "flex", alignItems: "center", gap: "0.6rem",
+                  background: "var(--success-bg)", border: "1.5px solid #BBF7D0",
+                  borderRadius: "var(--r-lg)", padding: "0.85rem 1rem",
+                  marginBottom: "1.25rem",
+                }}>
+                  <span style={{ fontSize: "1.1rem" }}>✅</span>
+                  <p style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--success)", margin: 0, lineHeight: 1.5 }}>
+                    ₦{Number(amount).toLocaleString()} has been refunded to your wallet automatically.
+                  </p>
+                </div>
+              )}
 
               {/* Detail rows */}
               {(reference || amount || createdAt) && (

@@ -336,7 +336,7 @@ const BuyDataForm = () => {
       emitBalanceUpdate(res.data?.data?.newBalance);
       if (res.status === 200) resetIdempotencyKey();
     } catch (err) {
-      setTransaction({ status: err.response?.status || 500, message: getErrorMessage(err) });
+      setTransaction({ status: err.response?.status || 500, message: getErrorMessage(err), refundApplied: err.response?.data?.data?.refundApplied || false, amount: err.response?.data?.data?.amount });
       setModalOpen(true);
       emitBalanceUpdate(err.response?.data?.data?.newBalance);
     } finally { setLoading(false); }
@@ -662,7 +662,12 @@ const BuyDataForm = () => {
       />
 
       <TransactionModal open={modalOpen} onClose={() => setModalOpen(false)} transaction={transaction} onRetry={retryPurchase} />
-      <PinModal open={pinOpen} onClose={() => setPinOpen(false)} onSubmit={verifyPin} />
+      {/* Trust badge */}
+        <div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:"0.5rem", marginTop:"0.75rem" }}>
+          <span style={{ fontSize:"0.75rem", color:"var(--text3)" }}>🔒 Instant refund if delivery fails</span>
+        </div>
+
+        <PinModal open={pinOpen} onClose={() => setPinOpen(false)} onSubmit={verifyPin} />
       <BottomNav active="home" />
     </div>
   );
