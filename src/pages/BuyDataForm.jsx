@@ -23,6 +23,16 @@ const PREFIX_MAP = {
   "0809":"mobile9","0817":"mobile9","0818":"mobile9","0908":"mobile9","0909":"mobile9",
 };
 
+const DATA_TYPE_LABELS = {
+  "data share": "SME Data (Cheapest)",
+  "share": "SME Data (Cheapest)",
+  "sme":       "SME Data (Cheapest)",
+  "corporate": "Corporate Data",
+  "gifting":   "Gifting Data (Send to others)",
+  "direct":    "Direct Data",
+  "default":   "Standard Data",
+};
+
 const SCHEDULE_OPTIONS = [
   { id:"daily",   label:"Daily",   icon:"🔁", desc:"Every day" },
   { id:"weekly",  label:"Weekly",  icon:"📅", desc:"Every week" },
@@ -455,7 +465,7 @@ const BuyDataForm = () => {
             onClick={() => setAutoMode(!autoMode)}
             style={{ background: autoMode ? "var(--primary-dim)" : "var(--bg3)", border: autoMode ? "1px solid var(--border2)" : "1px solid var(--border)", borderRadius:"var(--r-sm)", padding:"0.4rem 0.8rem", cursor:"pointer", fontSize:"0.72rem", fontWeight:600, color: autoMode ? "var(--primary-dark)" : "var(--text2)", display:"flex", alignItems:"center", gap:"0.3rem" }}
           >
-            <RefreshCw size={13}/> Auto
+            <RefreshCw size={13}/> Schedule
           </button>
         </div>
       </div>
@@ -542,9 +552,9 @@ const BuyDataForm = () => {
             <p className="input-label">Data Type</p>
             <div style={{ display:"flex", gap:"0.5rem", flexWrap:"wrap" }}>
               {dataTypes.map(t => (
-                <button key={t} onClick={() => { setDataType(t); setSelectedPlan(null); setSearch(""); }}
+                <button key={DATA_TYPE_LABELS[t?.toLowerCase()] || t} onClick={() => { setDataType(t); setSelectedPlan(null); setSearch(""); }}
                   style={{ padding:"0.5rem 1rem", borderRadius:"var(--r-sm)", border: dataType===t ? "2px solid var(--primary)" : "1.5px solid var(--border)", background: dataType===t ? "var(--primary-dim)" : "var(--bg2)", color: dataType===t ? "var(--primary-dark)" : "var(--text2)", fontWeight: dataType===t ? 700 : 400, fontSize:"0.78rem", cursor:"pointer", textTransform:"capitalize", transition:"all 0.2s" }}>
-                  {t}
+                  {DATA_TYPE_LABELS[t?.toLowerCase()] || t}
                 </button>
               ))}
             </div>
