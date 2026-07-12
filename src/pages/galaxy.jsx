@@ -17,7 +17,7 @@ const SERVICES = [
 ];
 
 const STATS = [
-  { value:"500K+", label:"Happy Users",       icon:<Users size={20}/> },
+  { value:"1K+", label:"Transactions",       icon:<Users size={20}/> },
   { value:"₦2B+",  label:"Transactions Done", icon:<TrendingUp size={20}/> },
   { value:"99.9%", label:"Uptime",            icon:<BarChart3 size={20}/> },
   { value:"< 3s",  label:"Avg Delivery",      icon:<Clock size={20}/> },
@@ -75,7 +75,7 @@ const Ticker = () => {
     <>
       <SEO
         title="PayStar – Nigeria's Fastest VTU Platform | Buy Cheap Data, Airtime & Pay Bills Instantly"
-        description="Buy the cheapest MTN, Airtel, Glo and 9mobile data bundles in Nigeria. Instant airtime top-up, DSTV/GOtv subscription, electricity bill payment and WAEC pins — all on one platform. Trusted by 500,000+ Nigerians. Start free today."
+        description="Buy the cheapest MTN, Airtel, Glo and 9mobile data bundles in Nigeria. Instant airtime top-up, DSTV/GOtv subscription, electricity bill payment and WAEC pins — all on one platform. Fast, reliable and growing. Start free today."
         canonical="https://paystar.com.ng/"
         keywords="VTU Nigeria, buy cheap data Nigeria, MTN data bundle, Airtel data plans, Glo data, 9mobile data, buy airtime online Nigeria, DSTV subscription online, GOtv payment, electricity bill payment Nigeria, WAEC pin, PayStar, cheap data plans Nigeria, instant airtime top-up, VTU platform Nigeria, data reseller Nigeria, best VTU Nigeria 2025"
         schema={[
@@ -209,7 +209,7 @@ const LandingPage = () => {
         <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.6}}>
           <div style={{ display:"inline-flex", alignItems:"center", gap:"0.5rem", background:"var(--primary-dim)", border:"1px solid var(--border2)", borderRadius:100, padding:"0.35rem 1rem", fontSize:"0.75rem", fontWeight:600, color:"var(--primary-dark)", marginBottom:"1.5rem" }}>
             <span style={{ width:6, height:6, background:"#16A34A", borderRadius:"50%", display:"inline-block" }}/>
-            Nigeria's #1 VTU Platform — Trusted by 500,000+ users
+            Nigeria's Fast & Reliable VTU Platform
           </div>
         </motion.div>
 
@@ -370,7 +370,7 @@ const LandingPage = () => {
       <section style={{ padding:"5rem 1.5rem", maxWidth:1100, margin:"0 auto" }}>
         <motion.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
           <div className="section-label">Reviews</div>
-          <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em", marginBottom:"0.75rem" }}>500,000+ Happy Nigerians</h2>
+          <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em", marginBottom:"0.75rem" }}>1,000+ Transactions Completed</h2>
           <p style={{ color:"var(--text2)" }}>Don't take our word for it — hear from real PayStar users.</p>
         </motion.div>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))", gap:"1rem" }}>
@@ -409,7 +409,7 @@ const LandingPage = () => {
       <section style={{ background:"linear-gradient(135deg,var(--primary),#C2410C)", padding:"5rem 1.5rem", textAlign:"center" }}>
         <motion.div {...fade()}>
           <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(2rem,5vw,3.5rem)", color:"#fff", letterSpacing:"-0.02em", marginBottom:"1rem" }}>Ready to Get Started?</h2>
-          <p style={{ color:"rgba(255,255,255,0.85)", fontSize:"1.05rem", marginBottom:"2rem", maxWidth:480, margin:"0 auto 2rem" }}>Join 500,000+ Nigerians already using PayStar for cheap data, instant airtime and seamless bill payments.</p>
+          <p style={{ color:"rgba(255,255,255,0.85)", fontSize:"1.05rem", marginBottom:"2rem", maxWidth:480, margin:"0 auto 2rem" }}>Join thousands of Nigerians already using PayStar for cheap data, instant airtime and seamless bill payments.</p>
           <div style={{ display:"flex", gap:"1rem", flexWrap:"wrap", justifyContent:"center" }}>
             <Link to="/accounts/create" style={{ display:"inline-flex", alignItems:"center", gap:"0.5rem", background:"#fff", color:"var(--primary-dark)", padding:"1rem 2.5rem", borderRadius:"var(--r-lg)", fontFamily:"var(--font-display)", fontWeight:700, fontSize:"1rem", textDecoration:"none", transition:"all 0.2s" }}>
               Create Free Account <ArrowRight size={18}/>
