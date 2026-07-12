@@ -24,6 +24,8 @@ const Airtime           = lazy(() => import("../pages/airtime.jsx"));
 const Cable             = lazy(() => import("../pages/cable.jsx"));
 const Electricity       = lazy(() => import("../pages/electricity.jsx"));
 const AccountCard       = lazy(() => import("../pages/accountCreation.jsx"));
+const VirtualCardPage       = lazy(() => import("../pages/virtualCard.jsx"));
+const CreateVirtualCardPage = lazy(() => import("../pages/createVirtualCard.jsx"));
 const PaystackForm      = lazy(() => import("../pages/paystackForm.jsx"));
 const UpdatePinPage      = lazy(() => import("../pages/pinUpdate.jsx"));
 const ChangePasswordPage = lazy(() => import("../pages/changePassword.jsx"));
@@ -120,6 +122,8 @@ const MyRoute = () => (
           <Route path="/airtime"        element={<PrivateRoute element={<Airtime />}            allowedRoles={["user","admin"]} />} />
           <Route path="/cable"          element={<PrivateRoute element={<Cable />}              allowedRoles={["user","admin"]} />} />
           <Route path="/account/generate" element={<PrivateRoute element={<AccountCard />}     allowedRoles={["user","admin"]} />} />
+          <Route path="/cards" element={<PrivateRoute element={<VirtualCardPage />} allowedRoles={["user","admin"]} />} />
+          <Route path="/cards/create" element={<PrivateRoute element={<CreateVirtualCardPage />} allowedRoles={["user","admin"]} />} />
           <Route path="/paystack"       element={<PrivateRoute element={<PaystackForm />}       allowedRoles={["user","admin"]} />} />
           <Route path="/notifications"  element={<PrivateRoute element={<NotificationsPage />} allowedRoles={["user","admin"]} />} />
           <Route path="/notifications/preferences" element={<PrivateRoute element={<NotificationPreferences />} allowedRoles={["user","admin"]} />} />
