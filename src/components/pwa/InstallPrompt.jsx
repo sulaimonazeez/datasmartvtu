@@ -32,7 +32,7 @@ export default function InstallPrompt() {
       const t = setTimeout(() => {
         setShowIOSGuide(true);
         localStorage.setItem('paystar-install-shown', String(installCount + 1));
-      }, 45000); // 45s delay
+      }, 20000); // 20s delay
       return () => clearTimeout(t);
     }
 
@@ -42,7 +42,7 @@ export default function InstallPrompt() {
     const t = setTimeout(() => {
       setShow(true);
       localStorage.setItem('paystar-install-shown', String(installCount + 1));
-    }, 30000); // 30s delay
+    }, 15000); // 15s delay
     return () => clearTimeout(t);
   }, [canInstall]);
 
