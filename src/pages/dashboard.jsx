@@ -15,6 +15,7 @@ import HeroHeader from "../components/dashboard/HeroHeader.jsx";
 import WalletCard from "../components/dashboard/WalletCard.jsx";
 import ServicesGrid from "../components/dashboard/ServicesGrid.jsx";
 import ReferralBanner from "../components/dashboard/ReferralBanner.jsx";
+import StreakWidget from "../components/dashboard/StreakWidget.jsx";
 import TransactionList from "../components/dashboard/TransactionList.jsx";
 import { BottomNav } from "../components/dashboard/BottomNav.jsx";
 import GiveawayModal from "../components/dashboard/GiveawayModal.jsx";
@@ -39,6 +40,7 @@ const Dashboard = () => {
   const [copied, setCopied]             = useState(false);
   const [notifCount, setNotifCount]     = useState(0);
   const [activeCampaign, setActiveCampaign] = useState(null);
+  const [streak, setStreak] = useState(null);
   const [balanceVisible, setBalanceVisible] = useState(
     () => JSON.parse(localStorage.getItem("balVis") ?? "true")
   );
@@ -59,6 +61,7 @@ const Dashboard = () => {
     setRefCode("");
     setNotifCount(0);
     setActiveCampaign(null);
+    setStreak(null);
     setPinModal(false);
     setSuccessModal(false);
     setLoadError(false);
@@ -75,13 +78,14 @@ const Dashboard = () => {
     setLoadError(false);
 
     try {
-      const [balR, txR, pinR, profR, notifR, giveawayR] = await Promise.allSettled([
+      const [balR, txR, pinR, profR, notifR, giveawayR, streakR] = await Promise.allSettled([
         axiosInstance.get("/api/balance",                           { signal: controller.signal }),
         axiosInstance.get("/api/transaction",                      { signal: controller.signal }),
         axiosInstance.get("/api/pin/status",                       { signal: controller.signal }),
         axiosInstance.get("/api/profile",                          { signal: controller.signal }),
         axiosInstance.get("/api/notifications?limit=1&unread=true",{ signal: controller.signal }),
         fetchActiveCampaign(),
+        axiosInstance.get("/api/streak", { signal: controller.signal }),
       ]);
 
       if (controller.signal.aborted) return;
@@ -98,6 +102,7 @@ const Dashboard = () => {
       if (profR.status   === "fulfilled") setRefCode(profR.value.data?.referralCode ?? "");
       if (notifR.status  === "fulfilled") setNotifCount(notifR.value.data?.unreadCount ?? 0);
       if (giveawayR.status === "fulfilled") setActiveCampaign(giveawayR.value?.campaign || null);
+      if (streakR.status   === "fulfilled") setStreak(streakR.value.data ?? null);
     } catch (err) {
       if (!controller.signal.aborted) {
         console.error("Dashboard load failed:", err);
@@ -201,6 +206,7 @@ const Dashboard = () => {
         </div>
       </div>
 
+
       <div style={{ maxWidth: 480, margin: "0 auto", padding: "0 1.25rem" }}>
         {loadError && (
           <div role="alert" style={{
@@ -247,6 +253,8 @@ const Dashboard = () => {
         )}
 
         <ServicesGrid services={SERVICES} />
+
+        <StreakWidget streak={streak} />
 
         {/* Active Giveaway Banner */}
         {!loading && activeCampaign && (
