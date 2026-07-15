@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import axiosInstance from "../api/utilities.jsx";
 import PinModal from "../components/ui/pinModal.jsx";
 import TransactionModal from "../components/ui/transactionResponse.jsx";
+import PurchaseConfirmModal from "../components/ui/PurchaseConfirmModal.jsx";
 import { BottomNav } from "../components/dashboard/BottomNav.jsx";
 import { emitBalanceUpdate } from "../context/balanceEvents.js";
 import { getErrorMessage } from "../utils/getErrorMessage.js";
@@ -507,7 +508,7 @@ const Airtime = () => {
 
           {/* Buy button — unchanged */}
           <button
-            onClick={() => { if (!canProceed) return; setPinOpen(true); }}
+            onClick={() => { if (!canProceed) return; setConfirmOpen(true); }}
             disabled={loading || !canProceed}
             className="btn btn-primary btn-lg"
             style={{ width:"100%", justifyContent:"center" }}
@@ -540,7 +541,18 @@ const Airtime = () => {
           <span style={{ fontSize:"0.75rem", color:"var(--text3)" }}>🔒 Instant refund if delivery fails</span>
         </div>
 
-        <PinModal open={pinOpen} onClose={() => setPinOpen(false)} onSubmit={verifyPin} />
+        <PurchaseConfirmModal
+        open={confirmOpen}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={() => { setConfirmOpen(false); setPinOpen(true); }}
+        details={canSubmit ? {
+          type:    "Airtime Purchase",
+          network: network?.toUpperCase(),
+          phone,
+          amount,
+        } : null}
+      />
+      <PinModal open={pinOpen} onClose={() => setPinOpen(false)} onSubmit={verifyPin} />
         <BottomNav active="home" />
       </div>
     </>

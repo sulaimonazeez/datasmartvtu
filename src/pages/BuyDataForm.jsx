@@ -5,6 +5,7 @@ import { ArrowLeft, Search, Clock, RefreshCw, CheckCircle2, UserPlus, Users, Tra
 import axiosInstance from "../api/utilities.jsx";
 import PinModal from "../components/ui/pinModal.jsx";
 import TransactionModal from "../components/ui/transactionResponse.jsx";
+import PurchaseConfirmModal from "../components/ui/PurchaseConfirmModal.jsx";
 import { BottomNav } from "../components/dashboard/BottomNav.jsx";
 import { emitBalanceUpdate } from "../context/balanceEvents.js";
 import { getErrorMessage } from "../utils/getErrorMessage.js";
@@ -228,6 +229,7 @@ const BuyDataForm = () => {
   const [fetching, setFetching]         = useState(true);
   const [loading, setLoading]           = useState(false);
   const [pinOpen, setPinOpen]           = useState(false);
+  const [confirmOpen, setConfirmOpen]   = useState(false);
   const [transaction, setTransaction]   = useState(null);
   const [modalOpen, setModalOpen]       = useState(false);
 
@@ -636,7 +638,7 @@ const BuyDataForm = () => {
 
         {/* ── Buy Button — unchanged ── */}
         <button
-          onClick={() => { if (!canProceed) { alert("Please fill all fields"); return; } setPinOpen(true); }}
+          onClick={() => { if (!canProceed) { alert("Please fill all fields"); return; } setConfirmOpen(true); }}
           disabled={loading || !canProceed}
           className="btn btn-primary btn-lg"
           style={{ width:"100%", justifyContent:"center" }}
@@ -667,7 +669,19 @@ const BuyDataForm = () => {
           <span style={{ fontSize:"0.75rem", color:"var(--text3)" }}>🔒 Instant refund if delivery fails</span>
         </div>
 
-        <PinModal open={pinOpen} onClose={() => setPinOpen(false)} onSubmit={verifyPin} />
+        <PurchaseConfirmModal
+        open={confirmOpen}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={() => { setConfirmOpen(false); setPinOpen(true); }}
+        details={canProceed ? {
+          type:    "Data Purchase",
+          network: network?.toUpperCase(),
+          phone,
+          plan:    selectedPlan?.plan,
+          amount:  selectedPlan?.price,
+        } : null}
+      />
+      <PinModal open={pinOpen} onClose={() => setPinOpen(false)} onSubmit={verifyPin} />
       <BottomNav active="home" />
     </div>
   );
