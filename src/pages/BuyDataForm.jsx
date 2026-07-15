@@ -8,6 +8,7 @@ import TransactionModal from "../components/ui/transactionResponse.jsx";
 import PurchaseConfirmModal from "../components/ui/PurchaseConfirmModal.jsx";
 import { BottomNav } from "../components/dashboard/BottomNav.jsx";
 import { emitBalanceUpdate } from "../context/balanceEvents.js";
+import { useToast } from "../context/ToastContext.jsx";
 import { getErrorMessage } from "../utils/getErrorMessage.js";
 
 const NETWORKS = [
@@ -220,6 +221,7 @@ const SaveRecipientModal = ({ open, onClose, phone, network, onSave }) => {
 
 const BuyDataForm = () => {
   const navigate = useNavigate();
+  const toast = useToast();
   const [plansData, setPlansData]       = useState({});
   const [network, setNetwork]           = useState("");
   const [dataType, setDataType]         = useState("");
@@ -336,7 +338,18 @@ const BuyDataForm = () => {
       });
       setModalOpen(true);
       emitBalanceUpdate(res.data?.data?.newBalance);
-      if (res.status === 200) resetIdempotencyKey();
+      if (res.status === 200) {
+        resetIdempotencyKey();
+        navigator.vibrate?.([100, 50, 100]);
+        if (res.data?.data?.streakDay) {
+          toast.success(
+            `🔥 Day ${res.data.data.streakDay}/7 streak!`,
+            res.data.data.streakDay === 7
+              ? "Streak complete! Claim your free 300MB 🎉"
+              : "Keep buying daily to earn free data"
+          );
+        }
+      }
     } catch (err) {
       setTransaction({ status: err.response?.status || 500, message: getErrorMessage(err), refundApplied: err.response?.data?.data?.refundApplied || false, amount: err.response?.data?.data?.amount });
       setModalOpen(true);

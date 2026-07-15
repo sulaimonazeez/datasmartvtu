@@ -3,6 +3,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 import { AuthProvider } from "./context/authContext.jsx";
 import { ToastProvider } from "./context/ToastContext.jsx";
 import { PWAProvider } from "./context/PWAContext.jsx";
+import ErrorBoundary from "./components/core/ErrorBoundary.jsx";
 import MyRoute from "./routes/routes.jsx";
 import NetworkBanner from "./components/pwa/NetworkBanner.jsx";
 import UpdateBanner from "./components/pwa/UpdateBanner.jsx";
@@ -39,7 +40,9 @@ function App() {
             <BackgroundSyncListener />
 
             {/* Main app */}
-            <MyRoute />
+            <ErrorBoundary>
+              <MyRoute />
+            </ErrorBoundary>
           </PWAProvider>
         </ToastProvider>
       </AuthProvider>

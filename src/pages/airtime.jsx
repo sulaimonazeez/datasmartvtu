@@ -194,6 +194,7 @@ const Airtime = () => {
   const [pinOpen, setPinOpen]         = useState(false);
   const [transaction, setTransaction] = useState(null);
   const [modalOpen, setModalOpen]     = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   // Recipients state
   const [recipients, setRecipients]       = useState(loadRecipients);
@@ -262,7 +263,18 @@ const Airtime = () => {
       });
       setModalOpen(true);
       emitBalanceUpdate(res.data?.data?.newBalance);
-      if (res.status === 200) resetIdempotencyKey();
+      if (res.status === 200) {
+        resetIdempotencyKey();
+        navigator.vibrate?.([100, 50, 100]);
+        if (res.data?.data?.streakDay) {
+          toast.success(
+            `🔥 Day ${res.data.data.streakDay}/7 streak!`,
+            res.data.data.streakDay === 7
+              ? "Streak complete! Claim your free 300MB 🎉"
+              : "Keep buying daily to earn free data"
+          );
+        }
+      }
     } catch (err) {
       setTransaction({ status: err.response?.status || 500, message: getErrorMessage(err), refundApplied: err.response?.data?.data?.refundApplied || false, amount: err.response?.data?.data?.amount });
       setModalOpen(true);
@@ -545,7 +557,7 @@ const Airtime = () => {
         open={confirmOpen}
         onCancel={() => setConfirmOpen(false)}
         onConfirm={() => { setConfirmOpen(false); setPinOpen(true); }}
-        details={canSubmit ? {
+        details={canProceed ? {
           type:    "Airtime Purchase",
           network: network?.toUpperCase(),
           phone,
