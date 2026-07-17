@@ -7,6 +7,7 @@ export default function Hero({ onCTAClick }) {
   return (
     <section className="min-h-screen flex items-center justify-center relative z-10">
       <div className="container mx-auto px-6 lg:px-20">
+       {/* updating.... */}
 
         {/* Animate only text/card, skip on reduced motion or mobile */}
         <motion.div

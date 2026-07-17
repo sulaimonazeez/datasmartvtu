@@ -31,6 +31,7 @@ function loadRecipients() {
 }
 function persistRecipients(list) {
   try { localStorage.setItem(RECIPIENTS_KEY, JSON.stringify(list)); } catch {}
+}
 
 // ── Last used airtime amount per recipient (Quick Buy) ──────────────────────
 const AIRTIME_LAST_KEY = "paystar_last_airtime"; // { [phone]: { network, amount } }
@@ -44,7 +45,6 @@ function saveLastAirtime(phone, data) {
     all[phone] = data;
     localStorage.setItem(AIRTIME_LAST_KEY, JSON.stringify(all));
   } catch {}
-}
 }
 
 // ── RecipientsSheet ───────────────────────────────────────────────────────────
