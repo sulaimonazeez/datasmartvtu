@@ -53,6 +53,20 @@ function persistRecipients(list) {
   try { localStorage.setItem(RECIPIENTS_KEY, JSON.stringify(list)); } catch {}
 }
 
+// ── Last used plan per recipient (Quick Buy) ────────────────────────────────
+const LAST_PLAN_KEY = "paystar_last_plans"; // { [phone]: { network, dataType, planCode, planLabel, price } }
+
+function loadLastPlans() {
+  try { return JSON.parse(localStorage.getItem(LAST_PLAN_KEY) || "{}"); } catch { return {}; }
+}
+function saveLastPlan(phone, data) {
+  try {
+    const plans = loadLastPlans();
+    plans[phone] = data;
+    localStorage.setItem(LAST_PLAN_KEY, JSON.stringify(plans));
+  } catch {}
+}
+
 // ── Sub-components ────────────────────────────────────────────────────────────
 
 const Skeleton = ({ className }) => <div className={`skeleton ${className}`} />;
@@ -226,6 +240,7 @@ const BuyDataForm = () => {
   const [network, setNetwork]           = useState("");
   const [dataType, setDataType]         = useState("");
   const [selectedPlan, setSelectedPlan] = useState(null);
+  const [pendingPlanCode, setPendingPlanCode] = useState(null);
   const [phone, setPhone]               = useState("");
   const [search, setSearch]             = useState("");
   const [fetching, setFetching]         = useState(true);
@@ -287,6 +302,16 @@ const BuyDataForm = () => {
 
   const dataTypes     = useMemo(() => network ? Object.keys(plansData[network] || {}) : [], [network, plansData]);
   const allPlans      = useMemo(() => (network && dataType) ? (plansData[network]?.[dataType] || []) : [], [network, dataType, plansData]);
+
+  // Quick Buy — apply pending plan once plans for this network/type have loaded
+  useEffect(() => {
+    if (!pendingPlanCode || !allPlans.length) return;
+    const match = allPlans.find(p => p.code === pendingPlanCode);
+    if (match) {
+      setSelectedPlan(match);
+      setPendingPlanCode(null);
+    }
+  }, [allPlans, pendingPlanCode]);
   const filteredPlans = useMemo(() => search ? allPlans.filter(p => p.plan.toLowerCase().includes(search.toLowerCase()) || String(p.price).includes(search)) : allPlans, [allPlans, search]);
 
   const canProceed = network && dataType && selectedPlan && phone.length >= 10;
@@ -298,6 +323,14 @@ const BuyDataForm = () => {
   const handleSelectRecipient = useCallback((r) => {
     setPhone(r.phone);
     if (r.network) { setNetwork(r.network); setDataType(""); setSelectedPlan(null); }
+
+    // Quick Buy — pre-select last used plan for this recipient
+    const last = loadLastPlans()[r.phone];
+    if (last) {
+      setNetwork(last.network);
+      setDataType(last.dataType);
+      setPendingPlanCode(last.planCode);
+    }
   }, []);
 
   const handleSaveRecipient = useCallback((name) => {
@@ -338,6 +371,15 @@ const BuyDataForm = () => {
       });
       setModalOpen(true);
       emitBalanceUpdate(res.data?.data?.newBalance);
+      if (res.status === 200) {
+        saveLastPlan(phone, {
+          network,
+          dataType,
+          planCode:  selectedPlan.code,
+          planLabel: selectedPlan.plan,
+          price:     selectedPlan.price,
+        });
+      }
       if (res.status === 200) {
         resetIdempotencyKey();
         navigator.vibrate?.([100, 50, 100]);
@@ -588,15 +630,22 @@ const BuyDataForm = () => {
               </div>
             </div>
             <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:"0.6rem", maxHeight:320, overflowY:"auto", paddingRight:2 }}>
-              {filteredPlans.map((p, i) => (
+              {(() => { const lastPlanCode = loadLastPlans()[phone]?.planCode; return filteredPlans.map((p, i) => (
                 <div key={i} className={`plan-card ${selectedPlan?.code===p.code?"selected":""}`}
                   onClick={() => setSelectedPlan(p)}>
-                  <div className="plan-size">{p.plan}</div>
+                  <div className="plan-size">
+                    {p.plan}
+                    {p.code === lastPlanCode && (
+                      <span style={{ fontSize:"0.6rem", fontWeight:700, color:"var(--primary)", background:"var(--primary-dim)", borderRadius:100, padding:"0.1rem 0.4rem", marginLeft:"0.35rem" }}>
+                        Last used
+                      </span>
+                    )}
+                  </div>
                   <div className="plan-price">₦{Number(p.price).toLocaleString()}</div>
                   <div className="plan-validity">{p.validity}</div>
                   {selectedPlan?.code===p.code && <CheckCircle2 size={14} style={{color:"var(--primary)",margin:"0.3rem auto 0"}}/>}
                 </div>
-              ))}
+              )); })()}
               {filteredPlans.length === 0 && <p style={{gridColumn:"1/-1",textAlign:"center",color:"var(--text3)",fontSize:"0.82rem",padding:"1rem 0"}}>No plans found</p>}
             </div>
 

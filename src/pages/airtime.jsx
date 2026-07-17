@@ -31,6 +31,20 @@ function loadRecipients() {
 }
 function persistRecipients(list) {
   try { localStorage.setItem(RECIPIENTS_KEY, JSON.stringify(list)); } catch {}
+
+// ── Last used airtime amount per recipient (Quick Buy) ──────────────────────
+const AIRTIME_LAST_KEY = "paystar_last_airtime"; // { [phone]: { network, amount } }
+
+function loadLastAirtime() {
+  try { return JSON.parse(localStorage.getItem(AIRTIME_LAST_KEY) || "{}"); } catch { return {}; }
+}
+function saveLastAirtime(phone, data) {
+  try {
+    const all = loadLastAirtime();
+    all[phone] = data;
+    localStorage.setItem(AIRTIME_LAST_KEY, JSON.stringify(all));
+  } catch {}
+}
 }
 
 // ── RecipientsSheet ───────────────────────────────────────────────────────────
@@ -223,6 +237,13 @@ const Airtime = () => {
     setPhone(r.phone);
     // Auto-select their network if saved
     if (r.network) setNetwork(r.network);
+
+    // Quick Buy — pre-select last used amount for this recipient
+    const last = loadLastAirtime()[r.phone];
+    if (last) {
+      setNetwork(last.network);
+      setAmount(last.amount);
+    }
   }, []);
 
   const handleSaveRecipient = useCallback((name) => {
@@ -264,6 +285,7 @@ const Airtime = () => {
       setModalOpen(true);
       emitBalanceUpdate(res.data?.data?.newBalance);
       if (res.status === 200) {
+        saveLastAirtime(phone, { network, amount });
         resetIdempotencyKey();
         navigator.vibrate?.([100, 50, 100]);
         if (res.data?.data?.streakDay) {
