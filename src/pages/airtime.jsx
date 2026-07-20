@@ -12,10 +12,10 @@ import { getErrorMessage } from "../utils/getErrorMessage.js";
 import { useToast } from "../context/ToastContext.jsx";
 
 const NETWORKS = [
-  { id: "mtn",     label: "MTN",     logo: "https://ella.ng/assets/images/icons/mtn.png" },
-  { id: "airtel",  label: "Airtel",  logo: "https://ella.ng/assets/images/icons/airtel.png" },
-  { id: "glo",     label: "Glo",     logo: "https://ella.ng/assets/images/icons/glo.png" },
-  { id: "mobile9", label: "9mobile", logo: "https://ella.ng/assets/images/icons/9mobile.png" },
+  { id: "mtn",     label: "MTN",     logo: "/networks/mtn.png" },
+  { id: "airtel",  label: "Airtel",  logo: "/networks/airtel.png" },
+  { id: "glo",     label: "Glo",     logo: "/networks/glo.png" },
+  { id: "mobile9", label: "9mobile", logo: "/networks/9mobile.png" },
 ];
 
 const QUICK_AMOUNTS = [100, 200, 500, 1000, 2000, 5000];

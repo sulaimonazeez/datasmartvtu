@@ -33,10 +33,10 @@ const FEATURES = [
 ];
 
 const NETWORKS = [
-  { name:"MTN",     logo:"https://ella.ng/assets/images/icons/mtn.png" },
-  { name:"Airtel",  logo:"https://ella.ng/assets/images/icons/airtel.png" },
-  { name:"Glo",     logo:"https://ella.ng/assets/images/icons/glo.png" },
-  { name:"9mobile", logo:"https://ella.ng/assets/images/icons/9mobile.png" },
+  { name:"MTN",     logo:"/networks/mtn.png" },
+  { name:"Airtel",  logo:"/networks/airtel.png" },
+  { name:"Glo",     logo:"/networks/glo.png" },
+  { name:"9mobile", logo:"/networks/9mobile.png" },
 ];
 
 const TESTIMONIALS = [

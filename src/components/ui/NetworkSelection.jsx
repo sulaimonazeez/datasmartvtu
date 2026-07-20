@@ -4,19 +4,19 @@ import React from "react";
 const networks = [
   {
     name: "mtn",
-    logo: "https://ella.ng/assets/images/icons/mtn.png",
+    logo: "/networks/mtn.png",
   },
   {
     name: "airtel",
-    logo: "https://ella.ng/assets/images/icons/airtel.png",
+    logo: "/networks/airtel.png",
   },
   {
     name: "glo",
-    logo: "https://ella.ng/assets/images/icons/glo.png",
+    logo: "/networks/glo.png",
   },
   {
     name: "mobile9",
-    logo: "https://ella.ng/assets/images/icons/9mobile.png",
+    logo: "/networks/9mobile.png",
   },
 ];
 

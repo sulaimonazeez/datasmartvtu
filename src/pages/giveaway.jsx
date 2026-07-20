@@ -23,10 +23,10 @@ import { emitBalanceUpdate } from "../context/balanceEvents.js";
 // ── Constants ─────────────────────────────────────────────────────────────
 
 const NETWORKS = [
-  { id: "mtn",     label: "MTN",     logo: "https://ella.ng/assets/images/icons/mtn.png",     color: "#FFCC00" },
-  { id: "airtel",  label: "Airtel",  logo: "https://ella.ng/assets/images/icons/airtel.png",  color: "#FF0000" },
-  { id: "glo",     label: "Glo",     logo: "https://ella.ng/assets/images/icons/glo.png",     color: "#00A86B" },
-  { id: "mobile9", label: "9mobile", logo: "https://ella.ng/assets/images/icons/9mobile.png", color: "#006600" },
+  { id: "mtn",     label: "MTN",     logo: "/networks/mtn.png",     color: "#FFCC00" },
+  { id: "airtel",  label: "Airtel",  logo: "/networks/airtel.png",  color: "#FF0000" },
+  { id: "glo",     label: "Glo",     logo: "/networks/glo.png",     color: "#00A86B" },
+  { id: "mobile9", label: "9mobile", logo: "/networks/9mobile.png", color: "#006600" },
 ];
 
 // ── Helpers ───────────────────────────────────────────────────────────────
