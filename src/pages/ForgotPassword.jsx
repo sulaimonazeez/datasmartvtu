@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Mail, ArrowRight, ArrowLeft, Lock, Eye, EyeOff, CheckCircle2 } from "lucide-react";
@@ -163,7 +163,7 @@ export default function ForgotPassword() {
     <>
     <div style={{ minHeight: "100vh", display: "flex", background: "var(--bg)", fontFamily: "var(--font-body)", alignItems: "center", justifyContent: "center", padding: "2rem 1rem" }}>
 
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -193,11 +193,11 @@ export default function ForgotPassword() {
 
         {/* Success redirect card */}
         {done && (
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
+          <m.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
             style={{ background: "var(--success-bg)", border: "1.5px solid #BBF7D0", borderRadius: "var(--r)", padding: "1.5rem", textAlign: "center" }}>
             <CheckCircle2 size={36} style={{ color: "var(--success)", marginBottom: "0.5rem" }} />
             <p style={{ margin: 0, color: "var(--success)", fontWeight: 600 }}>Taking you to login...</p>
-          </motion.div>
+          </m.div>
         )}
 
         {!done && (
@@ -206,16 +206,16 @@ export default function ForgotPassword() {
             {/* Messages */}
             <AnimatePresence>
               {error && (
-                <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                   style={{ background: "var(--error-bg)", border: "1.5px solid #FECACA", borderRadius: "var(--r)", padding: "0.7rem 1rem", marginBottom: "1.25rem", color: "var(--error)", fontSize: "0.83rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   ⚠️ {error}
-                </motion.div>
+                </m.div>
               )}
               {success && (
-                <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                   style={{ background: "var(--success-bg)", border: "1.5px solid #BBF7D0", borderRadius: "var(--r)", padding: "0.7rem 1rem", marginBottom: "1.25rem", color: "var(--success)", fontSize: "0.83rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <CheckCircle2 size={15} /> {success}
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
 
@@ -230,11 +230,11 @@ export default function ForgotPassword() {
                       value={email} onChange={e => setEmail(e.target.value)} style={{ paddingLeft: 38 }} />
                   </div>
                 </div>
-                <motion.button type="submit" disabled={loading}
+                <m.button type="submit" disabled={loading}
                   whileHover={!loading ? { translateY: -1 } : {}} whileTap={!loading ? { scale: 0.98 } : {}}
                   className="btn btn-primary btn-lg" style={{ width: "100%", justifyContent: "center" }}>
                   {loading ? <><span className="spinner" /> Sending OTP...</> : <>Send OTP <ArrowRight size={16} /></>}
-                </motion.button>
+                </m.button>
               </form>
             )}
 
@@ -268,11 +268,11 @@ export default function ForgotPassword() {
                   </div>
                 </div>
 
-                <motion.button type="submit" disabled={loading}
+                <m.button type="submit" disabled={loading}
                   whileHover={!loading ? { translateY: -1 } : {}} whileTap={!loading ? { scale: 0.98 } : {}}
                   className="btn btn-primary btn-lg" style={{ width: "100%", justifyContent: "center" }}>
                   {loading ? <><span className="spinner" /> Verifying...</> : <>Verify OTP <ArrowRight size={16} /></>}
-                </motion.button>
+                </m.button>
 
                 <button type="button" onClick={() => { clearMessages(); setOtp(["","","","","",""]); handleSendOtp({ preventDefault: () => {} }); }}
                   style={{ background: "none", border: "none", color: "var(--primary)", fontSize: "0.82rem", cursor: "pointer", fontWeight: 600 }}>
@@ -310,11 +310,11 @@ export default function ForgotPassword() {
                   </div>
                 </div>
 
-                <motion.button type="submit" disabled={loading}
+                <m.button type="submit" disabled={loading}
                   whileHover={!loading ? { translateY: -1 } : {}} whileTap={!loading ? { scale: 0.98 } : {}}
                   className="btn btn-primary btn-lg" style={{ width: "100%", justifyContent: "center" }}>
                   {loading ? <><span className="spinner" /> Resetting...</> : <>Reset Password <ArrowRight size={16} /></>}
-                </motion.button>
+                </m.button>
               </form>
             )}
 
@@ -326,7 +326,7 @@ export default function ForgotPassword() {
             </div>
           </div>
         )}
-      </motion.div>
+      </m.div>
     </div>
     </>
   );

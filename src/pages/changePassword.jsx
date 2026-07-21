@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, KeyRound, Eye, EyeOff,
   CheckCircle2, AlertCircle, ShieldCheck,
@@ -155,7 +155,7 @@ const ChangePasswordPage = () => {
         <div style={{ maxWidth: 480, margin: "0 auto", padding: "1.75rem 1.25rem" }}>
 
           {/* Icon + title */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             style={{ textAlign: "center", marginBottom: "2rem" }}
@@ -173,14 +173,14 @@ const ChangePasswordPage = () => {
             <p style={{ color: "var(--text3)", fontSize: "0.85rem" }}>
               Enter your current password then choose a new one
             </p>
-          </motion.div>
+          </m.div>
 
           {/* Banner */}
           <AnimatePresence mode="wait">
             {message && (() => {
               const { bg, border, color, Icon } = BANNER[message.type] ?? BANNER.error;
               return (
-                <motion.div
+                <m.div
                   key={message.text}
                   initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                   style={{
@@ -192,13 +192,13 @@ const ChangePasswordPage = () => {
                 >
                   <Icon size={16} style={{ flexShrink: 0 }} />
                   {message.text}
-                </motion.div>
+                </m.div>
               );
             })()}
           </AnimatePresence>
 
           {/* Form */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08 }}
@@ -260,7 +260,7 @@ const ChangePasswordPage = () => {
                 </p>
               )}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Tips */}
           <div style={{
@@ -275,7 +275,7 @@ const ChangePasswordPage = () => {
           </div>
 
           {/* Submit */}
-          <motion.button
+          <m.button
             onClick={handleChange}
             disabled={!canSubmit}
             whileHover={canSubmit ? { translateY: -1 } : {}}
@@ -287,7 +287,7 @@ const ChangePasswordPage = () => {
               ? <><span className="spinner" /> Updating Password…</>
               : <><ShieldCheck size={17} /> Change Password</>
             }
-          </motion.button>
+          </m.button>
 
           {/* Forgot password link */}
           <button
@@ -305,7 +305,7 @@ const ChangePasswordPage = () => {
         {/* Success overlay */}
         <AnimatePresence>
           {success && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -316,7 +316,7 @@ const ChangePasswordPage = () => {
                 padding: "1.5rem",
               }}
             >
-              <motion.div
+              <m.div
                 initial={{ scale: 0.85, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 style={{
@@ -339,8 +339,8 @@ const ChangePasswordPage = () => {
                 <p style={{ color: "var(--text3)", fontSize: "0.875rem" }}>
                   Your account password has been updated successfully.
                 </p>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           )}
         </AnimatePresence>
 

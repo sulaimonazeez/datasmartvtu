@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, ShieldCheck, Lock, CheckCircle2,
   AlertCircle, Mail, RefreshCw, KeyRound,
@@ -100,7 +100,7 @@ const Banner = ({ msg }) => {
   if (!msg) return null;
   const { bg, border, color, Icon } = BANNER[msg.type] ?? BANNER.error;
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
       style={{
         display: "flex", alignItems: "center", gap: "0.6rem",
@@ -111,7 +111,7 @@ const Banner = ({ msg }) => {
     >
       <Icon size={16} style={{ flexShrink: 0 }} />
       {msg.text}
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -268,7 +268,7 @@ const UpdatePinPage = () => {
         <div style={{ maxWidth: 480, margin: "0 auto", padding: "1.75rem 1.25rem" }}>
 
           {/* Icon + title */}
-          <motion.div
+          <m.div
             key={screen}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -288,7 +288,7 @@ const UpdatePinPage = () => {
               {meta.title}
             </h2>
             <p style={{ color: "var(--text3)", fontSize: "0.85rem" }}>{meta.subtitle}</p>
-          </motion.div>
+          </m.div>
 
           {/* Banner */}
           <AnimatePresence mode="wait">
@@ -297,7 +297,7 @@ const UpdatePinPage = () => {
 
           {/* ── UPDATE screen ─────────────────────────────────────────── */}
           {screen === SCREEN.UPDATE && (
-            <motion.div key="update" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <m.div key="update" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
               <div style={{
                 background: "var(--bg2)", border: "1px solid var(--border)",
                 borderRadius: "var(--r-xl)", padding: "1.75rem",
@@ -320,7 +320,7 @@ const UpdatePinPage = () => {
                 </p>
               </div>
 
-              <motion.button
+              <m.button
                 onClick={handleUpdatePin}
                 disabled={loading || oldPin.length < 4 || newPin.length < 4}
                 whileHover={!loading ? { translateY: -1 } : {}}
@@ -332,7 +332,7 @@ const UpdatePinPage = () => {
                   ? <><span className="spinner" /> Updating PIN…</>
                   : <><ShieldCheck size={17} /> Update PIN</>
                 }
-              </motion.button>
+              </m.button>
 
               {/* Forgot PIN link */}
               <button
@@ -345,12 +345,12 @@ const UpdatePinPage = () => {
               >
                 Forgot PIN? Reset via email
               </button>
-            </motion.div>
+            </m.div>
           )}
 
           {/* ── LOCKED screen ─────────────────────────────────────────── */}
           {screen === SCREEN.LOCKED && (
-            <motion.div key="locked" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+            <m.div key="locked" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
               <div style={{
                 background: "var(--bg2)", border: "1px solid #FECACA",
                 borderRadius: "var(--r-xl)", padding: "1.75rem",
@@ -376,7 +376,7 @@ const UpdatePinPage = () => {
                   </div>
                 </div>
 
-                <motion.button
+                <m.button
                   onClick={handleRequestOtp}
                   disabled={loading}
                   whileHover={{ translateY: -1 }}
@@ -388,14 +388,14 @@ const UpdatePinPage = () => {
                     ? <><span className="spinner" /> Sending code…</>
                     : <><Mail size={17} /> Send Reset Code to Email</>
                   }
-                </motion.button>
+                </m.button>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* ── RESET STEP 1: explain + send OTP ─────────────────────── */}
           {screen === SCREEN.RESET_EMAIL && (
-            <motion.div key="reset_email" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+            <m.div key="reset_email" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
               <div style={{
                 background: "var(--bg2)", border: "1px solid var(--border)",
                 borderRadius: "var(--r-xl)", padding: "1.75rem",
@@ -417,7 +417,7 @@ const UpdatePinPage = () => {
                 </div>
               </div>
 
-              <motion.button
+              <m.button
                 onClick={handleRequestOtp}
                 disabled={loading}
                 whileHover={{ translateY: -1 }}
@@ -429,7 +429,7 @@ const UpdatePinPage = () => {
                   ? <><span className="spinner" /> Sending code…</>
                   : <><Mail size={17} /> Send Reset Code to My Email</>
                 }
-              </motion.button>
+              </m.button>
 
               <button
                 onClick={() => goTo(SCREEN.UPDATE)}
@@ -441,12 +441,12 @@ const UpdatePinPage = () => {
               >
                 ← I remember my PIN
               </button>
-            </motion.div>
+            </m.div>
           )}
 
           {/* ── RESET STEP 2: enter OTP + new PIN ────────────────────── */}
           {screen === SCREEN.RESET_OTP && (
-            <motion.div key="reset_otp" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+            <m.div key="reset_otp" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
               <div style={{
                 background: "var(--bg2)", border: "1px solid var(--border)",
                 borderRadius: "var(--r-xl)", padding: "1.75rem",
@@ -482,7 +482,7 @@ const UpdatePinPage = () => {
                 <PinBox label="New PIN" value={resetPin} onChange={setResetPin} />
               </div>
 
-              <motion.button
+              <m.button
                 onClick={handleConfirmReset}
                 disabled={loading || otp.length < 6 || resetPin.length < 4}
                 whileHover={!loading ? { translateY: -1 } : {}}
@@ -494,7 +494,7 @@ const UpdatePinPage = () => {
                   ? <><span className="spinner" /> Resetting PIN…</>
                   : <><ShieldCheck size={17} /> Reset PIN</>
                 }
-              </motion.button>
+              </m.button>
 
               {/* Resend */}
               <button
@@ -511,14 +511,14 @@ const UpdatePinPage = () => {
                 <RefreshCw size={14} />
                 Didn't receive the code? Resend
               </button>
-            </motion.div>
+            </m.div>
           )}
         </div>
 
         {/* ── Success overlay ────────────────────────────────────────── */}
         <AnimatePresence>
           {screen === SCREEN.SUCCESS && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -529,7 +529,7 @@ const UpdatePinPage = () => {
                 padding: "1.5rem",
               }}
             >
-              <motion.div
+              <m.div
                 initial={{ scale: 0.85, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 style={{
@@ -552,8 +552,8 @@ const UpdatePinPage = () => {
                 <p style={{ color: "var(--text3)", fontSize: "0.875rem" }}>
                   Your transaction PIN has been changed successfully.
                 </p>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           )}
         </AnimatePresence>
 

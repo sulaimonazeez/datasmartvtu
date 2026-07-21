@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, RefreshCw, Wifi, Phone, Clock, CheckCircle2,
   Search, Trash2, ToggleLeft, ToggleRight, Plus, Calendar,
@@ -47,7 +47,7 @@ const Skeleton = ({ h = 48, r = "var(--r)" }) => (
 const ScheduleCard = ({ schedule, onToggle, onDelete }) => {
   const net = NETWORKS.find(n => n.id === schedule.network);
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, x: -20 }}
@@ -110,7 +110,7 @@ const ScheduleCard = ({ schedule, onToggle, onDelete }) => {
           <Trash2 size={15} />
         </button>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -331,7 +331,7 @@ const AutoBuyPage = () => {
         {/* ── Success banner ── */}
         <AnimatePresence>
           {successMsg && (
-            <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+            <m.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
               style={{
                 margin: "0.75rem 1.25rem 0", display: "flex", alignItems: "center", gap: "0.5rem",
                 background: "var(--success-bg)", border: "1.5px solid #BBF7D0",
@@ -339,7 +339,7 @@ const AutoBuyPage = () => {
                 color: "var(--success)", fontSize: "0.85rem", fontWeight: 600,
               }}>
               <CheckCircle2 size={16} /> {successMsg}
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
 
@@ -413,7 +413,7 @@ const AutoBuyPage = () => {
             {/* Error */}
             <AnimatePresence>
               {errorMsg && (
-                <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                <m.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                   style={{
                     display: "flex", alignItems: "center", gap: "0.5rem",
                     background: "var(--error-bg)", border: "1.5px solid #FECACA",
@@ -421,7 +421,7 @@ const AutoBuyPage = () => {
                     color: "var(--error)", fontSize: "0.85rem", fontWeight: 600,
                   }}>
                   <AlertCircle size={16} /> {errorMsg}
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
 
@@ -626,7 +626,7 @@ const AutoBuyPage = () => {
 
             {/* ── Summary ── */}
             {canSave && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                 style={{
                   background: "var(--primary-dim)", border: "1.5px solid var(--border2)",
@@ -650,7 +650,7 @@ const AutoBuyPage = () => {
                     <span style={{ fontSize: "0.78rem", fontWeight: 600, color: "var(--primary-dark)" }}>{v}</span>
                   </div>
                 ))}
-              </motion.div>
+              </m.div>
             )}
 
             {/* ── Save button ── */}

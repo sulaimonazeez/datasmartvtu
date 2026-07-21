@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useRef, useState, useContext, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Lock, Mail, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/authContext.jsx";
@@ -118,7 +118,7 @@ const Login = () => {
 
         {/* Right: form panel */}
         <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", padding:"2rem 1.5rem" }}>
-          <motion.div
+          <m.div
             initial={{ opacity:0, y:24 }}
             animate={{ opacity:1, y:0 }}
             transition={{ duration:0.45, ease:[0.22,1,0.36,1] }}
@@ -139,10 +139,10 @@ const Login = () => {
 
             <AnimatePresence>
               {error && (
-                <motion.div initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
+                <m.div initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
                   style={{ background:"var(--error-bg)", border:"1.5px solid #FECACA", borderRadius:"var(--r)", padding:"0.75rem 1rem", marginBottom:"1.25rem", color:"var(--error)", fontSize:"0.85rem", display:"flex", alignItems:"center", gap:"0.5rem" }}>
                   ⚠️ {error}
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
 
@@ -173,11 +173,11 @@ const Login = () => {
                 </div>
               </div>
 
-              <motion.button type="submit" disabled={loading}
+              <m.button type="submit" disabled={loading}
                 whileHover={!loading ? { translateY:-1 } : {}} whileTap={!loading ? { scale:0.98 } : {}}
                 className="btn btn-primary btn-lg" style={{ width:"100%", justifyContent:"center", marginTop:"0.25rem" }}>
                 {loading ? <><span className="spinner"/> Signing in...</> : <>Sign In <ArrowRight size={16}/></>}
-              </motion.button>
+              </m.button>
             </form>
 
             <div style={{ display:"flex", alignItems:"center", gap:"0.75rem", margin:"1.5rem 0" }}>
@@ -193,7 +193,7 @@ const Login = () => {
             <p style={{ textAlign:"center", color:"var(--text3)", fontSize:"0.72rem", marginTop:"1.5rem" }}>
               🔒 Secured with 256-bit SSL encryption
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 

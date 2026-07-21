@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, CreditCard, Plus, Eye, EyeOff, Snowflake,
   Trash2, Download, RefreshCw, CheckCircle2, AlertCircle,
@@ -31,7 +31,7 @@ const CardDisplay = ({ card, details, showDetails, onToggleDetails }) => {
   const isVisa = card.brand === "VISA";
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       style={{
@@ -124,7 +124,7 @@ const CardDisplay = ({ card, details, showDetails, onToggleDetails }) => {
           </div>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -279,7 +279,7 @@ const VirtualCardPage = () => {
           {/* Banner */}
           <AnimatePresence>
             {message && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 style={{
                   display: "flex", alignItems: "center", gap: "0.6rem",
@@ -292,7 +292,7 @@ const VirtualCardPage = () => {
               >
                 {message.type === "success" ? <CheckCircle2 size={16} /> : <AlertCircle size={16} />}
                 {message.text}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
 
@@ -302,7 +302,7 @@ const VirtualCardPage = () => {
             </div>
           ) : !activeCard ? (
             // No card state
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               style={{
@@ -324,7 +324,7 @@ const VirtualCardPage = () => {
               <p style={{ color: "var(--text3)", fontSize: "0.85rem", lineHeight: 1.6, marginBottom: "1.5rem" }}>
                 Get a USD Visa or Mastercard to shop on Amazon, Netflix, Facebook Ads, PayPal and more.
               </p>
-              <motion.button
+              <m.button
                 onClick={() => navigate("/cards/create")}
                 whileHover={{ translateY: -1 }}
                 whileTap={{ scale: 0.98 }}
@@ -332,7 +332,7 @@ const VirtualCardPage = () => {
                 style={{ width: "100%", justifyContent: "center" }}
               >
                 <Plus size={17} /> Get Virtual Card
-              </motion.button>
+              </m.button>
 
               {/* Features */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginTop: "1.5rem" }}>
@@ -352,7 +352,7 @@ const VirtualCardPage = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           ) : (
             <>
               {/* Card display */}
@@ -444,7 +444,7 @@ const VirtualCardPage = () => {
               {/* Fund/Withdraw input */}
               <AnimatePresence>
                 {showFund && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
@@ -479,7 +479,7 @@ const VirtualCardPage = () => {
                         <Lock size={15} /> Confirm with PIN
                       </button>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
 

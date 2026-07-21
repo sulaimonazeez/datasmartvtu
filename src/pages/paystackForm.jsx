@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { loadPaystack } from "../utils/paystackLoader";
 import { useNavigate } from "react-router-dom";
@@ -84,7 +84,7 @@ const PaystackForm = () => {
       </div>
 
       {/* 🟣 Glassmorphism Card */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
@@ -128,7 +128,7 @@ const PaystackForm = () => {
         </div>
 
         {/* ⚡ Glowing Pay Button */}
-        <motion.button
+        <m.button
           onClick={payWithPaystack}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.95 }}
@@ -139,8 +139,8 @@ const PaystackForm = () => {
                      transition-all duration-300"
         >
           Pay Now 🚀
-        </motion.button>
-      </motion.div>
+        </m.button>
+      </m.div>
     </div>
   );
 };

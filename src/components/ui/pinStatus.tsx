@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Shield, Eye, EyeOff, Lock } from "lucide-react";
 
 export default function SetPinModal({ onClose, onSubmit }) {
@@ -71,7 +71,7 @@ export default function SetPinModal({ onClose, onSubmit }) {
 
   return (
     <AnimatePresence>
-      <motion.div
+      <m.div
         className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
         style={{ background: "rgba(0,0,0,0.7)", backdropFilter: "blur(8px)" }}
         initial={{ opacity: 0 }}
@@ -79,7 +79,7 @@ export default function SetPinModal({ onClose, onSubmit }) {
         exit={{ opacity: 0 }}
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
-        <motion.div
+        <m.div
           className="w-full sm:max-w-sm"
           style={{
             background: "#0f0f0f",
@@ -100,7 +100,7 @@ export default function SetPinModal({ onClose, onSubmit }) {
           {/* ── Header ── */}
           <div style={{ padding: "20px 24px 0", textAlign: "center" }}>
             {/* Icon */}
-            <motion.div
+            <m.div
               style={{
                 width: 64, height: 64, borderRadius: "50%",
                 background: success
@@ -116,7 +116,7 @@ export default function SetPinModal({ onClose, onSubmit }) {
                 ? <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 : <Lock size={26} color="#000" strokeWidth={2.5} />
               }
-            </motion.div>
+            </m.div>
 
             {/* Step indicator */}
             {!success && (
@@ -154,7 +154,7 @@ export default function SetPinModal({ onClose, onSubmit }) {
                   const filled = digit !== "";
                   const isNext = i === filledCount;
                   return (
-                    <motion.div
+                    <m.div
                       key={`${step}-${i}`}
                       animate={filled ? { scale: [1, 1.15, 1] } : {}}
                       transition={{ duration: 0.15 }}
@@ -189,7 +189,7 @@ export default function SetPinModal({ onClose, onSubmit }) {
                           transition: "all 0.15s",
                         }}
                       />
-                    </motion.div>
+                    </m.div>
                   );
                 })}
               </div>
@@ -213,7 +213,7 @@ export default function SetPinModal({ onClose, onSubmit }) {
               {/* Error */}
               <AnimatePresence>
                 {error && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
@@ -226,7 +226,7 @@ export default function SetPinModal({ onClose, onSubmit }) {
                     }}
                   >
                     {error}
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
@@ -235,7 +235,7 @@ export default function SetPinModal({ onClose, onSubmit }) {
           {/* ── Loading state ── */}
           {loading && (
             <div style={{ textAlign: "center", padding: "20px 0" }}>
-              <motion.div
+              <m.div
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                 style={{
@@ -299,8 +299,8 @@ export default function SetPinModal({ onClose, onSubmit }) {
               Cancel
             </button>
           </div>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </AnimatePresence>
   );
 }

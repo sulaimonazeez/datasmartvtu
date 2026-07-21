@@ -1,6 +1,6 @@
 // Pricing.jsx
 import React, { memo } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 // Memoized Plan card
 const Plan = memo(({ name, price, perks }) => {
@@ -8,7 +8,7 @@ const Plan = memo(({ name, price, perks }) => {
   const planId = name.toLowerCase();
 
   return (
-    <motion.article
+    <m.article
       role="region"
       aria-labelledby={`${planId}-title`}
       whileHover={isMobile ? {} : { scale: 1.03 }}
@@ -45,7 +45,7 @@ const Plan = memo(({ name, price, perks }) => {
       >
         Choose
       </button>
-    </motion.article>
+    </m.article>
   );
 });
 

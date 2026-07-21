@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Flame, Gift, Sparkles } from "lucide-react";
 
@@ -12,7 +12,7 @@ const StreakWidget = ({ streak }) => {
   const days = Array.from({ length: streak_target }, (_, i) => i < current_streak);
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
@@ -27,7 +27,7 @@ const StreakWidget = ({ streak }) => {
       }}
     >
       {/* ambient glow */}
-      <motion.div
+      <m.div
         animate={{ opacity: [0.4, 0.75, 0.4], scale: [1, 1.15, 1] }}
         transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
         style={{
@@ -39,7 +39,7 @@ const StreakWidget = ({ streak }) => {
       />
 
       <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem", position: "relative" }}>
-        <motion.div
+        <m.div
           animate={{ scale: [1, 1.12, 1] }}
           transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
           style={{
@@ -49,7 +49,7 @@ const StreakWidget = ({ streak }) => {
           }}
         >
           <Flame size={22} style={{ color: "#FB923C" }} />
-        </motion.div>
+        </m.div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <p style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "0.95rem", color: "#fff", marginBottom: "0.1rem" }}>
             {current_streak} day{current_streak === 1 ? "" : "s"} streak
@@ -63,7 +63,7 @@ const StreakWidget = ({ streak }) => {
       {/* day pips */}
       <div style={{ display: "flex", gap: "0.35rem", marginBottom: "0.9rem" }}>
         {days.map((filled, i) => (
-          <motion.div
+          <m.div
             key={i}
             initial={{ scaleY: 0.3, opacity: 0 }}
             animate={{ scaleY: 1, opacity: 1 }}
@@ -86,7 +86,7 @@ const StreakWidget = ({ streak }) => {
       </p>
 
       {pending_rewards > 0 && (
-        <motion.button
+        <m.button
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", stiffness: 300, damping: 15, delay: 0.15 }}
@@ -105,24 +105,24 @@ const StreakWidget = ({ streak }) => {
             position: "relative",
           }}
         >
-          <motion.span
+          <m.span
             animate={{ rotate: [0, -12, 12, -8, 0] }}
             transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 1.2 }}
             style={{ display: "inline-flex" }}
           >
             <Gift size={15} />
-          </motion.span>
+          </m.span>
           Claim your free 300MB!
-          <motion.span
+          <m.span
             animate={{ opacity: [0, 1, 0], scale: [0.8, 1.3, 0.8] }}
             transition={{ duration: 1.8, repeat: Infinity }}
             style={{ position: "absolute", right: 12, display: "inline-flex", color: "#F97316" }}
           >
             <Sparkles size={13} />
-          </motion.span>
-        </motion.button>
+          </m.span>
+        </m.button>
       )}
-    </motion.div>
+    </m.div>
   );
 };
 

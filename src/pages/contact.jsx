@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import axios from "axios";
 
 export default function GalaxyContactPage({ onSubmitUrl = null }) { const [form, setForm] = useState({ name: "", email: "", message: "" }); const [errors, setErrors] = useState({}); const [loading, setLoading] = useState(false); const [success, setSuccess] = useState(null);
@@ -59,7 +59,7 @@ return (
       
       <div className="min-h-screen flex items-center justify-center bg-[#020617] text-white p-6"> {/* Decorative galaxy layers */} <div className="pointer-events-none absolute inset-0 overflow-hidden -z-10"> <div className="absolute -left-36 -top-40 w-[70vmin] h-[70vmin] rounded-full blur-3xl opacity-40 bg-gradient-to-tr from-pink-500 via-violet-700 to-cyan-400 mix-blend-screen animate-blob" /> <div className="absolute -right-36 -bottom-40 w-[60vmin] h-[60vmin] rounded-full blur-3xl opacity-30 bg-gradient-to-br from-yellow-400 via-orange-500 to-pink-400 mix-blend-screen animate-blob animation-delay-2000" /> <div className="absolute inset-0 opacity-70" style={{ backgroundImage: 'radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.9), transparent 4px), radial-gradient(1px 1px at 80% 40%, rgba(255,255,255,0.7), transparent 4px)' }} /> </div>
 
-<motion.div
+<m.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.6 }}
@@ -113,7 +113,7 @@ return (
           </label>
 
           <div className="flex items-center gap-3">
-            <motion.button
+            <m.button
               type="submit"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
@@ -124,7 +124,7 @@ return (
               ) : (
                 <span>Send message</span>
               )}
-            </motion.button>
+            </m.button>
 
             <div className="flex-1 text-sm text-white/60">Or email us at <a className="text-cyan-300 underline" href="mailto: olaniyisulaimon221@gmail.com">olaniyisulaimon221@gmail.com</a></div>
           </div>
@@ -156,26 +156,26 @@ return (
         </div>
 
         <div className="mt-2 flex-1 rounded-xl border border-white/6 p-4 bg-gradient-to-b from-black/30 to-slate-900/30">
-          <motion.div
+          <m.div
             initial={{ y: 6, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.5 }}
             className="whitespace-pre-wrap text-sm text-white/80"
           >
             {form.message || "Your message preview will appear here..."}
-          </motion.div>
+          </m.div>
         </div>
 
         <div className="mt-3 flex gap-3">
-          <motion.div initial={{ scale: 0.98 }} whileHover={{ scale: 1.02 }} className="flex-1 rounded-lg p-3 border border-white/6 bg-black/20">
+          <m.div initial={{ scale: 0.98 }} whileHover={{ scale: 1.02 }} className="flex-1 rounded-lg p-3 border border-white/6 bg-black/20">
             <div className="text-xs text-white/60">Typing speed</div>
             <div className="text-sm font-semibold">{Math.min(form.message.length, 999)} chars</div>
-          </motion.div>
+          </m.div>
 
-          <motion.div initial={{ scale: 0.98 }} whileHover={{ scale: 1.02 }} className="w-36 rounded-lg p-3 border border-white/6 bg-black/20 text-center">
+          <m.div initial={{ scale: 0.98 }} whileHover={{ scale: 1.02 }} className="w-36 rounded-lg p-3 border border-white/6 bg-black/20 text-center">
             <div className="text-xs text-white/60">Theme</div>
             <div className="text-sm font-semibold">Galaxy</div>
-          </motion.div>
+          </m.div>
         </div>
 
         <div className="mt-4 flex items-center justify-between text-xs text-white/60">
@@ -189,7 +189,7 @@ return (
 
     {/* small footer */}
     <div className="mt-8 text-center text-xs text-white/40">© {new Date().getFullYear()} Your Paystar — Alright Reserver. ✨</div>
-  </motion.div>
+  </m.div>
 
   {/* ===== Custom CSS (copy to global CSS or Tailwind global file) ===== */}
   <style>{`

@@ -6,7 +6,7 @@ import {
   Copy, CheckCircle2, Gift, ExternalLink, KeyRound
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import axiosInstance from "../api/utilities.jsx";
 import { AuthContext } from "../context/authContext.jsx";
 import { BottomNav } from "../components/dashboard/BottomNav.jsx";
@@ -120,7 +120,7 @@ const UserProfile = () => {
         <div style={{ maxWidth: 480, margin: "0 auto", padding: "1.25rem" }}>
 
           {/* Avatar + Name */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             style={{
@@ -179,7 +179,7 @@ const UserProfile = () => {
                 : <Copy size={12} color="var(--text3)"/>
               }
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Info Cards */}
           <div style={{

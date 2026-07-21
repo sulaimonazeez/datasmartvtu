@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axiosInstance from "../../api/utilities.jsx";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { CheckCircle2, XCircle, Clock, AlertTriangle, RefreshCw, X, ArrowRight, Download } from "lucide-react";
 
 const STATUS = {
@@ -106,7 +106,7 @@ const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -117,7 +117,7 @@ const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
           }}
         >
           {/* Backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -126,7 +126,7 @@ const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
           />
 
           {/* Sheet */}
-          <motion.div
+          <m.div
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
@@ -161,7 +161,7 @@ const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
 
               {/* Icon */}
               <div style={{ textAlign: "center", marginBottom: "1.25rem" }}>
-                <motion.div
+                <m.div
                   initial={{ scale: 0.4, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: 0.1, type: "spring", stiffness: 220, damping: 16 }}
@@ -174,7 +174,7 @@ const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
                   }}
                 >
                   <Icon size={36} style={{ color: cfg.iconColor }} />
-                </motion.div>
+                </m.div>
 
                 {/* Badge */}
                 <div>
@@ -258,7 +258,7 @@ const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
               {isSuccess && (
                 <div style={{ marginBottom: "1.25rem" }}>
                   <div style={{ height: 3, background: "var(--border)", borderRadius: 2, overflow: "hidden" }}>
-                    <motion.div
+                    <m.div
                       initial={{ width: "100%" }}
                       animate={{ width: "0%" }}
                       transition={{ duration: 5.5, ease: "linear" }}
@@ -302,8 +302,8 @@ const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
                 )}
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

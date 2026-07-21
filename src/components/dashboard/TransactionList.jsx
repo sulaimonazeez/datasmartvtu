@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ChevronRight, History } from "lucide-react";
 import { ShimmerTxRow } from "./Shimmer.jsx";
 import { txIcon, txBadge, txIconBg } from "./dashboardConstants.jsx";
@@ -26,7 +26,7 @@ const TransactionList = ({ loading, transactions, onRowClick }) => (
       </div>
     ) : (
       transactions.map((tx, i) => (
-        <motion.div
+        <m.div
           key={tx._id}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -50,7 +50,7 @@ const TransactionList = ({ loading, transactions, onRowClick }) => (
             </p>
             <span className={`badge badge-${txBadge(tx.status)}`}>{tx.status}</span>
           </div>
-        </motion.div>
+        </m.div>
       ))
     )}
   </section>

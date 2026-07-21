@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ShieldCheck, X, AlertCircle, Lock, Mail,
   CheckCircle2, KeyRound, RefreshCw
@@ -170,7 +170,7 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           style={{
             position: "fixed", inset: 0, zIndex: 400,
@@ -178,13 +178,13 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
             fontFamily: "var(--font-body)",
           }}
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={!loading && step !== "locked" && step !== "success" ? onClose : undefined}
             style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)" }}
           />
 
-          <motion.div
+          <m.div
             initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             onClick={e => e.stopPropagation()}
@@ -217,7 +217,7 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
               {step === "pin" && (
                 <>
                   <div style={{ textAlign: "center", marginBottom: "1.25rem" }}>
-                    <motion.div
+                    <m.div
                       animate={isError ? { x: [-6, 6, -5, 5, -3, 3, 0] } : { x: 0 }}
                       transition={{ duration: 0.4 }}
                       style={{
@@ -232,7 +232,7 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
                         ? <AlertCircle size={26} style={{ color: "var(--error)" }} />
                         : <ShieldCheck size={26} style={{ color: "var(--primary)" }} />
                       }
-                    </motion.div>
+                    </m.div>
                     <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "1.2rem", color: "var(--text)", margin: "0 0 0.2rem" }}>
                       {loading ? "Verifying…" : isError ? "Wrong PIN" : "Enter Transaction PIN"}
                     </h2>
@@ -244,7 +244,7 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
                   {/* Attempt dots + warning — appear after first failure */}
                   <AnimatePresence>
                     {failedCount > 0 && (
-                      <motion.div
+                      <m.div
                         initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                         style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.6rem", marginBottom: "1.25rem" }}
                       >
@@ -278,14 +278,14 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
                             : `${attemptsRemaining} attempts remaining before your PIN is locked`
                           }
                         </div>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
 
                   {/* PIN digit inputs */}
                   <div style={{ display: "flex", justifyContent: "center", gap: "0.875rem", marginBottom: "1.25rem" }}>
                     {pin.map((digit, i) => (
-                      <motion.div
+                      <m.div
                         key={i}
                         animate={isError ? { x: [-4, 4, -3, 3, 0] } : {}}
                         transition={{ duration: 0.35, delay: i * 0.04 }}
@@ -310,7 +310,7 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
                             caretColor: "transparent",
                           }}
                         />
-                      </motion.div>
+                      </m.div>
                     ))}
                   </div>
 
@@ -345,7 +345,7 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
                   STEP 2 — PIN Locked
               ══════════════════════════════════════════════════════ */}
               {step === "locked" && (
-                <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} style={{ textAlign: "center" }}>
+                <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} style={{ textAlign: "center" }}>
                   <div style={{
                     display: "inline-flex", alignItems: "center", justifyContent: "center",
                     width: 72, height: 72, borderRadius: 22, marginBottom: "1rem",
@@ -410,14 +410,14 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
                   <button onClick={onClose} className="btn btn-ghost" style={{ width: "100%", justifyContent: "center" }}>
                     Close
                   </button>
-                </motion.div>
+                </m.div>
               )}
 
               {/* ══════════════════════════════════════════════════════
                   STEP 3 — Enter OTP + New PIN
               ══════════════════════════════════════════════════════ */}
               {step === "otp" && (
-                <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+                <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
                   <div style={{ textAlign: "center", marginBottom: "1.25rem" }}>
                     <div style={{
                       display: "inline-flex", alignItems: "center", justifyContent: "center",
@@ -435,7 +435,7 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
                   </div>
 
                   {otpError && (
-                    <motion.div
+                    <m.div
                       initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
                       style={{
                         display: "flex", alignItems: "center", gap: "0.5rem",
@@ -446,7 +446,7 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
                     >
                       <AlertCircle size={14} style={{ flexShrink: 0 }} />
                       {otpError}
-                    </motion.div>
+                    </m.div>
                   )}
 
                   {/* 6-digit OTP */}
@@ -541,18 +541,18 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
                   <button onClick={onClose} className="btn btn-ghost" style={{ width: "100%", justifyContent: "center" }}>
                     Cancel
                   </button>
-                </motion.div>
+                </m.div>
               )}
 
               {/* ══════════════════════════════════════════════════════
                   STEP 4 — Success
               ══════════════════════════════════════════════════════ */}
               {step === "success" && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
                   style={{ textAlign: "center", paddingTop: "0.5rem", paddingBottom: "1rem" }}
                 >
-                  <motion.div
+                  <m.div
                     initial={{ scale: 0 }} animate={{ scale: 1 }}
                     transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.1 }}
                     style={{
@@ -562,19 +562,19 @@ const PinModal = ({ open, onClose, onSubmit, onSuccess }) => {
                     }}
                   >
                     <CheckCircle2 size={36} style={{ color: "var(--success)" }} />
-                  </motion.div>
+                  </m.div>
                   <h2 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "1.3rem", color: "var(--text)", margin: "0 0 0.5rem" }}>
                     PIN Reset Successfully
                   </h2>
                   <p style={{ color: "var(--text3)", fontSize: "0.875rem", lineHeight: 1.6 }}>
                     Your new PIN is active. You can now use it to authorize transactions.
                   </p>
-                </motion.div>
+                </m.div>
               )}
 
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

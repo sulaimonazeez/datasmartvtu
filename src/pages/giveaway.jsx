@@ -1,7 +1,7 @@
 import React, {
   useState, useEffect, useContext, useCallback, useRef,
 } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   Gift, Clock, Users, CheckCircle2, AlertCircle,
   Sparkles, ArrowLeft, History, Loader2, Trophy,
@@ -103,7 +103,7 @@ const ClaimProgress = ({ claimed, total }) => {
         </span>
       </div>
       <div style={{ height: 8, background: "var(--bg3)", borderRadius: 100, overflow: "hidden" }}>
-        <motion.div
+        <m.div
           initial={{ width: 0 }}
           animate={{ width: `${pct}%` }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
@@ -126,7 +126,7 @@ const Confetti = () => {
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
       {items.map((i) => (
-        <motion.div
+        <m.div
           key={i}
           initial={{ x: "50%", y: "50%", opacity: 1, scale: 0 }}
           animate={{
@@ -401,7 +401,7 @@ const HowItWorks = ({ rewardType }) => {
   const activeSteps = steps[rewardType] || steps.WALLET_CREDIT;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
@@ -430,7 +430,7 @@ const HowItWorks = ({ rewardType }) => {
           </p>
         </div>
       ))}
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -693,7 +693,7 @@ const GiveawayPage = () => {
         {loading ? (
           <CampaignSkeleton />
         ) : !campaign ? (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             style={{
@@ -719,9 +719,9 @@ const GiveawayPage = () => {
             <p style={{ fontSize: "0.83rem", color: "var(--text3)", lineHeight: 1.5 }}>
               Check back soon — the next giveaway campaign will appear here when it launches.
             </p>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -823,7 +823,7 @@ const GiveawayPage = () => {
                   {showConfetti && <Confetti />}
                 </AnimatePresence>
 
-                <motion.button
+                <m.button
                   whileTap={isDisabled || !formReady ? {} : { scale: 0.97 }}
                   onClick={handleClaim}
                   disabled={isDisabled || !formReady}
@@ -852,7 +852,7 @@ const GiveawayPage = () => {
                   }}
                 >
                   {buttonLabel()}
-                </motion.button>
+                </m.button>
               </div>
 
               {/* Fine print */}
@@ -869,7 +869,7 @@ const GiveawayPage = () => {
             {/* Success / already claimed banner */}
             <AnimatePresence>
               {(claimed || alreadyClaimed) && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   style={{
@@ -883,10 +883,10 @@ const GiveawayPage = () => {
                   <p style={{ fontSize: "0.82rem", color: "var(--success)", fontWeight: 600, lineHeight: 1.5 }}>
                     {successBannerText()}
                   </p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         )}
 
         {/* How It Works */}
@@ -894,7 +894,7 @@ const GiveawayPage = () => {
 
         {/* History section */}
         {isAuthenticated && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
@@ -942,7 +942,7 @@ const GiveawayPage = () => {
 
             <AnimatePresence>
               {showHistory && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
@@ -977,10 +977,10 @@ const GiveawayPage = () => {
                   ) : (
                     history.map((c) => <ClaimRow key={c._id} claim={c} />)
                   )}
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         )}
       </div>
 

@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useRef, useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { User, Mail, Phone, Lock, Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react";
@@ -113,7 +113,7 @@ const Signup = () => {
 
         {/* Right: form */}
         <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", padding:"2rem 1.5rem" }}>
-          <motion.div initial={{ opacity:0, y:24 }} animate={{ opacity:1, y:0 }}
+          <m.div initial={{ opacity:0, y:24 }} animate={{ opacity:1, y:0 }}
             transition={{ duration:0.45, ease:[0.22,1,0.36,1] }} style={{ width:"100%", maxWidth:"420px" }}>
 
             <div style={{ marginBottom:"1.75rem" }}>
@@ -130,31 +130,31 @@ const Signup = () => {
 
               {/* Referral banner */}
               {refCode && (
-                <motion.div
+                <m.div
                   initial={{ opacity:0, y:-8 }} animate={{ opacity:1, y:0 }}
                   style={{ marginTop:"0.85rem", display:"flex", alignItems:"center", gap:"0.5rem",
                     background:"rgba(234,179,8,0.08)", border:"1px solid rgba(234,179,8,0.25)",
                     borderRadius:"var(--r)", padding:"0.6rem 0.9rem",
                     fontSize:"0.8rem", color:"#ca8a04" }}>
                   🎁 <span>You were invited! You'll get a <strong>₦100 welcome bonus</strong> after your first deposit.</span>
-                </motion.div>
+                </m.div>
               )}
             </div>
 
             <AnimatePresence>
               {success && (
-                <motion.div initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
+                <m.div initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
                   style={{ background:"var(--success-bg)", border:"1.5px solid #BBF7D0", borderRadius:"var(--r)", padding:"0.75rem 1rem", marginBottom:"1.25rem", color:"var(--success)", fontSize:"0.85rem", display:"flex", alignItems:"center", gap:"0.5rem" }}>
                   <CheckCircle2 size={16}/> Account created! Taking you to login...
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
             <AnimatePresence>
               {error && (
-                <motion.div initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
+                <m.div initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
                   style={{ background:"var(--error-bg)", border:"1.5px solid #FECACA", borderRadius:"var(--r)", padding:"0.75rem 1rem", marginBottom:"1.25rem", color:"var(--error)", fontSize:"0.85rem", display:"flex", alignItems:"center", gap:"0.5rem" }}>
                   ⚠️ {error}
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
 
@@ -210,11 +210,11 @@ const Signup = () => {
                 By signing up you agree to our <span style={{ color:"var(--primary)", fontWeight:600 }}>Terms</span> and <span style={{ color:"var(--primary)", fontWeight:600 }}>Privacy Policy</span>.
               </p>
 
-              <motion.button type="submit" disabled={loading}
+              <m.button type="submit" disabled={loading}
                 whileHover={!loading ? { translateY:-1 } : {}} whileTap={!loading ? { scale:0.98 } : {}}
                 className="btn btn-primary btn-lg" style={{ width:"100%", justifyContent:"center" }}>
                 {loading ? <><span className="spinner"/> Creating Account...</> : <>Create Account <ArrowRight size={16}/></>}
-              </motion.button>
+              </m.button>
             </form>
 
             <div style={{ display:"flex", alignItems:"center", gap:"0.75rem", margin:"1.4rem 0" }}>
@@ -230,7 +230,7 @@ const Signup = () => {
             <p style={{ textAlign:"center", color:"var(--text3)", fontSize:"0.72rem", marginTop:"1.5rem" }}>
               🔒 Secured with 256-bit SSL encryption
             </p>
-          </motion.div>
+          </m.div>
         </div>
       </div>
       <style>{`@media (min-width: 768px) { .signup-panel { display: flex !important; } }`}</style>

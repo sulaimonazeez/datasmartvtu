@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useEffect, useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { CreditCard, Copy, CheckCircle2, Building2, ArrowRight, RefreshCw, Wallet } from "lucide-react";
 import BottomNav from "../components/ui/bottomNav.jsx";
 import axiosInstance from "../api/utilities.jsx";
@@ -83,7 +83,7 @@ const AccountCard = () => {
       <div style={{ maxWidth: 480, margin: "0 auto", padding: "0 1.25rem" }}>
 
         {/* ── Main account card (pulled up) ── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
@@ -126,7 +126,7 @@ const AccountCard = () => {
                 <div className="skeleton" style={{ height: 20, width: "55%", borderRadius: "var(--r-sm)" }} />
               </div>
             ) : (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>
+              <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>
                 {/* Account number row */}
                 <div style={{
                   display: "flex", alignItems: "center", justifyContent: "space-between",
@@ -158,13 +158,13 @@ const AccountCard = () => {
                   >
                     <AnimatePresence mode="wait">
                       {copied ? (
-                        <motion.span key="ok" initial={{ scale: 0.7 }} animate={{ scale: 1 }} style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                        <m.span key="ok" initial={{ scale: 0.7 }} animate={{ scale: 1 }} style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
                           <CheckCircle2 size={14} /> Copied!
-                        </motion.span>
+                        </m.span>
                       ) : (
-                        <motion.span key="copy" initial={{ scale: 0.7 }} animate={{ scale: 1 }} style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
+                        <m.span key="copy" initial={{ scale: 0.7 }} animate={{ scale: 1 }} style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
                           <Copy size={14} /> Copy
-                        </motion.span>
+                        </m.span>
                       )}
                     </AnimatePresence>
                   </button>
@@ -177,13 +177,13 @@ const AccountCard = () => {
                     {accountData?.bank || "PayVessel MFB"} · <span style={{ color: "var(--text3)" }}>PayStar (Payvessel)</span>
                   </span>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </div>
-        </motion.div>
+        </m.div>
 
         {/* ── Info box ── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.4 }}
@@ -203,10 +203,10 @@ const AccountCard = () => {
               Transfer any amount to the account number above. Your PayStar wallet will be credited <strong>instantly</strong> once the transfer is confirmed.
             </p>
           </div>
-        </motion.div>
+        </m.div>
 
         {/* ── Steps ── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.4 }}
@@ -238,10 +238,10 @@ const AccountCard = () => {
               <span style={{ fontSize: "0.85rem", color: "var(--text2)", fontWeight: 500 }}>{item.text}</span>
             </div>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* ── Action buttons ── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25, duration: 0.4 }}
@@ -262,7 +262,7 @@ const AccountCard = () => {
           >
             <RefreshCw size={15} /> Refresh Account Details
           </button>
-        </motion.div>
+        </m.div>
       </div>
 
       <BottomNav />

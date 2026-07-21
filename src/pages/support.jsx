@@ -6,7 +6,7 @@ import {
   ExternalLink
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { BottomNav } from "../components/dashboard/BottomNav.jsx";
 
 const FAQS = [
@@ -63,7 +63,7 @@ const FaqItem = ({ q, a, isOpen, onToggle }) => (
     </button>
     <AnimatePresence initial={false}>
       {isOpen && (
-        <motion.div
+        <m.div
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
@@ -77,7 +77,7 @@ const FaqItem = ({ q, a, isOpen, onToggle }) => (
           }}>
             {a}
           </p>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   </div>
@@ -287,7 +287,7 @@ const SupportSection = () => {
             />
             <AnimatePresence>
               {sent && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
@@ -299,7 +299,7 @@ const SupportSection = () => {
                 >
                   <CheckCircle2 size={15}/>
                   Message sent! We'll respond within 10 minutes.
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
             <button

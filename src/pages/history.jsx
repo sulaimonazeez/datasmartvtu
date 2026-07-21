@@ -7,7 +7,7 @@ import {
   ArrowDownLeft, ArrowUpRight, Filter, Download, Wallet
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import axiosInstance from "../api/utilities.jsx";
 import { BottomNav } from "../components/dashboard/BottomNav.jsx";
 
@@ -92,14 +92,14 @@ const DetailSheet = ({ tx, onClose }) => {
   };
 
   return (
-    <motion.div
+    <m.div
       className="modal-overlay"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
     >
-      <motion.div
+      <m.div
         className="modal-sheet"
         initial={{ y: 100 }}
         animate={{ y: 0 }}
@@ -189,8 +189,8 @@ const DetailSheet = ({ tx, onClose }) => {
         <button className="btn btn-ghost" style={{ width: "100%", justifyContent: "center" }} onClick={onClose}>
           Close
         </button>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 };
 
@@ -204,14 +204,14 @@ const FundingDetailSheet = ({ funding, onClose }) => {
   });
 
   return (
-    <motion.div
+    <m.div
       className="modal-overlay"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
     >
-      <motion.div
+      <m.div
         className="modal-sheet"
         initial={{ y: 100 }}
         animate={{ y: 0 }}
@@ -294,8 +294,8 @@ const FundingDetailSheet = ({ funding, onClose }) => {
         <button className="btn btn-ghost" style={{ width: "100%", justifyContent: "center" }} onClick={onClose}>
           Close
         </button>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 };
 
@@ -536,7 +536,7 @@ const TransactionHistory = () => {
                     const meta   = SERVICE_META[tx.type] || SERVICE_META.data;
                     const status = STATUS_META[tx.status] || STATUS_META.pending;
                     return (
-                      <motion.div
+                      <m.div
                         key={tx.id}
                         className="tx-row"
                         style={{ marginBottom: "0.5rem", cursor: "pointer" }}
@@ -557,7 +557,7 @@ const TransactionHistory = () => {
                           </p>
                           <span className={`badge ${status.cls}`} style={{ fontSize: "0.6rem" }}>{status.icon} {status.label}</span>
                         </div>
-                      </motion.div>
+                      </m.div>
                     );
                   })}
                 </div>
@@ -608,7 +608,7 @@ const TransactionHistory = () => {
                     {date}
                   </p>
                   {items.map(f => (
-                    <motion.div
+                    <m.div
                       key={f.id}
                       className="tx-row"
                       style={{ marginBottom: "0.5rem", cursor: "pointer" }}
@@ -631,7 +631,7 @@ const TransactionHistory = () => {
                           <CheckCircle2 size={10}/> Credited
                         </span>
                       </div>
-                    </motion.div>
+                    </m.div>
                   ))}
                 </div>
               ))}

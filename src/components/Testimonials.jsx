@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const testimonials = [
   { name: "Ayo", text: "Lightning fast and reliable!" },
@@ -11,13 +11,13 @@ const TestimonialCard = memo(({ name, text }) => {
   const isMobile = typeof window !== "undefined" && window.innerWidth <= 640;
 
   return (
-    <motion.div
+    <m.div
       whileHover={isMobile ? {} : { scale: 1.03 }}
       className="bg-[#021b28]/80 border border-white/6 p-6 rounded-2xl"
     >
       <p className="text-gray-300">“{text}”</p>
       <div className="mt-4 font-semibold text-white">{name}</div>
-    </motion.div>
+    </m.div>
   );
 });
 

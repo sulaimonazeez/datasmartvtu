@@ -9,7 +9,7 @@
 //   - Already claimed = modal never shows
 
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Gift, X, Clock, Users, Sparkles, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -89,7 +89,7 @@ const GiveawayModal = ({ campaign, alreadyClaimed }) => {
       {show && (
         <>
           {/* Backdrop */}
-          <motion.div
+          <m.div
             key="backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -103,7 +103,7 @@ const GiveawayModal = ({ campaign, alreadyClaimed }) => {
           />
 
           {/* Modal */}
-          <motion.div
+          <m.div
             key="modal"
             initial={{ opacity: 0, y: 80, scale: 0.95 }}
             animate={{ opacity: 1, y: 0,  scale: 1 }}
@@ -257,7 +257,7 @@ const GiveawayModal = ({ campaign, alreadyClaimed }) => {
                   </span>
                 </div>
                 <div style={{ height: 6, background: "var(--bg3)", borderRadius: 100, overflow: "hidden" }}>
-                  <motion.div
+                  <m.div
                     initial={{ width: 0 }}
                     animate={{ width: `${pct}%` }}
                     transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
@@ -270,7 +270,7 @@ const GiveawayModal = ({ campaign, alreadyClaimed }) => {
               </div>
 
               {/* CTA buttons */}
-              <motion.button
+              <m.button
                 whileTap={{ scale: 0.97 }}
                 onClick={handleClaim}
                 style={{
@@ -292,7 +292,7 @@ const GiveawayModal = ({ campaign, alreadyClaimed }) => {
                 <Gift size={16} />
                 Claim My Reward
                 <ChevronRight size={16} />
-              </motion.button>
+              </m.button>
 
               <button
                 onClick={dismiss}
@@ -311,7 +311,7 @@ const GiveawayModal = ({ campaign, alreadyClaimed }) => {
                 Maybe later
               </button>
             </div>
-          </motion.div>
+          </m.div>
 
           <style>{`
             @keyframes gw-pulse {

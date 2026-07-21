@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext, useRef } from "react";
-import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
+import { m, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
 import { AuthContext } from "../context/authContext.jsx";
 import axiosInstance from "../api/utilities.jsx";
 
@@ -18,7 +18,7 @@ const fmt = (n: any) => `₦${Number(n || 0).toLocaleString("en-NG", { minimumFr
 
 // ── Floating particle ────────────────────────────────────────
 const Particle = ({ delay, x, size, color }: any) => (
-  <motion.div
+  <m.div
     style={{
       position: "absolute", bottom: -10, left: `${x}%`,
       width: size, height: size, borderRadius: "50%",
@@ -77,7 +77,7 @@ const StatusPill = ({ status }: any) => {
 const StatCard = ({ icon, label, value, numericValue, isCurrency, delay }: any) => {
   const [hovered, setHovered] = useState(false);
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 32 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -92,7 +92,7 @@ const StatCard = ({ icon, label, value, numericValue, isCurrency, delay }: any) 
       }}
     >
       {/* Corner glow */}
-      <motion.div
+      <m.div
         animate={{ opacity: hovered ? 1 : 0 }}
         transition={{ duration: 0.3 }}
         style={{
@@ -124,7 +124,7 @@ const StatCard = ({ icon, label, value, numericValue, isCurrency, delay }: any) 
       <div style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.4)", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
         {label}
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -173,7 +173,7 @@ export default function ReferralPage() {
 
   if (loading) return (
     <div style={{ minHeight: "100vh", background: "#060810", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <motion.div
+      <m.div
         animate={{ rotate: 360 }}
         transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
         style={{ width: 40, height: 40, borderRadius: "50%", border: "3px solid rgba(240,165,0,0.2)", borderTop: "3px solid #F0A500" }}
@@ -221,14 +221,14 @@ export default function ReferralPage() {
         {/* ══════════════════════════════════════════
             HERO SECTION
         ══════════════════════════════════════════ */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           style={{ marginBottom: "2.5rem", textAlign: "center" }}
         >
           {/* Badge */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1, duration: 0.5 }}
@@ -241,15 +241,15 @@ export default function ReferralPage() {
             }}
           >
             <span style={{ display: "flex", gap: 2 }}>
-              {[0,1,2].map(i => <motion.span key={i} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ delay: i * 0.2, repeat: Infinity, duration: 1.5 }}><IconStar /></motion.span>)}
+              {[0,1,2].map(i => <m.span key={i} animate={{ opacity: [0.4, 1, 0.4] }} transition={{ delay: i * 0.2, repeat: Infinity, duration: 1.5 }}><IconStar /></m.span>)}
             </span>
             <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "#F0A500", letterSpacing: "0.12em", textTransform: "uppercase" }}>
               Referral Program
             </span>
-          </motion.div>
+          </m.div>
 
           {/* Headline */}
-          <motion.h1
+          <m.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -268,9 +268,9 @@ export default function ReferralPage() {
             }}>
               WEALTH
             </span>
-          </motion.h1>
+          </m.h1>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.6 }}
@@ -279,10 +279,10 @@ export default function ReferralPage() {
             Invite friends to PayStar. Earn{" "}
             <strong style={{ color: "#FFD166" }}>₦200</strong> when they join +{" "}
             <strong style={{ color: "#FFD166" }}>2% commission</strong> on every transaction — forever.
-          </motion.p>
+          </m.p>
 
           {/* ── REFERRAL LINK CARD ── */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ delay: 0.3, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -327,7 +327,7 @@ export default function ReferralPage() {
 
               <div style={{ display: "flex", gap: "0.6rem" }}>
                 {/* Copy button */}
-                <motion.button
+                <m.button
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={copyLink}
@@ -343,14 +343,14 @@ export default function ReferralPage() {
                 >
                   <AnimatePresence mode="wait">
                     {copied
-                      ? <motion.span key="c" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} style={{ display: "flex", alignItems: "center", gap: 6 }}><IconCheck /> Copied!</motion.span>
-                      : <motion.span key="u" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} style={{ display: "flex", alignItems: "center", gap: 6 }}><IconCopy /> Copy Link</motion.span>
+                      ? <m.span key="c" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} style={{ display: "flex", alignItems: "center", gap: 6 }}><IconCheck /> Copied!</m.span>
+                      : <m.span key="u" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} style={{ display: "flex", alignItems: "center", gap: 6 }}><IconCopy /> Copy Link</m.span>
                     }
                   </AnimatePresence>
-                </motion.button>
+                </m.button>
 
                 {/* Share button */}
-                <motion.button
+                <m.button
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={shareLink}
@@ -364,7 +364,7 @@ export default function ReferralPage() {
                   }}
                 >
                   <IconShare /> Share
-                </motion.button>
+                </m.button>
               </div>
             </div>
 
@@ -386,7 +386,7 @@ export default function ReferralPage() {
                 { n: "02", title: "They join", desc: "Friend signs up and funds their wallet", icon: <IconUsers /> },
                 { n: "03", title: "You earn", desc: "₦200 instantly + 2% on every transaction forever", icon: <IconWallet /> },
               ].map((step, i) => (
-                <motion.div
+                <m.div
                   key={step.n}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -404,11 +404,11 @@ export default function ReferralPage() {
                   </div>
                   <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#fff", marginBottom: 4 }}>{step.title}</div>
                   <div style={{ fontSize: "0.68rem", color: "rgba(255,255,255,0.35)", lineHeight: 1.55 }}>{step.desc}</div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
         {/* ══════════════════════════════════════════
             STATS GRID
@@ -423,7 +423,7 @@ export default function ReferralPage() {
         {/* ══════════════════════════════════════════
             TABS
         ══════════════════════════════════════════ */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
@@ -441,7 +441,7 @@ export default function ReferralPage() {
             ].map(({ key, label, count }) => {
               const active = tab === key;
               return (
-                <motion.button
+                <m.button
                   key={key}
                   onClick={() => setTab(key)}
                   whileTap={{ scale: 0.97 }}
@@ -463,11 +463,11 @@ export default function ReferralPage() {
                   }}>
                     {count}
                   </span>
-                </motion.button>
+                </m.button>
               );
             })}
           </div>
-        </motion.div>
+        </m.div>
 
         {/* ══════════════════════════════════════════
             TAB CONTENT
@@ -476,7 +476,7 @@ export default function ReferralPage() {
 
           {/* ── Referrals tab ── */}
           {tab === "referrals" && (
-            <motion.div
+            <m.div
               key="ref"
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
@@ -498,12 +498,12 @@ export default function ReferralPage() {
                   ))}
                 </div>
               )}
-            </motion.div>
+            </m.div>
           )}
 
           {/* ── History tab ── */}
           {tab === "history" && (
-            <motion.div
+            <m.div
               key="hist"
               initial={{ opacity: 0, x: 16 }}
               animate={{ opacity: 1, x: 0 }}
@@ -523,7 +523,7 @@ export default function ReferralPage() {
                   ))}
                 </div>
               )}
-            </motion.div>
+            </m.div>
           )}
 
         </AnimatePresence>
@@ -536,7 +536,7 @@ export default function ReferralPage() {
 function ReferralRow({ r, index }: any) {
   const [hov, setHov] = useState(false);
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05, duration: 0.4 }}
@@ -586,7 +586,7 @@ function ReferralRow({ r, index }: any) {
         </div>
         <StatusPill status={r.status} />
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -594,7 +594,7 @@ function ReferralRow({ r, index }: any) {
 function TransactionRow({ t, index }: any) {
   const isBonus = t.type === "signup_bonus";
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04, duration: 0.35 }}
@@ -633,14 +633,14 @@ function TransactionRow({ t, index }: any) {
       }}>
         +{fmt(t.amount)}
       </span>
-    </motion.div>
+    </m.div>
   );
 }
 
 // ── Empty state ──────────────────────────────────────────────
 function EmptyState({ icon, title, sub, cta, onCta }: any) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4 }}
@@ -651,7 +651,7 @@ function EmptyState({ icon, title, sub, cta, onCta }: any) {
         borderRadius: 20,
       }}
     >
-      <motion.div
+      <m.div
         animate={{ y: [0, -6, 0] }}
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         style={{
@@ -663,11 +663,11 @@ function EmptyState({ icon, title, sub, cta, onCta }: any) {
         }}
       >
         {icon}
-      </motion.div>
+      </m.div>
       <p style={{ margin: "0 0 0.5rem", fontSize: "1rem", fontWeight: 700, color: "#e2e8f0" }}>{title}</p>
       <p style={{ margin: "0 0 1.5rem", fontSize: "0.82rem", color: "rgba(255,255,255,0.3)", maxWidth: 300, marginInline: "auto", lineHeight: 1.6 }}>{sub}</p>
       {cta && (
-        <motion.button
+        <m.button
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
           onClick={onCta}
@@ -680,8 +680,8 @@ function EmptyState({ icon, title, sub, cta, onCta }: any) {
           }}
         >
           {cta}
-        </motion.button>
+        </m.button>
       )}
-    </motion.div>
+    </m.div>
   );
 }

@@ -12,7 +12,7 @@
  */
 
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, Phone, Wifi, DollarSign, AlertTriangle } from "lucide-react";
 
 const PurchaseConfirmModal = ({ open, onConfirm, onCancel, details }) => {
@@ -31,7 +31,7 @@ const PurchaseConfirmModal = ({ open, onConfirm, onCancel, details }) => {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -42,7 +42,7 @@ const PurchaseConfirmModal = ({ open, onConfirm, onCancel, details }) => {
           }}
         >
           {/* Backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -55,7 +55,7 @@ const PurchaseConfirmModal = ({ open, onConfirm, onCancel, details }) => {
           />
 
           {/* Sheet */}
-          <motion.div
+          <m.div
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
@@ -168,7 +168,7 @@ const PurchaseConfirmModal = ({ open, onConfirm, onCancel, details }) => {
                 >
                   Edit
                 </button>
-                <motion.button
+                <m.button
                   onClick={onConfirm}
                   whileHover={{ translateY: -1 }}
                   whileTap={{ scale: 0.98 }}
@@ -176,11 +176,11 @@ const PurchaseConfirmModal = ({ open, onConfirm, onCancel, details }) => {
                   style={{ flex: 2, justifyContent: "center" }}
                 >
                   <CheckCircle2 size={16} /> Confirm & Enter PIN
-                </motion.button>
+                </m.button>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const ServicesGrid = ({ services }) => (
   <section style={{ marginTop: "1.75rem" }}>
@@ -9,7 +9,7 @@ const ServicesGrid = ({ services }) => (
     </p>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "0.6rem" }}>
       {services.map((s, i) => (
-        <motion.div
+        <m.div
           key={s.name}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -19,7 +19,7 @@ const ServicesGrid = ({ services }) => (
             <div className={`service-icon ${s.color}`}>{s.icon}</div>
             <span className="service-label">{s.name}</span>
           </Link>
-        </motion.div>
+        </m.div>
       ))}
     </div>
   </section>

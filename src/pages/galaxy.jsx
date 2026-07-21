@@ -1,7 +1,7 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Wifi, Phone, Tv, Zap, GraduationCap, Shield, Zap as Lightning, Globe, Star, CheckCircle2, ChevronDown, ArrowRight, Users, Clock, TrendingUp, SmartphoneNfc, Headphones, RefreshCw, Lock, Award, BarChart3, Play } from "lucide-react";
 
 /* ─ helpers ─ */
@@ -102,14 +102,14 @@ const Ticker = () => {
       />
       
       <div style={{ background:"var(--primary)", overflow:"hidden", padding:"0.6rem 0" }}>
-      <motion.div animate={{ x:[0,-2000] }} transition={{ duration:20, repeat:Infinity, ease:"linear" }}
+      <m.div animate={{ x:[0,-2000] }} transition={{ duration:20, repeat:Infinity, ease:"linear" }}
         style={{ display:"flex", gap:"3rem", whiteSpace:"nowrap" }}>
         {[...items,...items,...items].map((t,i) => (
           <span key={i} style={{ color:"#fff", fontSize:"0.78rem", fontWeight:600, display:"inline-flex", alignItems:"center", gap:"1rem" }}>
             {t} <span style={{ opacity:0.5 }}>•</span>
           </span>
         ))}
-      </motion.div>
+      </m.div>
     </div>
     </>
   );
@@ -165,9 +165,9 @@ const FAQItem = ({ q, a }) => {
 </button>
       <AnimatePresence>
         {open && (
-          <motion.div initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} style={{ overflow:"hidden" }}>
+          <m.div initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} style={{ overflow:"hidden" }}>
             <p style={{ padding:"0.875rem 1.25rem 1rem", fontSize:"0.875rem", color:"var(--text2)", lineHeight:1.7, background:"var(--bg2)" }}>{a}</p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -206,30 +206,30 @@ const LandingPage = () => {
       <section style={{ minHeight:"100vh", display:"flex", flexDirection:"column", justifyContent:"center", alignItems:"center", textAlign:"center", padding:"7rem 1.5rem 4rem", background:"linear-gradient(180deg,#FFF7ED 0%,#FFFFFF 60%,#FEF3C7 100%)", position:"relative", overflow:"hidden" }}>
         <div style={{ position:"absolute", top:"20%", left:"50%", transform:"translateX(-50%)", width:600, height:600, background:"radial-gradient(circle,rgba(249,115,22,0.08),transparent 70%)", borderRadius:"50%", pointerEvents:"none" }}/>
 
-        <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.6}}>
+        <m.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.6}}>
           <div style={{ display:"inline-flex", alignItems:"center", gap:"0.5rem", background:"var(--primary-dim)", border:"1px solid var(--border2)", borderRadius:100, padding:"0.35rem 1rem", fontSize:"0.75rem", fontWeight:600, color:"var(--primary-dark)", marginBottom:"1.5rem" }}>
             <span style={{ width:6, height:6, background:"#16A34A", borderRadius:"50%", display:"inline-block" }}/>
             Nigeria's Fast & Reliable VTU Platform
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.h1 initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:0.8,delay:0.1}}
+        <m.h1 initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:0.8,delay:0.1}}
           style={{ fontFamily:"var(--font-display)", fontSize:"clamp(2.2rem,7vw,5rem)", fontWeight:900, lineHeight:1.05, letterSpacing:"-0.03em", color:"var(--text)", maxWidth:800, marginBottom:"1.25rem" }}>
           The Fastest Way to Buy <span style={{ color:"var(--primary)" }}>Data, Airtime</span> & Pay Bills
-        </motion.h1>
+        </m.h1>
 
-        <motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.7,delay:0.2}}
+        <m.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.7,delay:0.2}}
           style={{ fontSize:"clamp(1rem,2.5vw,1.2rem)", color:"var(--text2)", maxWidth:580, lineHeight:1.75, marginBottom:"2.5rem" }}>
           PayStar delivers instant VTU services across all Nigerian networks. Cheap data plans, instant airtime, cable TV, electricity bills, exam pins — all in one place. Available 24/7.
-        </motion.p>
+        </m.p>
 
-        <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.7,delay:0.3}} style={{ display:"flex", gap:"1rem", flexWrap:"wrap", justifyContent:"center", marginBottom:"3rem" }}>
+        <m.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.7,delay:0.3}} style={{ display:"flex", gap:"1rem", flexWrap:"wrap", justifyContent:"center", marginBottom:"3rem" }}>
           <Link to="/accounts/create" className="btn btn-primary btn-lg">Start for Free <ArrowRight size={18}/></Link>
           <Link to="/login" className="btn btn-ghost btn-lg">Sign In</Link>
-        </motion.div>
+        </m.div>
 
         {/* Network logos */}
-        <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{duration:0.8,delay:0.5}} style={{ display:"flex", alignItems:"center", gap:"1rem", flexWrap:"wrap", justifyContent:"center" }}>
+        <m.div initial={{opacity:0}} animate={{opacity:1}} transition={{duration:0.8,delay:0.5}} style={{ display:"flex", alignItems:"center", gap:"1rem", flexWrap:"wrap", justifyContent:"center" }}>
           <span style={{ fontSize:"0.75rem", color:"var(--text3)", fontWeight:500 }}>Supports:</span>
           {NETWORKS.map(n => (
             <div key={n.name} style={{ display:"flex", alignItems:"center", gap:"0.35rem" }}>
@@ -237,10 +237,10 @@ const LandingPage = () => {
               <span style={{ fontSize:"0.75rem", fontWeight:600, color:"var(--text2)" }}>{n.name}</span>
             </div>
           ))}
-        </motion.div>
+        </m.div>
 
         {/* Dashboard preview */}
-        <motion.div initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:1,delay:0.6}}
+        <m.div initial={{opacity:0,y:40}} animate={{opacity:1,y:0}} transition={{duration:1,delay:0.6}}
           style={{ marginTop:"3rem", background:"var(--bg2)", borderRadius:"var(--r-xl)", border:"1px solid var(--border)", boxShadow:"var(--shadow-lg)", padding:"1.25rem", maxWidth:360, width:"100%", textAlign:"left" }}>
           <div style={{ display:"flex", justifyContent:"space-between", marginBottom:"1rem" }}>
             <div>
@@ -254,7 +254,7 @@ const LandingPage = () => {
               <div key={s.l} style={{ background:s.c, borderRadius:"var(--r-sm)", padding:"0.6rem", textAlign:"center", fontSize:"0.65rem", fontWeight:600, color:"var(--text2)" }}>{s.l}</div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </section>
 
       {/* Ticker */}
@@ -264,30 +264,30 @@ const LandingPage = () => {
       <section style={{ background:"var(--text)", padding:"4rem 1.5rem" }}>
         <div style={{ maxWidth:1000, margin:"0 auto", display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))", gap:"2rem", textAlign:"center" }}>
           {STATS.map((s,i) => (
-            <motion.div key={s.label} {...fade(i*0.1)}>
+            <m.div key={s.label} {...fade(i*0.1)}>
               <div style={{ color:"var(--primary)", marginBottom:"0.5rem", display:"flex", justifyContent:"center" }}>{s.icon}</div>
               <p style={{ fontFamily:"var(--font-display)", fontWeight:900, fontSize:"2.2rem", color:"#fff", letterSpacing:"-0.02em" }}>{s.value}</p>
               <p style={{ fontSize:"0.82rem", color:"rgba(255,255,255,0.55)", marginTop:"0.25rem" }}>{s.label}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </section>
 
       {/* ── SERVICES ── */}
       <section id="services" style={{ padding:"5rem 1.5rem", maxWidth:1100, margin:"0 auto" }}>
-        <motion.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
+        <m.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
           <div className="section-label">Our Services</div>
           <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em", marginBottom:"0.75rem" }}>Everything You Need in One App</h2>
           <p style={{ color:"var(--text2)", fontSize:"1rem", maxWidth:520, margin:"0 auto" }}>From data bundles to electricity bills — PayStar handles every digital payment faster than any platform in Nigeria.</p>
-        </motion.div>
+        </m.div>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))", gap:"1rem" }}>
           {SERVICES.map((s,i) => (
-            <motion.div key={s.name} {...fade(i*0.07)} style={{ background:"var(--bg2)", border:"1px solid var(--border)", borderRadius:"var(--r-lg)", padding:"1.5rem", transition:"all 0.25s", cursor:"pointer" }}
+            <m.div key={s.name} {...fade(i*0.07)} style={{ background:"var(--bg2)", border:"1px solid var(--border)", borderRadius:"var(--r-lg)", padding:"1.5rem", transition:"all 0.25s", cursor:"pointer" }}
               whileHover={{ y:-4, boxShadow:"0 12px 40px rgba(0,0,0,0.08)", borderColor:"var(--border2)" }}>
               <div style={{ width:52, height:52, background:s.bg, color:s.color, borderRadius:"var(--r)", display:"flex", alignItems:"center", justifyContent:"center", marginBottom:"1rem" }}>{s.icon}</div>
               <p style={{ fontFamily:"var(--font-display)", fontWeight:700, fontSize:"1rem", color:"var(--text)", marginBottom:"0.35rem" }}>{s.name}</p>
               <p style={{ fontSize:"0.82rem", color:"var(--text3)", lineHeight:1.5 }}>{s.desc}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </section>
@@ -295,14 +295,14 @@ const LandingPage = () => {
       {/* ── PRICING PREVIEW ── */}
       <section id="pricing" style={{ background:"var(--bg3)", padding:"5rem 1.5rem" }}>
         <div style={{ maxWidth:1000, margin:"0 auto" }}>
-          <motion.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
+          <m.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
             <div className="section-label">Pricing</div>
             <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em", marginBottom:"0.75rem" }}>Nigeria's Cheapest Data Rates</h2>
             <p style={{ color:"var(--text2)", fontSize:"1rem" }}>We constantly monitor the market to ensure you always get the best deal.</p>
-          </motion.div>
+          </m.div>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(160px,1fr))", gap:"0.75rem", marginBottom:"2rem" }}>
             {PLANS_PREVIEW.map((p,i) => (
-              <motion.div key={i} {...fade(i*0.06)} style={{ background:"var(--bg2)", border:"1px solid var(--border)", borderRadius:"var(--r-lg)", padding:"1.25rem", textAlign:"center" }}
+              <m.div key={i} {...fade(i*0.06)} style={{ background:"var(--bg2)", border:"1px solid var(--border)", borderRadius:"var(--r-lg)", padding:"1.25rem", textAlign:"center" }}
                 whileHover={{ borderColor:"var(--primary)", transform:"scale(1.02)" }}>
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:"0.4rem", marginBottom:"0.5rem" }}>
                   <img src={NETWORKS.find(n=>n.name===p.network)?.logo} alt={p.network} style={{ width:18, height:18, objectFit:"contain" }}/>
@@ -311,7 +311,7 @@ const LandingPage = () => {
                 <p style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.3rem", color:"var(--text)" }}>{p.plan}</p>
                 <p style={{ color:"var(--primary-dark)", fontWeight:700, fontSize:"1rem" }}>{p.price}</p>
                 <p style={{ fontSize:"0.65rem", color:"var(--text3)", marginTop:"0.2rem" }}>{p.validity}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
           <div style={{ textAlign:"center" }}>
@@ -324,20 +324,20 @@ const LandingPage = () => {
 
       {/* ── FEATURES ── */}
       <section id="features" style={{ padding:"5rem 1.5rem", maxWidth:1100, margin:"0 auto" }}>
-        <motion.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
+        <m.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
           <div className="section-label">Why PayStar</div>
           <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em", marginBottom:"0.75rem" }}>Built Different. Built Better.</h2>
           <p style={{ color:"var(--text2)", fontSize:"1rem", maxWidth:500, margin:"0 auto" }}>Every feature is designed around one goal — making your VTU experience the best it can be.</p>
-        </motion.div>
+        </m.div>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))", gap:"1.25rem" }}>
           {FEATURES.map((f,i) => (
-            <motion.div key={f.title} {...fade(i*0.07)} style={{ display:"flex", gap:"1rem", background:"var(--bg2)", border:"1px solid var(--border)", borderRadius:"var(--r-lg)", padding:"1.5rem" }}>
+            <m.div key={f.title} {...fade(i*0.07)} style={{ display:"flex", gap:"1rem", background:"var(--bg2)", border:"1px solid var(--border)", borderRadius:"var(--r-lg)", padding:"1.5rem" }}>
               <div style={{ width:48, height:48, background:f.bg, color:f.color, borderRadius:"var(--r)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>{f.icon}</div>
               <div>
                 <p style={{ fontFamily:"var(--font-display)", fontWeight:700, fontSize:"0.95rem", color:"var(--text)", marginBottom:"0.35rem" }}>{f.title}</p>
                 <p style={{ fontSize:"0.82rem", color:"var(--text2)", lineHeight:1.6 }}>{f.desc}</p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </section>
@@ -345,22 +345,22 @@ const LandingPage = () => {
       {/* ── HOW IT WORKS ── */}
       <section style={{ background:"var(--bg3)", padding:"5rem 1.5rem" }}>
         <div style={{ maxWidth:900, margin:"0 auto" }}>
-          <motion.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
+          <m.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
             <div className="section-label">How It Works</div>
             <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em" }}>3 Steps to Any Service</h2>
-          </motion.div>
+          </m.div>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))", gap:"2rem" }}>
             {[
               { step:"01", title:"Create Account",   desc:"Sign up free in 60 seconds. No documents, no waiting.", icon:<Users size={24}/>, color:"#3B82F6" },
               { step:"02", title:"Fund Your Wallet", desc:"Transfer to your unique account number. Instant credit 24/7.", icon:<TrendingUp size={24}/>, color:"#16A34A" },
               { step:"03", title:"Buy Any Service",  desc:"Select service, enter details, confirm with PIN. Done!", icon:<CheckCircle2 size={24}/>, color:"#F97316" },
             ].map((s,i) => (
-              <motion.div key={s.step} {...fade(i*0.15)} style={{ textAlign:"center" }}>
+              <m.div key={s.step} {...fade(i*0.15)} style={{ textAlign:"center" }}>
                 <div style={{ width:64, height:64, borderRadius:"50%", background: `${s.color}15`, border:`2px solid ${s.color}30`, display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 1rem", color:s.color }}>{s.icon}</div>
                 <div style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"2rem", color:"var(--border)", marginBottom:"0.25rem" }}>{s.step}</div>
                 <p style={{ fontFamily:"var(--font-display)", fontWeight:700, fontSize:"1rem", color:"var(--text)", marginBottom:"0.5rem" }}>{s.title}</p>
                 <p style={{ fontSize:"0.85rem", color:"var(--text2)", lineHeight:1.65 }}>{s.desc}</p>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
@@ -368,14 +368,14 @@ const LandingPage = () => {
 
       {/* ── TESTIMONIALS ── */}
       <section style={{ padding:"5rem 1.5rem", maxWidth:1100, margin:"0 auto" }}>
-        <motion.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
+        <m.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
           <div className="section-label">Reviews</div>
           <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em", marginBottom:"0.75rem" }}>1,000+ Transactions Completed</h2>
           <p style={{ color:"var(--text2)" }}>Don't take our word for it — hear from real PayStar users.</p>
-        </motion.div>
+        </m.div>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))", gap:"1rem" }}>
           {TESTIMONIALS.map((t,i) => (
-            <motion.div key={t.name} {...fade(i*0.07)} style={{ background:"var(--bg2)", border:"1px solid var(--border)", borderRadius:"var(--r-lg)", padding:"1.5rem" }}>
+            <m.div key={t.name} {...fade(i*0.07)} style={{ background:"var(--bg2)", border:"1px solid var(--border)", borderRadius:"var(--r-lg)", padding:"1.5rem" }}>
               <Stars />
               <p style={{ fontSize:"0.875rem", color:"var(--text2)", lineHeight:1.7, margin:"0.875rem 0 1.25rem", fontStyle:"italic" }}>"{t.text}"</p>
               <div style={{ display:"flex", alignItems:"center", gap:"0.75rem" }}>
@@ -387,7 +387,7 @@ const LandingPage = () => {
                   <p style={{ fontSize:"0.72rem", color:"var(--text3)" }}>{t.role}</p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </section>
@@ -395,19 +395,19 @@ const LandingPage = () => {
       {/* ── FAQ ── */}
       <section id="faq" style={{ background:"var(--bg3)", padding:"5rem 1.5rem" }}>
         <div style={{ maxWidth:720, margin:"0 auto" }}>
-          <motion.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
+          <m.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
             <div className="section-label">FAQ</div>
             <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em" }}>Frequently Asked Questions</h2>
-          </motion.div>
-          <motion.div {...fade(0.1)}>
+          </m.div>
+          <m.div {...fade(0.1)}>
             {FAQS.map((f,i) => <FAQItem key={i} {...f}/>)}
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* ── CTA ── */}
       <section style={{ background:"linear-gradient(135deg,var(--primary),#C2410C)", padding:"5rem 1.5rem", textAlign:"center" }}>
-        <motion.div {...fade()}>
+        <m.div {...fade()}>
           <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(2rem,5vw,3.5rem)", color:"#fff", letterSpacing:"-0.02em", marginBottom:"1rem" }}>Ready to Get Started?</h2>
           <p style={{ color:"rgba(255,255,255,0.85)", fontSize:"1.05rem", marginBottom:"2rem", maxWidth:480, margin:"0 auto 2rem" }}>Join thousands of Nigerians already using PayStar for cheap data, instant airtime and seamless bill payments.</p>
           <div style={{ display:"flex", gap:"1rem", flexWrap:"wrap", justifyContent:"center" }}>
@@ -418,7 +418,7 @@ const LandingPage = () => {
               Sign In
             </Link>
           </div>
-        </motion.div>
+        </m.div>
       </section>
 
       {/* ── FOOTER ── */}

@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Eye, EyeOff, Plus, History, TrendingUp } from "lucide-react";
 import { useCountUp } from "../../hooks/useCountUp.js";
 import { Shimmer } from "./Shimmer.jsx";
@@ -28,7 +28,7 @@ const WalletCard = ({
   const animatedBalance = useCountUp(balance, { duration: 700 });
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
@@ -55,7 +55,7 @@ const WalletCard = ({
         <Shimmer style={{ height: 36, width: "65%", marginBottom: 4 }} />
       ) : (
         <AnimatePresence mode="wait">
-          <motion.p
+          <m.p
             key={balanceVisible ? "vis" : "hid"}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
@@ -67,7 +67,7 @@ const WalletCard = ({
             }}
           >
             {balanceVisible ? formatBalance(animatedBalance) : "₦ ••••••"}
-          </motion.p>
+          </m.p>
         </AnimatePresence>
       )}
 
@@ -81,24 +81,24 @@ const WalletCard = ({
       )}
 
       <div style={{ display: "flex", gap: "0.75rem" }}>
-        <motion.button
+        <m.button
           whileTap={{ scale: 0.96 }}
           onClick={() => { navigator.vibrate?.(8); onAddMoney(); }}
           className="btn btn-primary btn-sm"
           style={{ flex: 1, justifyContent: "center" }}
         >
           <Plus size={14} /> Add Money
-        </motion.button>
-        <motion.button
+        </m.button>
+        <m.button
           whileTap={{ scale: 0.96 }}
           onClick={() => { navigator.vibrate?.(8); onHistory(); }}
           className="btn btn-ghost btn-sm"
           style={{ flex: 1, justifyContent: "center" }}
         >
           <History size={14} /> History
-        </motion.button>
+        </m.button>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 

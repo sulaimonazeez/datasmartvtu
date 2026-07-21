@@ -1,5 +1,5 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 export default function Hero({ onCTAClick }) {
   const isMobile = typeof window !== "undefined" && window.innerWidth <= 640;
@@ -10,7 +10,7 @@ export default function Hero({ onCTAClick }) {
        {/* updating.... */}
 
         {/* Animate only text/card, skip on reduced motion or mobile */}
-        <motion.div
+        <m.div
           initial={shouldReduceMotion || isMobile ? {} : { opacity: 0, y: 50, scale: 0.98 }}
           animate={shouldReduceMotion || isMobile ? {} : { opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.9, ease: "easeOut" }}
@@ -29,7 +29,7 @@ export default function Hero({ onCTAClick }) {
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-center lg:justify-start">
-                <motion.button
+                <m.button
   onClick={onCTAClick}
   aria-describedby="cta-desc"
   whileHover={isMobile ? {} : { scale: 1.03, boxShadow: "0 12px 40px rgba(124,58,237,0.25)" }}
@@ -44,15 +44,15 @@ export default function Hero({ onCTAClick }) {
   </span>
 
   <span className="absolute inset-0 rounded-2xl opacity-20 mix-blend-screen"></span>
-</motion.button>
+</m.button>
 
-                <motion.a
+                <m.a
                   href="#features"
                   whileHover={isMobile ? {} : { x: 4 }}
                   className="text-sm text-gray-300 underline"
                 >
                   See Features
-                </motion.a>
+                </m.a>
               </div>
             </div>
 
@@ -84,7 +84,7 @@ export default function Hero({ onCTAClick }) {
             </div>
 
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

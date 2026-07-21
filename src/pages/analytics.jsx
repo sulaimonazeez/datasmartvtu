@@ -8,7 +8,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowLeft, Wifi, Phone, Tv, Zap, TrendingUp, CheckCircle2, XCircle, Clock } from "lucide-react";
 import SEO from "../components/ui/seo.jsx";
 import { BottomNav } from "../components/dashboard/BottomNav.jsx";
@@ -152,7 +152,7 @@ const AnalyticsPage = () => {
                   const label = new Date(`${m.month}-01T00:00:00`).toLocaleDateString("en-NG", { month: "short" });
                   return (
                     <div key={m.month} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: "0.4rem" }}>
-                      <motion.div
+                      <m.div
                         initial={{ height: 0 }}
                         animate={{ height: h }}
                         transition={{ delay: i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}

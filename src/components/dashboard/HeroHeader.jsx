@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Bell } from "lucide-react";
 import { getGreeting } from "./dashboardConstants.jsx";
 
@@ -24,7 +24,7 @@ const HeroHeader = ({ firstName, notifCount, onAvatarClick, onBellClick }) => (
 
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", maxWidth: 480, margin: "0 auto", position: "relative" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-        <motion.div
+        <m.div
           whileTap={{ scale: 0.9 }}
           onClick={onAvatarClick}
           style={{
@@ -37,14 +37,14 @@ const HeroHeader = ({ firstName, notifCount, onAvatarClick, onBellClick }) => (
           }}
         >
           {firstName?.[0]?.toUpperCase()}
-        </motion.div>
+        </m.div>
         <div>
           <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.72rem" }}>{getGreeting()} 👋</p>
           <p style={{ color: "#fff", fontWeight: 700, fontSize: "0.95rem", fontFamily: "var(--font-display)" }}>{firstName}</p>
         </div>
       </div>
 
-      <motion.button
+      <m.button
         whileTap={{ scale: 0.88 }}
         onClick={onBellClick}
         aria-label="Notifications"
@@ -73,7 +73,7 @@ const HeroHeader = ({ firstName, notifCount, onAvatarClick, onBellClick }) => (
             {notifCount > 9 ? "9+" : notifCount}
           </span>
         )}
-      </motion.button>
+      </m.button>
     </div>
   </div>
 );

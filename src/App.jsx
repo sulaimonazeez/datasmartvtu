@@ -5,6 +5,7 @@ import { ToastProvider } from "./context/ToastContext.jsx";
 import { PWAProvider } from "./context/PWAContext.jsx";
 import ErrorBoundary from "./components/core/ErrorBoundary.jsx";
 import MyRoute from "./routes/routes.jsx";
+import { LazyMotion, domAnimation } from "framer-motion";
 const NetworkBanner = lazy(() => import("./components/pwa/NetworkBanner.jsx"));
 const UpdateBanner = lazy(() => import("./components/pwa/UpdateBanner.jsx"));
 const InstallPrompt = lazy(() => import("./components/pwa/InstallPrompt.jsx"));
@@ -43,7 +44,9 @@ function App() {
 
             {/* Main app */}
             <ErrorBoundary>
+              <LazyMotion features={domAnimation}>
               <MyRoute />
+              </LazyMotion>
             </ErrorBoundary>
           </PWAProvider>
         </ToastProvider>

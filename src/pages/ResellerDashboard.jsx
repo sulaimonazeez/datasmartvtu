@@ -1,5 +1,5 @@
 import React,{useState,useEffect,useCallback}from"react";
-import{motion,AnimatePresence}from"framer-motion";
+import { m,AnimatePresence}from"framer-motion";
 import{LayoutDashboard,Wifi,Phone,Tv,ArrowUpRight,RefreshCw,Settings,Key,Copy,CheckCheck,ChevronRight,TrendingUp,AlertCircle,Clock,CheckCircle2,XCircle,Eye,EyeOff,LogOut,Menu,X,Zap,BarChart3,Activity,Wallet,ArrowRight,Shield,Loader2,Search,Download,ArrowLeft,Building2,Info,Lock,Mail,User,Phone as PhoneIcon,Briefcase}from"lucide-react";
 import{fetchDashboard,fetchTransactions,fetchPlans,buyData,buyAirtime,buyCable,updatePricing,fetchBalance,getApiKeys,rotateApiKey,resellerLogin,resellerLogout,resellerRegister,resellerForgotPassword,resellerResetPassword}from"../api/resellerApi.js";
 import{useResellerAuth}from"../context/ResellerAuthContext.jsx";
@@ -176,11 +176,11 @@ function Toasts({toasts,rmToast}){
     <div className="toasts">
       <AnimatePresence>
         {toasts.map(t=>(
-          <motion.div key={t.id} className={`toast ${t.type}`} initial={{opacity:0,x:50,scale:.9}} animate={{opacity:1,x:0,scale:1}} exit={{opacity:0,x:50,scale:.9}} transition={{duration:.2}}>
+          <m.div key={t.id} className={`toast ${t.type}`} initial={{opacity:0,x:50,scale:.9}} animate={{opacity:1,x:0,scale:1}} exit={{opacity:0,x:50,scale:.9}} transition={{duration:.2}}>
             {t.type==="success"?<CheckCircle2 size={14}/>:t.type==="error"?<AlertCircle size={14}/>:<Info size={14}/>}
             <span style={{flex:1}}>{t.msg}</span>
             <button onClick={()=>rmToast(t.id)} style={{background:"none",border:"none",color:"inherit",display:"flex",padding:0}}><X size={12}/></button>
-          </motion.div>
+          </m.div>
         ))}
       </AnimatePresence>
     </div>
@@ -267,7 +267,7 @@ function AuthPage(){
   return(
     <div className="awrap">
       <style>{S}</style>
-      <motion.div className="agrid" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.45}}>
+      <m.div className="agrid" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.45}}>
         <div className="alogo">
           <div className="amark"><Zap size={24} color="var(--ink)" strokeWidth={2.5}/></div>
           <div style={{textAlign:"center"}}>
@@ -355,7 +355,7 @@ function AuthPage(){
             </form>
           )}
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }
@@ -384,13 +384,13 @@ function Overview({toast,reseller}){
       </div>
       <div className="stats">
         {STATS.map((s,i)=>(
-          <motion.div key={s.label} className="stat" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:i*0.07,duration:0.35}}>
+          <m.div key={s.label} className="stat" initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{delay:i*0.07,duration:0.35}}>
             <div className="sacc" style={{background:`linear-gradient(90deg,${s.accent},transparent)`}}/>
             <div className="sico" style={{background:s.bg,color:s.accent}}>{s.icon}</div>
             <p className="slbl">{s.label}</p>
             {loading?<Sk w={100} h={28} style={{marginBottom:8}}/>:<p className="sval" style={{color:s.accent}}>{s.val}</p>}
             <p className="smeta">{s.meta}</p>
-          </motion.div>
+          </m.div>
         ))}
       </div>
       {va?.accountNumber&&(
@@ -524,7 +524,7 @@ function ApiKeys({toast}){
         </div>
       </div>
       {newCreds&&(
-        <motion.div initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} className="card cp" style={{borderColor:"rgba(163,230,53,0.3)",background:"rgba(163,230,53,0.04)",display:"flex",flexDirection:"column",gap:16}}>
+        <m.div initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} className="card cp" style={{borderColor:"rgba(163,230,53,0.3)",background:"rgba(163,230,53,0.04)",display:"flex",flexDirection:"column",gap:16}}>
           <div style={{display:"flex",gap:8,alignItems:"center"}}><AlertCircle size={14} color="var(--red)"/><p style={{fontWeight:700,color:"var(--red)",fontSize:12,fontFamily:"var(--mono)"}}>SAVE THESE NOW — secret shown once only</p></div>
           {[{lbl:"API Key",val:newCreds.apiKey},{lbl:"API Secret",val:newCreds.apiSecret,secret:true}].map(r=>(
             <div key={r.lbl}>
@@ -536,7 +536,7 @@ function ApiKeys({toast}){
               </div>
             </div>
           ))}
-        </motion.div>
+        </m.div>
       )}
       <div className="card cp">
         <p style={{fontWeight:700,fontSize:13,marginBottom:12}}>How to Use in Your App</p>
@@ -559,16 +559,16 @@ x-paystar-signature: <hmac_sha256_signature>
       </div>
       <AnimatePresence>
         {confirm&&(
-          <motion.div className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}>
-            <motion.div className="modal" initial={{scale:.92}} animate={{scale:1}} exit={{scale:.92}}>
+          <m.div className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}}>
+            <m.div className="modal" initial={{scale:.92}} animate={{scale:1}} exit={{scale:.92}}>
               <p className="mtitle">Rotate API Key?</p>
               <p className="msub">Generates a new key and secret. Old key stays active 10 minutes. Save the new secret immediately — it cannot be recovered.</p>
               <div style={{display:"flex",gap:10}}>
                 <button className="btn bg" style={{flex:1,justifyContent:"center"}} onClick={()=>setConfirm(false)}>Cancel</button>
                 <button className="btn bdanger" style={{flex:1,justifyContent:"center"}} disabled={rotating} onClick={rotate}>{rotating?<><Loader2 size={13} className="spin"/>Rotating...</>:<>Yes, Rotate</>}</button>
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -593,7 +593,7 @@ function BuyData({toast}){
         {net&&(<>
           <div style={{position:"relative"}}><Search size={13} style={{position:"absolute",left:11,top:"50%",transform:"translateY(-50%)",color:"var(--fog)"}}/><input className="inp" style={{paddingLeft:32}} placeholder="Search plans..." value={search} onChange={e=>setSearch(e.target.value)}/></div>
           <div style={{maxHeight:340,overflowY:"auto",display:"flex",flexDirection:"column",gap:6}}>
-            {fetching?Array.from({length:5}).map((_,i)=><Sk key={i} h={60}/>):filtered.length===0?<div className="empty" style={{padding:32}}><p style={{fontFamily:"var(--mono)",fontSize:11}}>NO PLANS FOUND</p></div>:filtered.map(p=>(<motion.div key={p.serviceID} className={`planrow ${sel?.serviceID===p.serviceID?"on":""}`} onClick={()=>setSel(p)} whileHover={{scale:1.008}} whileTap={{scale:0.995}}><div><p className="pname">{p.dataPlan}</p><p className="pvld">{p.validity||"30 Days"}</p></div><div style={{textAlign:"right"}}><p className="pprice">₦{fmt(p.resellerPrice)}</p><p className="pbase">Base ₦{fmt(p.baseCost)}</p></div></motion.div>))}
+            {fetching?Array.from({length:5}).map((_,i)=><Sk key={i} h={60}/>):filtered.length===0?<div className="empty" style={{padding:32}}><p style={{fontFamily:"var(--mono)",fontSize:11}}>NO PLANS FOUND</p></div>:filtered.map(p=>(<m.div key={p.serviceID} className={`planrow ${sel?.serviceID===p.serviceID?"on":""}`} onClick={()=>setSel(p)} whileHover={{scale:1.008}} whileTap={{scale:0.995}}><div><p className="pname">{p.dataPlan}</p><p className="pvld">{p.validity||"30 Days"}</p></div><div style={{textAlign:"right"}}><p className="pprice">₦{fmt(p.resellerPrice)}</p><p className="pbase">Base ₦{fmt(p.baseCost)}</p></div></m.div>))}
           </div>
         </>)}
       </div>
@@ -604,7 +604,7 @@ function BuyData({toast}){
           {sel&&(<div className="summ">{[{l:"Plan",v:sel.dataPlan},{l:"Validity",v:sel.validity||"30 Days"},{l:"Network",v:net?.toUpperCase()},{l:"Base Cost",v:`₦${fmt(sel.baseCost)}`},{l:"Your Price",v:`₦${fmt(sel.resellerPrice)}`,a:true},{l:"Your Profit",v:`₦${fmt(sel.resellerPrice-sel.baseCost)}`,g:true}].map(r=>(<div key={r.l} className="srow"><span>{r.l}</span><span style={{color:r.a?"var(--amber)":r.g?"var(--lime)":undefined}}>{r.v}</span></div>))}</div>)}
           <button className="btn ba bfull" disabled={!canBuy||loading} onClick={buy}>{loading?<><Loader2 size={15} className="spin"/>Processing...</>:<>Purchase Data <ArrowUpRight size={15}/></>}</button>
         </div>
-        <AnimatePresence>{result&&(<motion.div className={`result ${result.ok?"ok":"err"}`} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0}}><div style={{display:"flex",alignItems:"center",gap:8}}>{result.ok?<CheckCircle2 size={16} color="var(--lime)"/>:<XCircle size={16} color="var(--red)"/>}<p style={{fontWeight:700,color:result.ok?"var(--lime)":"var(--red)"}}>{result.ok?"Transaction Successful!":"Transaction Failed"}</p></div>{result.reference&&<p style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--fog)"}}>REF: {result.reference}</p>}{result.msg&&<p style={{fontSize:12,color:"var(--mist)",marginTop:2}}>{result.msg}</p>}</motion.div>)}</AnimatePresence>
+        <AnimatePresence>{result&&(<m.div className={`result ${result.ok?"ok":"err"}`} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0}}><div style={{display:"flex",alignItems:"center",gap:8}}>{result.ok?<CheckCircle2 size={16} color="var(--lime)"/>:<XCircle size={16} color="var(--red)"/>}<p style={{fontWeight:700,color:result.ok?"var(--lime)":"var(--red)"}}>{result.ok?"Transaction Successful!":"Transaction Failed"}</p></div>{result.reference&&<p style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--fog)"}}>REF: {result.reference}</p>}{result.msg&&<p style={{fontSize:12,color:"var(--mist)",marginTop:2}}>{result.msg}</p>}</m.div>)}</AnimatePresence>
       </div>
     </div>
   );
@@ -624,7 +624,7 @@ function BuyAirtime({toast}){
         {net&&phone&&Number(amount)>=50&&(<div className="summ"><div className="srow"><span>You charge customer</span><span style={{color:"var(--amber)"}}>₦{fmt(amount)}</span></div></div>)}
         <button className="btn ba bfull" disabled={!canBuy||loading} onClick={buy}>{loading?<><Loader2 size={15} className="spin"/>Sending...</>:<>Send ₦{Number(amount||0).toLocaleString()} <ArrowUpRight size={15}/></>}</button>
       </div>
-      <AnimatePresence>{result&&(<motion.div className={`result ${result.ok?"ok":"err"}`} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0}}><div style={{display:"flex",alignItems:"center",gap:8}}>{result.ok?<CheckCircle2 size={16} color="var(--lime)"/>:<XCircle size={16} color="var(--red)"/>}<p style={{fontWeight:700,color:result.ok?"var(--lime)":"var(--red)"}}>{result.ok?"Airtime Sent!":"Failed"}</p></div>{result.reference&&<p style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--fog)"}}>REF: {result.reference}</p>}</motion.div>)}</AnimatePresence>
+      <AnimatePresence>{result&&(<m.div className={`result ${result.ok?"ok":"err"}`} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0}}><div style={{display:"flex",alignItems:"center",gap:8}}>{result.ok?<CheckCircle2 size={16} color="var(--lime)"/>:<XCircle size={16} color="var(--red)"/>}<p style={{fontWeight:700,color:result.ok?"var(--lime)":"var(--red)"}}>{result.ok?"Airtime Sent!":"Failed"}</p></div>{result.reference&&<p style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--fog)"}}>REF: {result.reference}</p>}</m.div>)}</AnimatePresence>
     </div>
   );
 }
@@ -637,11 +637,11 @@ function BuyCable({toast}){
     <div style={{maxWidth:580,display:"flex",flexDirection:"column",gap:16}}>
       <div className="card cp" style={{display:"flex",flexDirection:"column",gap:18}}>
         <div><p className="ctitle">Cable TV Subscription</p><p className="csub">DSTV, GOtv, Startimes — instant activation</p></div>
-        <div style={{display:"flex",flexDirection:"column",gap:6,maxHeight:320,overflowY:"auto"}}>{fetching?Array.from({length:4}).map((_,i)=><Sk key={i} h={60}/>):plans.map(p=>(<motion.div key={p.serviceID} className={`planrow ${sel?.serviceID===p.serviceID?"on":""}`} onClick={()=>setSel(p)} whileHover={{scale:1.008}} whileTap={{scale:0.995}}><div><p className="pname">{p.planName||p.serviceID}</p><p className="pvld">{p.provider}</p></div><p className="pprice">₦{fmt(p.resellerPrice)}</p></motion.div>))}</div>
+        <div style={{display:"flex",flexDirection:"column",gap:6,maxHeight:320,overflowY:"auto"}}>{fetching?Array.from({length:4}).map((_,i)=><Sk key={i} h={60}/>):plans.map(p=>(<m.div key={p.serviceID} className={`planrow ${sel?.serviceID===p.serviceID?"on":""}`} onClick={()=>setSel(p)} whileHover={{scale:1.008}} whileTap={{scale:0.995}}><div><p className="pname">{p.planName||p.serviceID}</p><p className="pvld">{p.provider}</p></div><p className="pprice">₦{fmt(p.resellerPrice)}</p></m.div>))}</div>
         <div className="field"><label className="lbl">IUC / Smart Card Number</label><input className="inp inpm" placeholder="Enter smart card number..." value={card} onChange={e=>setCard(e.target.value.replace(/\D/g,""))}/></div>
         <button className="btn ba bfull" disabled={!sel||card.length<10||loading} onClick={buy}>{loading?<><Loader2 size={15} className="spin"/>Activating...</>:<>Activate Subscription <Zap size={15}/></>}</button>
       </div>
-      <AnimatePresence>{result&&(<motion.div className={`result ${result.ok?"ok":"err"}`} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0}}><div style={{display:"flex",alignItems:"center",gap:8}}>{result.ok?<CheckCircle2 size={16} color="var(--lime)"/>:<XCircle size={16} color="var(--red)"/>}<p style={{fontWeight:700,color:result.ok?"var(--lime)":"var(--red)"}}>{result.ok?"Subscription Activated!":result.msg}</p></div>{result.reference&&<p style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--fog)"}}>REF: {result.reference}</p>}</motion.div>)}</AnimatePresence>
+      <AnimatePresence>{result&&(<m.div className={`result ${result.ok?"ok":"err"}`} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0}}><div style={{display:"flex",alignItems:"center",gap:8}}>{result.ok?<CheckCircle2 size={16} color="var(--lime)"/>:<XCircle size={16} color="var(--red)"/>}<p style={{fontWeight:700,color:result.ok?"var(--lime)":"var(--red)"}}>{result.ok?"Subscription Activated!":result.msg}</p></div>{result.reference&&<p style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--fog)"}}>REF: {result.reference}</p>}</m.div>)}</AnimatePresence>
     </div>
   );
 }
@@ -665,7 +665,7 @@ function Transactions({toast}){
       </div>
       {loading?<div style={{display:"flex",flexDirection:"column",gap:8}}>{Array.from({length:7}).map((_,i)=><Sk key={i} h={44}/>)}</div>:shown.length===0?<div className="empty"><XCircle size={32}/><p style={{fontFamily:"var(--mono)",fontSize:11}}>NO RECORDS FOUND</p></div>:(<div className="twrap"><table className="tbl"><thead><tr><th>Ref</th><th>Service</th><th>Recipient</th><th>Charged</th><th>Profit</th><th>Status</th><th>Date</th></tr></thead><tbody>{shown.map(tx=>(<tr key={tx._id} style={{cursor:"pointer"}} onClick={()=>setDetail(tx)}><td style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--fog)"}}>{tx.reference?.slice(-14)}</td><td style={{textTransform:"capitalize",fontWeight:600}}>{tx.serviceType}</td><td style={{fontFamily:"var(--mono)",fontSize:12,color:"var(--mist)"}}>{tx.recipient}</td><td style={{fontFamily:"var(--mono)",fontWeight:600}}>₦{fmt(tx.amountCharged)}</td><td style={{fontFamily:"var(--mono)",color:tx.status==="success"?"var(--lime)":"var(--fog)"}}>{tx.status==="success"?`+₦${fmt(tx.profit)}`:"—"}</td><td><Bdg status={tx.status}/></td><td style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--fog)"}}>{fmtDate(tx.createdAt)}<br/><span style={{opacity:.6}}>{fmtTime(tx.createdAt)}</span></td></tr>))}</tbody></table></div>)}
       {pages>1&&(<div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:10}}><button className="btn bg bsm" disabled={page===1} onClick={()=>setPage(p=>p-1)}><ArrowLeft size={13}/> Prev</button><span style={{fontFamily:"var(--mono)",fontSize:12,color:"var(--fog)"}}>{page}/{pages}</span><button className="btn bg bsm" disabled={page===pages} onClick={()=>setPage(p=>p+1)}>Next <ChevronRight size={13}/></button></div>)}
-      <AnimatePresence>{detail&&(<motion.div className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setDetail(null)}><motion.div className="modal" initial={{scale:.93,opacity:0}} animate={{scale:1,opacity:1}} exit={{scale:.93,opacity:0}} onClick={e=>e.stopPropagation()}><div style={{display:"flex",justifyContent:"space-between",marginBottom:18}}><p className="mtitle">Transaction Detail</p><button onClick={()=>setDetail(null)} className="btn bg bxs"><X size={13}/></button></div><Bdg status={detail.status}/><div style={{marginTop:18,display:"flex",flexDirection:"column",gap:0}}>{[{l:"Reference",v:detail.reference,m:true},{l:"Provider Ref",v:detail.providerReference||"—",m:true},{l:"Service",v:detail.serviceType?.toUpperCase()},{l:"Recipient",v:detail.recipient,m:true},{l:"Amount Charged",v:`₦${fmt(detail.amountCharged)}`,m:true},{l:"Base Cost",v:`₦${fmt(detail.baseCost)}`,m:true},{l:"Your Profit",v:`+₦${fmt(detail.profit)}`,m:true,g:detail.status==="success"},{l:"Date",v:`${fmtDate(detail.createdAt)} · ${fmtTime(detail.createdAt)}`},{l:"Message",v:detail.message||"—"}].map(r=>(<div key={r.l} style={{display:"flex",justifyContent:"space-between",padding:"11px 0",borderBottom:"1px solid var(--line)",fontSize:12.5}}><span style={{color:"var(--fog)",fontFamily:"var(--mono)",letterSpacing:"0.5px",textTransform:"uppercase",fontSize:10}}>{r.l}</span><span style={{fontWeight:600,color:r.g?"var(--lime)":"var(--snow)",fontFamily:r.m?"var(--mono)":undefined,fontSize:r.m?11:13,textAlign:"right",maxWidth:"55%",wordBreak:"break-all"}}>{r.v}</span></div>))}</div></motion.div></motion.div>)}</AnimatePresence>
+      <AnimatePresence>{detail&&(<m.div className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setDetail(null)}><m.div className="modal" initial={{scale:.93,opacity:0}} animate={{scale:1,opacity:1}} exit={{scale:.93,opacity:0}} onClick={e=>e.stopPropagation()}><div style={{display:"flex",justifyContent:"space-between",marginBottom:18}}><p className="mtitle">Transaction Detail</p><button onClick={()=>setDetail(null)} className="btn bg bxs"><X size={13}/></button></div><Bdg status={detail.status}/><div style={{marginTop:18,display:"flex",flexDirection:"column",gap:0}}>{[{l:"Reference",v:detail.reference,m:true},{l:"Provider Ref",v:detail.providerReference||"—",m:true},{l:"Service",v:detail.serviceType?.toUpperCase()},{l:"Recipient",v:detail.recipient,m:true},{l:"Amount Charged",v:`₦${fmt(detail.amountCharged)}`,m:true},{l:"Base Cost",v:`₦${fmt(detail.baseCost)}`,m:true},{l:"Your Profit",v:`+₦${fmt(detail.profit)}`,m:true,g:detail.status==="success"},{l:"Date",v:`${fmtDate(detail.createdAt)} · ${fmtTime(detail.createdAt)}`},{l:"Message",v:detail.message||"—"}].map(r=>(<div key={r.l} style={{display:"flex",justifyContent:"space-between",padding:"11px 0",borderBottom:"1px solid var(--line)",fontSize:12.5}}><span style={{color:"var(--fog)",fontFamily:"var(--mono)",letterSpacing:"0.5px",textTransform:"uppercase",fontSize:10}}>{r.l}</span><span style={{fontWeight:600,color:r.g?"var(--lime)":"var(--snow)",fontFamily:r.m?"var(--mono)":undefined,fontSize:r.m?11:13,textAlign:"right",maxWidth:"55%",wordBreak:"break-all"}}>{r.v}</span></div>))}</div></m.div></m.div>)}</AnimatePresence>
     </div>
   );
 }
@@ -736,7 +736,7 @@ function Dashboard(){
           <div className="tright"><div className="schip"><div style={{width:6,height:6,borderRadius:"50%",background:reseller?.status==="active"?"var(--lime)":"var(--amber)",animation:"blink 2.2s infinite"}}/><span style={{textTransform:"uppercase",fontSize:10}}>{reseller?.status||"pending"}</span></div></div>
         </header>
         <main className="content">
-          <AnimatePresence mode="wait"><motion.div key={active} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-6}} transition={{duration:.22}}>{pages[active]}</motion.div></AnimatePresence>
+          <AnimatePresence mode="wait"><m.div key={active} initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-6}} transition={{duration:.22}}>{pages[active]}</m.div></AnimatePresence>
         </main>
       </div>
     </div>

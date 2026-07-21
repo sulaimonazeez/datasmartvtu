@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { X, User, CheckCircle2, Loader2 } from "lucide-react";
 
 export default function NameModal({
@@ -18,14 +18,14 @@ export default function NameModal({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           style={{ position: "fixed", inset: 0, zIndex: 500, display: "flex", alignItems: "flex-end", justifyContent: "center", fontFamily: "'Segoe UI', system-ui, sans-serif" }}
         >
           {/* Backdrop */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -34,7 +34,7 @@ export default function NameModal({
           />
 
           {/* Bottom Sheet Card */}
-          <motion.div
+          <m.div
             initial={{ y: "100%", opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
@@ -105,13 +105,13 @@ export default function NameModal({
 
             {/* Info note */}
             {!nameVerify && (
-              <motion.p
+              <m.p
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 style={{ fontSize: "0.8rem", color: "var(--text3, #6b7280)", background: "rgba(16,185,129,0.07)", border: "1px solid rgba(16,185,129,0.2)", borderRadius: "10px", padding: "0.65rem 0.875rem", marginBottom: "1.5rem" }}
               >
                 ✅ Please confirm this is the correct account before proceeding.
-              </motion.p>
+              </m.p>
             )}
 
             {/* Actions */}
@@ -131,13 +131,13 @@ export default function NameModal({
                 )}
               </button>
             </div>
-          </motion.div>
+          </m.div>
 
           <style>{`
             @keyframes _msp { to { transform: rotate(360deg); } }
             @keyframes _mpulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
           `}</style>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

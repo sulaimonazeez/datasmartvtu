@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useState, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, ArrowRight, User, IdCard, MapPin, CreditCard,
   Upload, CheckCircle2, AlertCircle, Loader2, X,
@@ -210,7 +210,7 @@ const CreateVirtualCardPage = () => {
         {/* Progress bar */}
         <div style={{ maxWidth: 480, margin: "0 auto", padding: "0 1.25rem" }}>
           <div style={{ height: 5, background: "var(--border)", borderRadius: 10, overflow: "hidden", marginTop: "0.5rem" }}>
-            <motion.div
+            <m.div
               animate={{ width: `${progressPct}%` }}
               transition={{ duration: 0.35, ease: "easeOut" }}
               style={{ height: "100%", background: "var(--primary)", borderRadius: 10 }}
@@ -248,7 +248,7 @@ const CreateVirtualCardPage = () => {
           {/* Error banner */}
           <AnimatePresence>
             {error && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                 style={{
                   display: "flex", alignItems: "center", gap: "0.6rem",
@@ -258,11 +258,11 @@ const CreateVirtualCardPage = () => {
                 }}
               >
                 <AlertCircle size={16} /> {error}
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
 
-          <motion.div
+          <m.div
             key={step}
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -398,7 +398,7 @@ const CreateVirtualCardPage = () => {
                 </Field>
               </>
             )}
-          </motion.div>
+          </m.div>
 
           {/* Navigation */}
           <div style={{ display: "flex", gap: "0.75rem", marginTop: "1.25rem" }}>

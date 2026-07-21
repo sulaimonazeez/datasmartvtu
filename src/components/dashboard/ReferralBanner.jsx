@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Sparkles, Copy, CheckCircle2 } from "lucide-react";
 
 const ReferralBanner = ({ refCode, copied, onCopy }) => {
@@ -27,7 +27,7 @@ const ReferralBanner = ({ refCode, copied, onCopy }) => {
           {refCode}
         </p>
       </div>
-      <motion.button
+      <m.button
         whileTap={{ scale: 0.9 }}
         onClick={() => { navigator.vibrate?.(8); onCopy(); }}
         style={{
@@ -40,7 +40,7 @@ const ReferralBanner = ({ refCode, copied, onCopy }) => {
         }}
       >
         {copied ? <><CheckCircle2 size={13} /> Copied!</> : <><Copy size={13} /> Copy</>}
-      </motion.button>
+      </m.button>
     </div>
   );
 };

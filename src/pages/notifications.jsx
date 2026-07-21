@@ -1,6 +1,6 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft, Bell, BellOff, CheckCheck, Trash2, Settings,
   Wifi, Phone, Tv, Zap, Wallet, ShieldCheck,
@@ -73,7 +73,7 @@ const NotifCard = ({ notif, onRead, onDelete }) => {
         noIndex={true}
       />
       
-      <motion.div
+      <m.div
       layout
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
@@ -158,7 +158,7 @@ const NotifCard = ({ notif, onRead, onDelete }) => {
           </button>
         </div>
       </div>
-    </motion.div>
+    </m.div>
     </>
   );
 };
@@ -357,7 +357,7 @@ const NotificationsPage = () => {
 
           {/* ── Empty state ── */}
           {!loading && filtered.length === 0 && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
               style={{
                 textAlign: "center", padding: "4rem 1rem",
@@ -382,7 +382,7 @@ const NotificationsPage = () => {
                   : "We'll notify you about transactions, promos and important updates."
                 }
               </p>
-            </motion.div>
+            </m.div>
           )}
 
           {/* ── Grouped notification list ── */}
