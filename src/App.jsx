@@ -1,15 +1,15 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { ThemeProvider } from "./context/ThemeContext";
 import { AuthProvider } from "./context/authContext.jsx";
 import { ToastProvider } from "./context/ToastContext.jsx";
 import { PWAProvider } from "./context/PWAContext.jsx";
 import ErrorBoundary from "./components/core/ErrorBoundary.jsx";
 import MyRoute from "./routes/routes.jsx";
-import NetworkBanner from "./components/pwa/NetworkBanner.jsx";
-import UpdateBanner from "./components/pwa/UpdateBanner.jsx";
-import InstallPrompt from "./components/pwa/InstallPrompt.jsx";
-import NotificationPrompt from "./components/pwa/NotificationPrompt.jsx";
-import BackgroundSyncListener from "./components/pwa/BackgroundSyncListener.jsx";
+const NetworkBanner = lazy(() => import("./components/pwa/NetworkBanner.jsx"));
+const UpdateBanner = lazy(() => import("./components/pwa/UpdateBanner.jsx"));
+const InstallPrompt = lazy(() => import("./components/pwa/InstallPrompt.jsx"));
+const NotificationPrompt = lazy(() => import("./components/pwa/NotificationPrompt.jsx"));
+const BackgroundSyncListener = lazy(() => import("./components/pwa/BackgroundSyncListener.jsx"));
 
 function App() {
   useEffect(() => {
@@ -33,11 +33,13 @@ function App() {
         <ToastProvider>
           <PWAProvider>
             {/* PWA overlays — render outside the router so they work on all pages */}
+            <Suspense fallback={null}>
             <NetworkBanner />
             <UpdateBanner />
             <InstallPrompt />
             <NotificationPrompt />
             <BackgroundSyncListener />
+            </Suspense>
 
             {/* Main app */}
             <ErrorBoundary>
