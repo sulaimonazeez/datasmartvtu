@@ -1,9 +1,9 @@
 import SEO from "../components/ui/seo.jsx";
 import React, { useRef, useState, useEffect, useCallback } from "react";
-import { m, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import axios from "axios";
-import { User, Mail, Phone, Lock, Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react";
+import { User, Mail, Phone, Lock, Eye, EyeOff, ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { getAuthToken } from "../api/utilities.jsx";
 
 const Signup = () => {
@@ -26,6 +26,10 @@ const Signup = () => {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [password,    setPassword]    = useState("");
 
+  // field-level errors, shown live as user types
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [touched, setTouched]         = useState({});
+
   useEffect(() => {
     if (hasRun.current) return;
     hasRun.current = true;
@@ -44,10 +48,110 @@ const Signup = () => {
     checkAuth();
   }, [navigate, baseURL]);
 
+  // --- Validation helpers ---
+
+  const normalizePhone = (raw) => {
+    let digits = raw.replace(/\D/g, ""); // strip everything except numbers
+    if (digits.startsWith("234")) digits = "0" + digits.slice(3);
+    if (digits.length === 10 && !digits.startsWith("0")) digits = "0" + digits;
+    return digits;
+  };
+
+  const isValidNigerianPhone = (raw) => {
+    const digits = normalizePhone(raw);
+    return /^0[789][01]\d{8}$/.test(digits); // 0 + 7/8/9 + 0/1 + 8 digits = 11 total
+  };
+
+  const passwordChecks = {
+    length: password.length >= 8,
+    hasLetter: /[a-zA-Z]/.test(password),
+    hasNumber: /\d/.test(password),
+  };
+  const passwordValid = passwordChecks.length && passwordChecks.hasLetter && passwordChecks.hasNumber;
+
+  const validateField = (field, value) => {
+    switch (field) {
+      case "firstName":
+        return value.trim().length < 2 ? "Please enter your first name" : "";
+      case "lastName":
+        return value.trim().length < 2 ? "Please enter your last name" : "";
+      case "email":
+        return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? "Please enter a valid email address" : "";
+      case "phoneNumber":
+        return !isValidNigerianPhone(value)
+          ? "Enter a valid Nigerian number (e.g. 08012345678)"
+          : "";
+      case "password":
+        return !passwordValid ? "Password doesn't meet the requirements below" : "";
+      default:
+        return "";
+    }
+  };
+
+  const handleBlur = (field, value) => {
+    setTouched((t) => ({ ...t, [field]: true }));
+    setFieldErrors((f) => ({ ...f, [field]: validateField(field, value) }));
+  };
+
+  const handleChange = (field, value, setter) => {
+    setter(value);
+    if (touched[field]) {
+      setFieldErrors((f) => ({ ...f, [field]: validateField(field, value) }));
+    }
+  };
+
+  const runFullValidation = () => {
+    const errors = {
+      firstName: validateField("firstName", firstName),
+      lastName: validateField("lastName", lastName),
+      email: validateField("email", email),
+      phoneNumber: validateField("phoneNumber", phoneNumber),
+      password: validateField("password", password),
+    };
+    setFieldErrors(errors);
+    setTouched({ firstName: true, lastName: true, email: true, phoneNumber: true, password: true });
+    return Object.values(errors).every((e) => !e);
+  };
+
+  // --- Friendly error mapping for backend responses ---
+
+  const getFriendlyError = (err) => {
+    const raw = (err.response?.data?.message || err.message || "").toLowerCase();
+    const status = err.response?.status;
+
+    if (raw.includes("email") && (raw.includes("exist") || raw.includes("already") || raw.includes("duplicate") || raw.includes("taken"))) {
+      return "This email is already registered. Try logging in instead, or use a different email.";
+    }
+    if (raw.includes("phone") && (raw.includes("exist") || raw.includes("already") || raw.includes("duplicate") || raw.includes("taken"))) {
+      return "This phone number is already registered. Try logging in instead.";
+    }
+    if (raw.includes("password") && (raw.includes("weak") || raw.includes("short") || raw.includes("length"))) {
+      return "Your password is too weak. Please use at least 8 characters with a letter and a number.";
+    }
+    if (raw.includes("phone") && (raw.includes("invalid") || raw.includes("format"))) {
+      return "That phone number doesn't look right. Please double-check and try again.";
+    }
+    if (status === 429) {
+      return "Too many attempts. Please wait a moment and try again.";
+    }
+    if (status >= 500) {
+      return "Something went wrong on our end. Please try again in a moment.";
+    }
+    if (!err.response) {
+      return "Couldn't connect. Please check your internet connection and try again.";
+    }
+    // fallback: still show something readable rather than raw backend text
+    return "We couldn't create your account. Please check your details and try again.";
+  };
+
   const formSubmission = useCallback(async () => {
     try {
       const response = await axios.post(`${baseURL}/create`, {
-        firstName, lastName, email, phoneNumber, password,
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        email: email.trim(),
+        phoneNumber: normalizePhone(phoneNumber),
+        password,
         ref: refCode,
       });
       if (response.status === 200 || response.status === 201) {
@@ -55,18 +159,21 @@ const Signup = () => {
         setTimeout(() => navigate("/login"), 1800);
       }
     } catch (err) {
-      setError(err.response?.data?.message || err.message || "Signup failed. Please try again.");
+      setError(getFriendlyError(err));
     } finally { setLoading(false); }
   }, [firstName, lastName, email, phoneNumber, password, refCode, navigate, baseURL]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setError("");
+    if (!runFullValidation()) return;
     setLoading(true);
     formSubmission();
   };
 
   if (checkingAuth) return null;
+
+  const showFieldError = (field) => touched[field] && fieldErrors[field];
 
   return (
     <>
@@ -113,7 +220,7 @@ const Signup = () => {
 
         {/* Right: form */}
         <div style={{ flex:1, display:"flex", alignItems:"center", justifyContent:"center", padding:"2rem 1.5rem" }}>
-          <m.div initial={{ opacity:0, y:24 }} animate={{ opacity:1, y:0 }}
+          <motion.div initial={{ opacity:0, y:24 }} animate={{ opacity:1, y:0 }}
             transition={{ duration:0.45, ease:[0.22,1,0.36,1] }} style={{ width:"100%", maxWidth:"420px" }}>
 
             <div style={{ marginBottom:"1.75rem" }}>
@@ -130,49 +237,57 @@ const Signup = () => {
 
               {/* Referral banner */}
               {refCode && (
-                <m.div
+                <motion.div
                   initial={{ opacity:0, y:-8 }} animate={{ opacity:1, y:0 }}
                   style={{ marginTop:"0.85rem", display:"flex", alignItems:"center", gap:"0.5rem",
                     background:"rgba(234,179,8,0.08)", border:"1px solid rgba(234,179,8,0.25)",
                     borderRadius:"var(--r)", padding:"0.6rem 0.9rem",
                     fontSize:"0.8rem", color:"#ca8a04" }}>
                   🎁 <span>You were invited! You'll get a <strong>₦100 welcome bonus</strong> after your first deposit.</span>
-                </m.div>
+                </motion.div>
               )}
             </div>
 
             <AnimatePresence>
               {success && (
-                <m.div initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
+                <motion.div initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
                   style={{ background:"var(--success-bg)", border:"1.5px solid #BBF7D0", borderRadius:"var(--r)", padding:"0.75rem 1rem", marginBottom:"1.25rem", color:"var(--success)", fontSize:"0.85rem", display:"flex", alignItems:"center", gap:"0.5rem" }}>
                   <CheckCircle2 size={16}/> Account created! Taking you to login...
-                </m.div>
+                </motion.div>
               )}
             </AnimatePresence>
             <AnimatePresence>
               {error && (
-                <m.div initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
+                <motion.div initial={{ opacity:0, y:-6 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0 }}
                   style={{ background:"var(--error-bg)", border:"1.5px solid #FECACA", borderRadius:"var(--r)", padding:"0.75rem 1rem", marginBottom:"1.25rem", color:"var(--error)", fontSize:"0.85rem", display:"flex", alignItems:"center", gap:"0.5rem" }}>
                   ⚠️ {error}
-                </m.div>
+                </motion.div>
               )}
             </AnimatePresence>
 
-            <form onSubmit={handleSubmit} style={{ display:"flex", flexDirection:"column", gap:"1rem" }}>
+            <form onSubmit={handleSubmit} style={{ display:"flex", flexDirection:"column", gap:"1rem" }} noValidate>
               <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:"0.75rem" }}>
                 <div>
                   <label className="input-label">First Name</label>
                   <div style={{ position:"relative" }}>
                     <User size={15} style={{ position:"absolute", left:11, top:"50%", transform:"translateY(-50%)", color:"var(--text3)", pointerEvents:"none" }} />
-                    <input className="input" type="text" placeholder="Amara" required value={firstName} onChange={e=>setFirstName(e.target.value)} style={{ paddingLeft:34, fontSize:"0.88rem" }} />
+                    <input className="input" type="text" placeholder="Amara" required value={firstName}
+                      onChange={e=>handleChange("firstName", e.target.value, setFirstName)}
+                      onBlur={e=>handleBlur("firstName", e.target.value)}
+                      style={{ paddingLeft:34, fontSize:"0.88rem", borderColor: showFieldError("firstName") ? "#FCA5A5" : undefined }} />
                   </div>
+                  {showFieldError("firstName") && <p style={{ color:"var(--error)", fontSize:"0.72rem", marginTop:4 }}>{fieldErrors.firstName}</p>}
                 </div>
                 <div>
                   <label className="input-label">Last Name</label>
                   <div style={{ position:"relative" }}>
                     <User size={15} style={{ position:"absolute", left:11, top:"50%", transform:"translateY(-50%)", color:"var(--text3)", pointerEvents:"none" }} />
-                    <input className="input" type="text" placeholder="Okafor" required value={lastName} onChange={e=>setLastName(e.target.value)} style={{ paddingLeft:34, fontSize:"0.88rem" }} />
+                    <input className="input" type="text" placeholder="Okafor" required value={lastName}
+                      onChange={e=>handleChange("lastName", e.target.value, setLastName)}
+                      onBlur={e=>handleBlur("lastName", e.target.value)}
+                      style={{ paddingLeft:34, fontSize:"0.88rem", borderColor: showFieldError("lastName") ? "#FCA5A5" : undefined }} />
                   </div>
+                  {showFieldError("lastName") && <p style={{ color:"var(--error)", fontSize:"0.72rem", marginTop:4 }}>{fieldErrors.lastName}</p>}
                 </div>
               </div>
 
@@ -180,16 +295,26 @@ const Signup = () => {
                 <label className="input-label">Email Address</label>
                 <div style={{ position:"relative" }}>
                   <Mail size={16} style={{ position:"absolute", left:12, top:"50%", transform:"translateY(-50%)", color:"var(--text3)", pointerEvents:"none" }} />
-                  <input className="input" type="email" autoComplete="email" placeholder="you@example.com" required value={email} onChange={e=>setEmail(e.target.value)} style={{ paddingLeft:38 }} />
+                  <input className="input" type="email" autoComplete="email" placeholder="you@example.com" required value={email}
+                    onChange={e=>handleChange("email", e.target.value, setEmail)}
+                    onBlur={e=>handleBlur("email", e.target.value)}
+                    style={{ paddingLeft:38, borderColor: showFieldError("email") ? "#FCA5A5" : undefined }} />
                 </div>
+                {showFieldError("email") && <p style={{ color:"var(--error)", fontSize:"0.72rem", marginTop:4 }}>{fieldErrors.email}</p>}
               </div>
 
               <div>
                 <label className="input-label">Phone Number</label>
                 <div style={{ position:"relative" }}>
                   <Phone size={16} style={{ position:"absolute", left:12, top:"50%", transform:"translateY(-50%)", color:"var(--text3)", pointerEvents:"none" }} />
-                  <input className="input" type="tel" placeholder="08012345678" required value={phoneNumber} onChange={e=>setPhoneNumber(e.target.value)} style={{ paddingLeft:38 }} />
+                  <input className="input" type="tel" inputMode="numeric" placeholder="08012345678" required value={phoneNumber}
+                    onChange={e=>handleChange("phoneNumber", e.target.value, setPhoneNumber)}
+                    onBlur={e=>handleBlur("phoneNumber", e.target.value)}
+                    style={{ paddingLeft:38, borderColor: showFieldError("phoneNumber") ? "#FCA5A5" : undefined }} />
                 </div>
+                {showFieldError("phoneNumber")
+                  ? <p style={{ color:"var(--error)", fontSize:"0.72rem", marginTop:4 }}>{fieldErrors.phoneNumber}</p>
+                  : <p style={{ color:"var(--text3)", fontSize:"0.72rem", marginTop:4 }}>e.g. 08012345678 or +2348012345678</p>}
               </div>
 
               <div>
@@ -197,24 +322,45 @@ const Signup = () => {
                 <div style={{ position:"relative" }}>
                   <Lock size={16} style={{ position:"absolute", left:12, top:"50%", transform:"translateY(-50%)", color:"var(--text3)", pointerEvents:"none" }} />
                   <input className="input" type={showPassword ? "text" : "password"} autoComplete="new-password"
-                    placeholder="Create a strong password" required value={password} onChange={e=>setPassword(e.target.value)}
-                    style={{ paddingLeft:38, paddingRight:42 }} />
+                    placeholder="Create a password" required value={password}
+                    onChange={e=>handleChange("password", e.target.value, setPassword)}
+                    onBlur={e=>handleBlur("password", e.target.value)}
+                    style={{ paddingLeft:38, paddingRight:42, borderColor: showFieldError("password") ? "#FCA5A5" : undefined }} />
                   <button type="button" onClick={() => setShowPassword(!showPassword)}
                     style={{ position:"absolute", right:12, top:"50%", transform:"translateY(-50%)", background:"none", border:"none", cursor:"pointer", color:"var(--text3)", padding:0, display:"flex" }}>
                     {showPassword ? <EyeOff size={16}/> : <Eye size={16}/>}
                   </button>
                 </div>
+
+                {/* Live password requirements checklist */}
+                {(password.length > 0 || touched.password) && (
+                  <div style={{ marginTop:6, display:"flex", flexDirection:"column", gap:3 }}>
+                    {[
+                      { ok: passwordChecks.length, label: "At least 8 characters" },
+                      { ok: passwordChecks.hasLetter, label: "Contains a letter" },
+                      { ok: passwordChecks.hasNumber, label: "Contains a number" },
+                    ].map((c, i) => (
+                      <div key={i} style={{ display:"flex", alignItems:"center", gap:6, fontSize:"0.72rem", color: c.ok ? "var(--success)" : "var(--text3)" }}>
+                        {c.ok ? <CheckCircle2 size={12}/> : <XCircle size={12}/>}
+                        {c.label}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <p style={{ fontSize:"0.75rem", color:"var(--text3)", margin:"0.1rem 0" }}>
-                By signing up you agree to our <span style={{ color:"var(--primary)", fontWeight:600 }}>Terms</span> and <span style={{ color:"var(--primary)", fontWeight:600 }}>Privacy Policy</span>.
+                By signing up you agree to our{" "}
+                <Link to="/terms" style={{ color:"var(--primary)", fontWeight:600 }}>Terms</Link>{" "}
+                and{" "}
+                <Link to="/privacy" style={{ color:"var(--primary)", fontWeight:600 }}>Privacy Policy</Link>.
               </p>
 
-              <m.button type="submit" disabled={loading}
+              <motion.button type="submit" disabled={loading}
                 whileHover={!loading ? { translateY:-1 } : {}} whileTap={!loading ? { scale:0.98 } : {}}
                 className="btn btn-primary btn-lg" style={{ width:"100%", justifyContent:"center" }}>
                 {loading ? <><span className="spinner"/> Creating Account...</> : <>Create Account <ArrowRight size={16}/></>}
-              </m.button>
+              </motion.button>
             </form>
 
             <div style={{ display:"flex", alignItems:"center", gap:"0.75rem", margin:"1.4rem 0" }}>
@@ -230,7 +376,7 @@ const Signup = () => {
             <p style={{ textAlign:"center", color:"var(--text3)", fontSize:"0.72rem", marginTop:"1.5rem" }}>
               🔒 Secured with 256-bit SSL encryption
             </p>
-          </m.div>
+          </motion.div>
         </div>
       </div>
       <style>{`@media (min-width: 768px) { .signup-panel { display: flex !important; } }`}</style>
