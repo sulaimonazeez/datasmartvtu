@@ -6,10 +6,10 @@ import PrivateRoute from "../context/privateRoute.jsx";
 import { ResellerAuthProvider } from "../context/ResellerAuthContext.jsx";
 const NotFound = lazy(() => import("../pages/NotFound.jsx"));
 // ── Eager (critical path) ──────────────────────────────────
-import Login        from "../pages/login.jsx";
-import LandingPage  from "../pages/galaxy.jsx";
-import Signup       from "../pages/signup.jsx";
-import ForgotPassword from "../pages/ForgotPassword.jsx";
+const Login = lazy(() => import("../pages/login.jsx"));
+const LandingPage = lazy(() => import("../pages/galaxy.jsx"));
+const Signup = lazy(() => import("../pages/signup.jsx"));
+const ForgotPassword = lazy(() => import("../pages/ForgotPassword.jsx"));
 
 // ── Lazy (split bundles for faster initial load) ───────────
 const Dashboard         = lazy(() => import("../pages/dashboard.jsx"));
