@@ -83,7 +83,8 @@ const PageSpinner = () => (
 const MyRoute = () => (
   <HelmetProvider>
     <Router>
-      <Suspense fallback={<PageSpinner />}>
+      <main>
+        <Suspense fallback={<PageSpinner />}>
         <Routes>
 
           {/* ── Public ─────────────────────────────────────── */}
@@ -149,6 +150,7 @@ const MyRoute = () => (
 
         </Routes>
       </Suspense>
+      </main>
     </Router>
   </HelmetProvider>
 );
