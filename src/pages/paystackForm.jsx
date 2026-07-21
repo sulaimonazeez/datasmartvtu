@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { FaArrowLeft } from "react-icons/fa";
+import { ArrowLeft } from "lucide-react";
 import { loadPaystack } from "../utils/paystackLoader";
 import { useNavigate } from "react-router-dom";
 import axiosInstance from "../api/utilities.jsx";
@@ -92,7 +92,7 @@ const PaystackForm = () => {
       >
         {/* Back button */}
         <div className="flex items-center gap-2 text-gray-300 mb-6 cursor-pointer">
-          <FaArrowLeft onClick={() => navigate(-1)} />
+          <ArrowLeft onClick={() => navigate(-1)} />
           <span>Back</span>
         </div>
 
