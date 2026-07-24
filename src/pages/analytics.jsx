@@ -147,20 +147,20 @@ const AnalyticsPage = () => {
               </div>
             ) : (
               <div style={{ display: "flex", alignItems: "flex-end", gap: "0.5rem", height: 140 }}>
-                {monthly.map((m, i) => {
-                  const h = Math.max(4, (m.totalSpent / maxMonth) * 120);
-                  const label = new Date(`${m.month}-01T00:00:00`).toLocaleDateString("en-NG", { month: "short" });
+                {monthly.map((monthData, i) => {
+                  const h = Math.max(4, (monthData.totalSpent / maxMonth) * 120);
+                  const label = new Date(`${monthData.month}-01T00:00:00`).toLocaleDateString("en-NG", { month: "short" });
                   return (
-                    <div key={m.month} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: "0.4rem" }}>
+                    <div key={monthData.month} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: "0.4rem" }}>
                       <m.div
                         initial={{ height: 0 }}
                         animate={{ height: h }}
                         transition={{ delay: i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                         style={{
                           width: "100%", maxWidth: 28, borderRadius: 6,
-                          background: m.totalSpent > 0 ? "linear-gradient(180deg, var(--primary), var(--primary-dark))" : "var(--border)",
+                          background: monthData.totalSpent > 0 ? "linear-gradient(180deg, var(--primary), var(--primary-dark))" : "var(--border)",
                         }}
-                        title={fmt(m.totalSpent)}
+                        title={fmt(monthData.totalSpent)}
                       />
                       <span style={{ fontSize: "0.62rem", color: "var(--text3)", fontWeight: 600 }}>{label}</span>
                     </div>
