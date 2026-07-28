@@ -369,8 +369,9 @@ const AnalyticsPanel = ({ campaignId, onBack }) => {
     </div>
   );
 
-  const { campaign, stats, fraud, recentClaims } = data;
-  const fb = stats.fulfillmentBreakdown;
+    const { campaign, stats = {}, fraud = {}, recentClaims = [] } = data;
+    const fb = stats.fulfillmentBreakdown || {};
+    const suspiciousIps = fraud.suspicious_ips || [];
 
   return (
     <div>
@@ -422,18 +423,18 @@ const AnalyticsPanel = ({ campaignId, onBack }) => {
       </div>
 
       {/* Fraud signals */}
-      {fraud.suspicious_ips.length > 0 && (
+      {suspiciousIps.length > 0 && (
         <div style={{ ...S.card, marginBottom: "1.25rem", borderColor: "rgba(239,68,68,0.2)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.875rem" }}>
             <Shield size={16} style={{ color: "#ef4444" }} />
             <h3 style={{ color: "#ef4444", fontWeight: 700, fontSize: "0.85rem" }}>
-              Suspicious IPs ({fraud.suspicious_ips.length})
+              Suspicious IPs ({suspiciousIps.length})
             </h3>
           </div>
           <p style={{ fontSize: "0.75rem", color: "#64748b", marginBottom: "0.75rem" }}>
             These IPs submitted more than one claim. May indicate shared WiFi or abuse.
           </p>
-          {fraud.suspicious_ips.slice(0, 8).map(({ _id: ip, count }) => (
+          {suspiciousIps.slice(0, 8).map(({ _id: ip, count }) => (
             <div key={ip} style={{ display: "flex", justifyContent: "space-between", padding: "0.4rem 0", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
               <span style={{ fontSize: "0.8rem", color: "#94a3b8", fontFamily: "monospace" }}>{ip}</span>
               <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "#ef4444" }}>{count} claims</span>
