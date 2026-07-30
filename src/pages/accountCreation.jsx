@@ -247,13 +247,6 @@ const AccountCard = () => {
           transition={{ delay: 0.25, duration: 0.4 }}
           style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
         >
-          <Link
-            to="/paystack"
-            className="btn btn-primary btn-lg"
-            style={{ width: "100%", justifyContent: "center", textDecoration: "none" }}
-          >
-            Continue with Paystack <ArrowRight size={16} />
-          </Link>
 
           <button
             onClick={fetchOrCreateAccount}
