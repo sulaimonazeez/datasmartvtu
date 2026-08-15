@@ -59,13 +59,20 @@ const Signup = () => {
     if (window.turnstile) {
       renderWidget();
     } else {
-      const script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-      script.async = true;
-      script.defer = true;
-      script.onload = renderWidget;
-      script.onerror = () => setTurnstileStatus("error");
-      document.body.appendChild(script);
+      // Guard against appending a duplicate <script> tag — can happen on
+      // retry or re-render. Reuse the existing tag's load if present.
+      const existing = document.querySelector('script[src="https://challenges.cloudflare.com/turnstile/v0/api.js"]');
+      if (existing) {
+        existing.addEventListener("load", renderWidget, { once: true });
+      } else {
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+        script.async = true;
+        script.defer = true;
+        script.onload = renderWidget;
+        script.onerror = () => setTurnstileStatus("error");
+        document.body.appendChild(script);
+      }
     }
 
     return () => clearTimeout(timeoutId);
