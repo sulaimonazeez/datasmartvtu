@@ -6,6 +6,8 @@ import axios from "axios";
 import { User, Mail, Phone, Lock, Eye, EyeOff, ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { getAuthToken } from "../api/utilities.jsx";
 
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+
 const Signup = () => {
   const baseURL  = import.meta.env.VITE_API_URL;
   const navigate = useNavigate();
@@ -13,6 +15,33 @@ const Signup = () => {
 
   const [searchParams] = useSearchParams();
   const refCode = searchParams.get("ref") || "";
+
+  // ── Cloudflare Turnstile: load script once, render widget into turnstileRef ──
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) return;
+
+    const renderWidget = () => {
+      if (window.turnstile && turnstileRef.current && !turnstileRef.current.hasChildNodes()) {
+        window.turnstile.render(turnstileRef.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          callback: (token) => setTurnstileToken(token),
+          "expired-callback": () => setTurnstileToken(""),
+          "error-callback": () => setTurnstileToken(""),
+        });
+      }
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      script.async = true;
+      script.defer = true;
+      script.onload = renderWidget;
+      document.body.appendChild(script);
+    }
+  }, []);
 
   const [loading, setLoading]           = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
@@ -25,6 +54,8 @@ const Signup = () => {
   const [email,       setEmail]       = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [password,    setPassword]    = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileRef = useRef(null);
 
   // field-level errors, shown live as user types
   const [fieldErrors, setFieldErrors] = useState({});
@@ -153,6 +184,7 @@ const Signup = () => {
         phoneNumber: normalizePhone(phoneNumber),
         password,
         ref: refCode,
+        turnstileToken,
       });
       if (response.status === 200 || response.status === 201) {
         setSuccess(true);
@@ -356,7 +388,11 @@ const Signup = () => {
                 <Link to="/privacy" style={{ color:"var(--primary)", fontWeight:600 }}>Privacy Policy</Link>.
               </p>
 
-              <motion.button type="submit" disabled={loading}
+              {TURNSTILE_SITE_KEY && (
+                <div ref={turnstileRef} style={{ margin: "0.4rem 0" }} />
+              )}
+
+              <motion.button type="submit" disabled={loading || (TURNSTILE_SITE_KEY && !turnstileToken)}
                 whileHover={!loading ? { translateY:-1 } : {}} whileTap={!loading ? { scale:0.98 } : {}}
                 className="btn btn-primary btn-lg" style={{ width:"100%", justifyContent:"center" }}>
                 {loading ? <><span className="spinner"/> Creating Account...</> : <>Create Account <ArrowRight size={16}/></>}
