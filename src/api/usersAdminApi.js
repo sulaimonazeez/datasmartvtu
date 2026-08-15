@@ -15,3 +15,9 @@ export const getUserById = (id) =>
 
 export const adjustBalance = (id, { amount, reason }) =>
   axiosInstance.post(`${ADMIN_BASE}/${id}/balance-adjustment`, { amount, reason }).then((r) => r.data);
+
+export const banUser = (id, reason) =>
+  axiosInstance.post(`${ADMIN_BASE}/${id}/ban`, { reason }).then((r) => r.data);
+
+export const unbanUser = (id) =>
+  axiosInstance.post(`${ADMIN_BASE}/${id}/unban`).then((r) => r.data);

@@ -9,7 +9,7 @@
 import React, { useEffect, useState } from "react";
 import NavBar from "../admin/navbar.jsx";
 import { Search, Mail, Phone, SlidersHorizontal, X, Check, AlertTriangle, Loader2 } from "lucide-react";
-import { getAllUsers, getUserById, adjustBalance } from "../api/usersAdminApi.js";
+import { getAllUsers, getUserById, adjustBalance, banUser, unbanUser } from "../api/usersAdminApi.js";
 
 const fmt = (n) => `₦${Number(n || 0).toLocaleString("en-NG")}`;
 const fmtDate = (d) => new Date(d).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
@@ -213,6 +213,26 @@ const AdminUsers = () => {
     setUsers((prev) => prev.map((u) => (u.id === userId ? { ...u, balance: newBalance } : u)));
   };
 
+  const [banningId, setBanningId] = useState(null);
+  const handleToggleBan = async (u) => {
+    const willBan = u.isActive;
+    if (willBan && !window.confirm(`Ban ${u.name || u.email}? They will not be able to log in.`)) return;
+    setBanningId(u.id);
+    try {
+      if (willBan) {
+        await banUser(u.id, "Banned via admin panel");
+      } else {
+        await unbanUser(u.id);
+      }
+      setUsers((prev) => prev.map((x) => (x.id === u.id ? { ...x, isActive: !willBan } : x)));
+    } catch (err) {
+      console.error(err);
+      alert(err.response?.data?.message || "Failed to update ban status");
+    } finally {
+      setBanningId(null);
+    }
+  };
+
   return (
     <div className="au-wrap">
       <style>{styles}</style>
@@ -269,6 +289,14 @@ const AdminUsers = () => {
                       <td style={{ fontSize: "0.78rem", color: "#8891A3" }}>{fmtDate(u.createdAt)}</td>
                       <td style={{ textAlign: "right" }}>
                         <button className="au-btn" onClick={() => setAdjusting(u)}><SlidersHorizontal size={12} />Adjust</button>
+                        <button
+                          className="au-btn"
+                          style={{ marginLeft: "0.4rem", color: u.isActive ? "#f87171" : "#3FBF8F", borderColor: u.isActive ? "rgba(239,68,68,0.3)" : "rgba(63,191,143,0.3)" }}
+                          disabled={banningId === u.id}
+                          onClick={() => handleToggleBan(u)}
+                        >
+                          {banningId === u.id ? <Loader2 size={12} className="au-spin" /> : (u.isActive ? "Ban" : "Unban")}
+                        </button>
                       </td>
                     </tr>
                   ))}
@@ -289,7 +317,17 @@ const AdminUsers = () => {
                   </div>
                   <div className="au-card-foot">
                     <span className="au-card-date">Joined {fmtDate(u.createdAt)}</span>
-                    <button className="au-btn" onClick={() => setAdjusting(u)}><SlidersHorizontal size={12} />Adjust</button>
+                    <div style={{ display: "flex", gap: "0.4rem" }}>
+                      <button className="au-btn" onClick={() => setAdjusting(u)}><SlidersHorizontal size={12} />Adjust</button>
+                      <button
+                        className="au-btn"
+                        style={{ color: u.isActive ? "#f87171" : "#3FBF8F", borderColor: u.isActive ? "rgba(239,68,68,0.3)" : "rgba(63,191,143,0.3)" }}
+                        disabled={banningId === u.id}
+                        onClick={() => handleToggleBan(u)}
+                      >
+                        {banningId === u.id ? <Loader2 size={12} className="au-spin" /> : (u.isActive ? "Ban" : "Unban")}
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}
