@@ -18,15 +18,24 @@ const Signup = () => {
 
   // ── Cloudflare Turnstile: load script once, render widget into turnstileRef ──
   useEffect(() => {
-    if (!TURNSTILE_SITE_KEY) return;
+    if (!TURNSTILE_SITE_KEY) {
+      setTurnstileStatus("disabled");
+      return;
+    }
+
+    let timedOut = false;
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      setTurnstileStatus((prev) => (prev === "ready" ? prev : "error"));
+    }, 10000); // 10s — generous for slow connections before showing a retry option
 
     const renderWidget = () => {
       if (window.turnstile && turnstileRef.current && !turnstileRef.current.hasChildNodes()) {
         window.turnstile.render(turnstileRef.current, {
           sitekey: TURNSTILE_SITE_KEY,
-          callback: (token) => setTurnstileToken(token),
-          "expired-callback": () => setTurnstileToken(""),
-          "error-callback": () => setTurnstileToken(""),
+          callback: (token) => { setTurnstileToken(token); setTurnstileStatus("ready"); },
+          "expired-callback": () => { setTurnstileToken(""); setTurnstileStatus("error"); },
+          "error-callback": () => { setTurnstileToken(""); setTurnstileStatus("error"); },
         });
       }
     };
@@ -39,9 +48,19 @@ const Signup = () => {
       script.async = true;
       script.defer = true;
       script.onload = renderWidget;
+      script.onerror = () => setTurnstileStatus("error");
       document.body.appendChild(script);
     }
-  }, []);
+
+    return () => clearTimeout(timeoutId);
+  }, [retryCount]);
+
+  const retryTurnstile = () => {
+    setTurnstileStatus("loading");
+    setTurnstileToken("");
+    if (turnstileRef.current) turnstileRef.current.innerHTML = "";
+    setRetryCount((c) => c + 1);
+  };
 
   const [loading, setLoading]           = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
@@ -55,6 +74,8 @@ const Signup = () => {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [password,    setPassword]    = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileStatus, setTurnstileStatus] = useState("loading"); // loading | ready | error | disabled
+  const [retryCount, setRetryCount] = useState(0);
   const turnstileRef = useRef(null);
 
   // field-level errors, shown live as user types
@@ -389,7 +410,22 @@ const Signup = () => {
               </p>
 
               {TURNSTILE_SITE_KEY && (
-                <div ref={turnstileRef} style={{ margin: "0.4rem 0" }} />
+                <div style={{ margin: "0.4rem 0" }}>
+                  <div ref={turnstileRef} />
+                  {turnstileStatus === "loading" && (
+                    <p style={{ fontSize: "0.75rem", color: "var(--text3)", display: "flex", alignItems: "center", gap: 6 }}>
+                      <span className="spinner" style={{ width: 12, height: 12 }} /> Loading verification…
+                    </p>
+                  )}
+                  {turnstileStatus === "error" && (
+                    <p style={{ fontSize: "0.75rem", color: "var(--danger, #ef4444)" }}>
+                      Verification is taking a while — check your connection.{" "}
+                      <button type="button" onClick={retryTurnstile} style={{ color: "var(--primary)", fontWeight: 600, background: "none", border: "none", padding: 0, cursor: "pointer", textDecoration: "underline" }}>
+                        Retry
+                      </button>
+                    </p>
+                  )}
+                </div>
               )}
 
               <motion.button type="submit" disabled={loading || (TURNSTILE_SITE_KEY && !turnstileToken)}
