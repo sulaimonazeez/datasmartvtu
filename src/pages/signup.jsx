@@ -3,7 +3,7 @@ import React, { useRef, useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import axios from "axios";
-import { User, Mail, Phone, Lock, Eye, EyeOff, ArrowRight, CheckCircle2, XCircle } from "lucide-react";
+import { User, Mail, Phone, Lock, Eye, EyeOff, ArrowRight, CheckCircle2, XCircle, RefreshCw, AlertTriangle } from "lucide-react";
 import { getAuthToken } from "../api/utilities.jsx";
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
@@ -191,6 +191,15 @@ const Signup = () => {
     if (raw.includes("phone") && (raw.includes("invalid") || raw.includes("format"))) {
       return "That phone number doesn't look right. Please double-check and try again.";
     }
+    if (raw.includes("verification") && raw.includes("failed")) {
+      return "Verification check failed. Please retry the challenge below.";
+    }
+    if (raw.includes("complete the verification")) {
+      return "Please complete the verification challenge before submitting.";
+    }
+    if (status === 503 && raw.includes("verification")) {
+      return "Verification service is temporarily unavailable. Please try again shortly.";
+    }
     if (status === 429) {
       return "Too many attempts. Please wait a moment and try again.";
     }
@@ -220,6 +229,8 @@ const Signup = () => {
         setTimeout(() => navigate("/login"), 1800);
       }
     } catch (err) {
+      const rawMsg = (err.response?.data?.message || "").toLowerCase();
+      if (rawMsg.includes("verification")) { retryTurnstile(); }
       setError(getFriendlyError(err));
     } finally { setLoading(false); }
   }, [firstName, lastName, email, phoneNumber, password, refCode, navigate, baseURL]);
@@ -426,12 +437,30 @@ const Signup = () => {
                     </p>
                   )}
                   {turnstileStatus === "error" && (
-                    <p style={{ fontSize: "0.75rem", color: "var(--danger, #ef4444)" }}>
-                      Verification is taking a while — check your connection.{" "}
-                      <button type="button" onClick={retryTurnstile} style={{ color: "var(--primary)", fontWeight: 600, background: "none", border: "none", padding: 0, cursor: "pointer", textDecoration: "underline" }}>
-                        Retry
+                    <div style={{
+                      display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem",
+                      background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)",
+                      borderRadius: 12, padding: "0.75rem 0.9rem", marginTop: "0.4rem",
+                    }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                        <AlertTriangle size={16} style={{ color: "#ef4444", flexShrink: 0 }} />
+                        <span style={{ fontSize: "0.8rem", color: "var(--danger, #ef4444)", fontWeight: 500 }}>
+                          Verification didn't load. Check your connection.
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={retryTurnstile}
+                        style={{
+                          display: "flex", alignItems: "center", gap: "0.4rem", flexShrink: 0,
+                          background: "#ef4444", color: "#fff", border: "none", borderRadius: 8,
+                          padding: "0.5rem 0.9rem", fontSize: "0.8rem", fontWeight: 700, cursor: "pointer",
+                          minHeight: 36,
+                        }}
+                      >
+                        <RefreshCw size={14} /> Try Again
                       </button>
-                    </p>
+                    </div>
                   )}
                 </div>
               )}
