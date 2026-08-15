@@ -16,6 +16,22 @@ const Signup = () => {
   const [searchParams] = useSearchParams();
   const refCode = searchParams.get("ref") || "";
 
+  const [loading, setLoading]           = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
+  const [success, setSuccess]           = useState(false);
+  const [error, setError]               = useState("");
+
+  const [firstName,   setFirstName]   = useState("");
+  const [lastName,    setLastName]    = useState("");
+  const [email,       setEmail]       = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [password,    setPassword]    = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileStatus, setTurnstileStatus] = useState("loading"); // loading | ready | error | disabled
+  const [retryCount, setRetryCount] = useState(0);
+  const turnstileRef = useRef(null);
+
   // ── Cloudflare Turnstile: load script once, render widget into turnstileRef ──
   useEffect(() => {
     if (!TURNSTILE_SITE_KEY) {
@@ -62,21 +78,6 @@ const Signup = () => {
     setRetryCount((c) => c + 1);
   };
 
-  const [loading, setLoading]           = useState(false);
-  const [checkingAuth, setCheckingAuth] = useState(true);
-  const [showPassword, setShowPassword] = useState(false);
-  const [success, setSuccess]           = useState(false);
-  const [error, setError]               = useState("");
-
-  const [firstName,   setFirstName]   = useState("");
-  const [lastName,    setLastName]    = useState("");
-  const [email,       setEmail]       = useState("");
-  const [phoneNumber, setPhoneNumber] = useState("");
-  const [password,    setPassword]    = useState("");
-  const [turnstileToken, setTurnstileToken] = useState("");
-  const [turnstileStatus, setTurnstileStatus] = useState("loading"); // loading | ready | error | disabled
-  const [retryCount, setRetryCount] = useState(0);
-  const turnstileRef = useRef(null);
 
   // field-level errors, shown live as user types
   const [fieldErrors, setFieldErrors] = useState({});
