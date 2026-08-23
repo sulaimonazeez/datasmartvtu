@@ -227,7 +227,7 @@ const Airtime = () => {
   };
   const resetIdempotencyKey = () => { idempotencyKeyRef.current = null; };
 
-  const canProceed = network && phone.length >= 10 && Number(amount) >= 50;
+  const canProceed = network && phone.length >= 10 && Number(amount) >= 100;
 
   React.useEffect(() => { resetIdempotencyKey(); }, [network, phone, amount]);
 
@@ -510,11 +510,11 @@ const Airtime = () => {
               placeholder="Or enter custom amount"
               value={amount}
               onChange={e => setAmount(e.target.value)}
-              min={50}
+              min={100}
             />
-            {Number(amount) > 0 && Number(amount) < 50 && (
+            {Number(amount) > 0 && Number(amount) < 100 && (
               <p style={{ fontSize:"0.72rem", color:"var(--error)", marginTop:4 }}>
-                Minimum amount is ₦50
+                Minimum amount is ₦100
               </p>
             )}
           </div>
