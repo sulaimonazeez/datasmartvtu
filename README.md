@@ -146,7 +146,7 @@ Create a `.env` file in the project root:
 VITE_API_URL=https://paystar.com.ng
 
 # Paystack public key (used on /paystack funding page)
-VITE_PAYSTACK_PUBLIC_KEY=pk_live_your_key_here
+TOKEN_PAYSTACK_PUBLIC_KEY=pk_live_your_key_here
 ```
 
 > For local development, set `VITE_API_URL=http://localhost:5000` and make sure the backend is running.
@@ -163,7 +163,7 @@ npm install
 
 # 2. Set environment variables
 cp .env.example .env
-# Fill in VITE_API_URL and VITE_PAYSTACK_PUBLIC_KEY
+# Fill in VITE_API_URL and TOKEN_PAYSTACK_PUBLIC_KEY
 
 # 3. Start dev server
 npm run dev

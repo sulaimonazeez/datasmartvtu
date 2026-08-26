@@ -10,9 +10,9 @@
 
 import { createClient } from "@supabase/supabase-js";
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const REALTIME_ENABLED = import.meta.env.VITE_REALTIME_ENABLED === "true";
+const SUPABASE_URL = import.meta.env.TOKEN_SUPABASE_URL;
+const SUPABASE_ANON_KEY = import.meta.env.TOKEN_SUPABASE_ANON_KEY;
+const REALTIME_ENABLED = import.meta.env.TOKEN_REALTIME_ENABLED === "true";
 
 export const realtimeEnabled = Boolean(
   REALTIME_ENABLED && SUPABASE_URL && SUPABASE_ANON_KEY

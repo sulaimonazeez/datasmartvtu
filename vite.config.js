@@ -4,6 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 import { visualizer } from 'rollup-plugin-visualizer';
 
 export default defineConfig({
+  // Expose both VITE_ and TOKEN_ prefixed env vars to import.meta.env
+  envPrefix: ['VITE_', 'TOKEN_'],
+
   plugins: [
     react(),
     tailwindcss(),
