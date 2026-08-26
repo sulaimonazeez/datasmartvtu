@@ -3,6 +3,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 import { AuthProvider } from "./context/authContext.jsx";
 import { ToastProvider } from "./context/ToastContext.jsx";
 import { PWAProvider } from "./context/PWAContext.jsx";
+import RealtimeProvider from "./realtime/RealtimeProvider.jsx";
 import ErrorBoundary from "./components/core/ErrorBoundary.jsx";
 import MyRoute from "./routes/routes.jsx";
 import { LazyMotion, domAnimation } from "framer-motion";
@@ -32,6 +33,7 @@ function App() {
     <ThemeProvider>
       <AuthProvider>
         <ToastProvider>
+          <RealtimeProvider>
           <PWAProvider>
             {/* PWA overlays — render outside the router so they work on all pages */}
             <Suspense fallback={null}>
@@ -49,6 +51,7 @@ function App() {
               </LazyMotion>
             </ErrorBoundary>
           </PWAProvider>
+        </RealtimeProvider>
         </ToastProvider>
       </AuthProvider>
     </ThemeProvider>
