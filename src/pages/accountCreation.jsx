@@ -26,23 +26,47 @@ const AccountCard = () => {
         d.detail,
       ].filter(Boolean).join(" | ");
     };
-    try {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const fetchDetails = async () => {
       const res = await axiosInstance.get("/api/fetch/details");
-      setAccountData(res.data.details);
-    } catch (error) {
-      if (error.response?.status !== 404) setErrorMsg(formatErr(error));
-      if (error.response?.status === 404) {
+      return res.data.details;
+    };
+    try {
+      let details = null;
+      try {
+        details = await fetchDetails();
+      } catch (e) {
+        if (e.response?.status !== 404) throw e;
+      }
+      if (details?.account) {
+        setAccountData(details);
+        return;
+      }
+      let lastErr;
+      for (let i = 0; i < 3; i++) {
         try {
           const createRes = await axiosInstance.post("/api/account/generate");
           setAccountData({
             account: createRes.data.account,
             bank: createRes.data.bank,
           });
-        } catch (createErr) {
-          console.error("Account creation failed", createErr.response?.data || createErr.message);
-          setErrorMsg(formatErr(createErr));
+          return;
+        } catch (e) {
+          if (e.response?.status === 409) {
+            const d = await fetchDetails();
+            if (d?.account) {
+              setAccountData(d);
+              return;
+            }
+          }
+          lastErr = e;
+          console.error("Account creation attempt " + (i + 1) + " failed", e.response?.data || e.message);
+          if (i < 2) await sleep(2000 * (i + 1));
         }
       }
+      setErrorMsg(formatErr(lastErr));
+    } catch (e) {
+      setErrorMsg(formatErr(e));
     } finally {
       setLoading(false);
     }
@@ -66,6 +90,7 @@ const AccountCard = () => {
       {errorMsg && (
         <div style={{ background: "#fef2f2", color: "#b91c1c", border: "1px solid #fecaca", borderRadius: 12, padding: "12px 14px", margin: 12, fontSize: 13, wordBreak: "break-word" }}>
           {errorMsg}
+          <button onClick={fetchOrCreateAccount} style={{ display: "block", marginTop: 8, padding: "6px 14px", borderRadius: 8, border: "1px solid #b91c1c", background: "#fff", color: "#b91c1c", fontWeight: 600 }}>Retry</button>
         </div>
       )}
       <SEO
