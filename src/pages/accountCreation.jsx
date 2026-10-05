@@ -11,20 +11,17 @@ const AccountCard = () => {
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [needsNin, setNeedsNin] = useState(false);
+  const [nin, setNin] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   const fetchOrCreateAccount = useCallback(async () => {
     setLoading(true);
     setErrorMsg("");
     const formatErr = (e) => {
       const d = e?.response?.data;
-      if (!d) return e?.message || "Network error";
-      const pv = d.payvessel_error;
-      return [
-        d.message,
-        d.payvessel_status ? "PayVessel status: " + d.payvessel_status : null,
-        pv ? (typeof pv === "string" ? pv : JSON.stringify(pv)) : null,
-        d.detail,
-      ].filter(Boolean).join(" | ");
+      if (!d) return "Network error. Check your connection and try again.";
+      return d.message || "Something went wrong. Please try again.";
     };
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const fetchDetails = async () => {
@@ -42,29 +39,7 @@ const AccountCard = () => {
         setAccountData(details);
         return;
       }
-      let lastErr;
-      for (let i = 0; i < 3; i++) {
-        try {
-          const createRes = await axiosInstance.post("/api/account/generate");
-          setAccountData({
-            account: createRes.data.account,
-            bank: createRes.data.bank,
-          });
-          return;
-        } catch (e) {
-          if (e.response?.status === 409) {
-            const d = await fetchDetails();
-            if (d?.account) {
-              setAccountData(d);
-              return;
-            }
-          }
-          lastErr = e;
-          console.error("Account creation attempt " + (i + 1) + " failed", e.response?.data || e.message);
-          if (i < 2) await sleep(2000 * (i + 1));
-        }
-      }
-      setErrorMsg(formatErr(lastErr));
+      setNeedsNin(true);
     } catch (e) {
       setErrorMsg(formatErr(e));
     } finally {
@@ -75,6 +50,38 @@ const AccountCard = () => {
   useEffect(() => {
     fetchOrCreateAccount();
   }, [fetchOrCreateAccount]);
+
+  const submitNin = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    const clean = nin.trim();
+    if (!/^\d{11}$/.test(clean)) {
+      setErrorMsg("Enter your 11-digit NIN");
+      return;
+    }
+    setSubmitting(true);
+    setErrorMsg("");
+    try {
+      const res = await axiosInstance.post("/api/account/generate", { nin: clean });
+      setAccountData({ account: res.data.account, bank: res.data.bank });
+      setNeedsNin(false);
+      setNin("");
+    } catch (err) {
+      if (err.response?.status === 409) {
+        try {
+          const r = await axiosInstance.get("/api/fetch/details");
+          if (r.data.details?.account) {
+            setAccountData(r.data.details);
+            setNeedsNin(false);
+            return;
+          }
+        } catch {}
+      }
+      const d = err?.response?.data;
+      setErrorMsg(d?.message || "Could not create your account. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const handleCopy = async () => {
     if (!accountData?.account) return;
@@ -127,7 +134,48 @@ const AccountCard = () => {
 
       <div style={{ maxWidth: 480, margin: "0 auto", padding: "0 1.25rem" }}>
 
-        {/* ── Main account card (pulled up) ── */}
+        {needsNin && !loading && (
+          <form
+            onSubmit={submitNin}
+            style={{
+              marginTop: "3rem", marginBottom: "1rem", padding: "1.5rem",
+              background: "var(--bg2)", border: "1px solid var(--border)",
+              borderRadius: "var(--r-xl)", boxShadow: "var(--shadow-lg)",
+            }}
+          >
+            <p style={{ fontWeight: 700, fontSize: "1rem", color: "var(--text)", marginBottom: "0.35rem", fontFamily: "var(--font-display)" }}>
+              Verify your identity
+            </p>
+            <p style={{ fontSize: "0.8rem", color: "var(--text2)", lineHeight: 1.6, marginBottom: "1rem" }}>
+              Enter your 11-digit NIN to generate your dedicated account number. It is sent to our payment partner for verification only.
+            </p>
+            <input
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={11}
+              placeholder="11-digit NIN"
+              value={nin}
+              onChange={(e) => setNin(e.target.value.replace(/\D/g, "").slice(0, 11))}
+              style={{
+                width: "100%", boxSizing: "border-box", padding: "0.9rem 1rem",
+                fontSize: "1.1rem", letterSpacing: "0.12em",
+                background: "var(--bg)", border: "1.5px solid var(--border)",
+                borderRadius: "var(--r-lg)", color: "var(--text)", marginBottom: "0.9rem",
+              }}
+            />
+            <button
+              type="submit"
+              disabled={submitting || nin.length !== 11}
+              className="btn btn-primary"
+              style={{ width: "100%", justifyContent: "center", opacity: submitting || nin.length !== 11 ? 0.6 : 1 }}
+            >
+              {submitting ? "Generating…" : "Generate Account"}
+            </button>
+          </form>
+        )}
+
+        {!needsNin && (
         <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -226,6 +274,8 @@ const AccountCard = () => {
             )}
           </div>
         </m.div>
+
+        )}
 
         {/* ── Info box ── */}
         <m.div
