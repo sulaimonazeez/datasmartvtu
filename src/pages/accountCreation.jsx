@@ -10,13 +10,27 @@ const AccountCard = () => {
   const [accountData, setAccountData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const fetchOrCreateAccount = useCallback(async () => {
     setLoading(true);
+    setErrorMsg("");
+    const formatErr = (e) => {
+      const d = e?.response?.data;
+      if (!d) return e?.message || "Network error";
+      const pv = d.payvessel_error;
+      return [
+        d.message,
+        d.payvessel_status ? "PayVessel status: " + d.payvessel_status : null,
+        pv ? (typeof pv === "string" ? pv : JSON.stringify(pv)) : null,
+        d.detail,
+      ].filter(Boolean).join(" | ");
+    };
     try {
       const res = await axiosInstance.get("/api/fetch/details");
       setAccountData(res.data.details);
     } catch (error) {
+      if (error.response?.status !== 404) setErrorMsg(formatErr(error));
       if (error.response?.status === 404) {
         try {
           const createRes = await axiosInstance.post("/api/account/generate");
@@ -24,8 +38,9 @@ const AccountCard = () => {
             account: createRes.data.account,
             bank: createRes.data.bank,
           });
-        } catch {
-          console.error("Account creation failed");
+        } catch (createErr) {
+          console.error("Account creation failed", createErr.response?.data || createErr.message);
+          setErrorMsg(formatErr(createErr));
         }
       }
     } finally {
@@ -48,6 +63,11 @@ const AccountCard = () => {
 
   return (
     <>
+      {errorMsg && (
+        <div style={{ background: "#fef2f2", color: "#b91c1c", border: "1px solid #fecaca", borderRadius: 12, padding: "12px 14px", margin: 12, fontSize: 13, wordBreak: "break-word" }}>
+          {errorMsg}
+        </div>
+      )}
       <SEO
         title="Generate Virtual Account | Fund Your PayStar Wallet Instantly"
         description="Generate a dedicated virtual bank account number to fund your PayStar wallet instantly via any Nigerian bank transfer, USSD or ATM. Available 24/7."
