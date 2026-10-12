@@ -22,7 +22,7 @@ const QUICK_AMOUNTS = [100, 200, 500, 1000, 2000, 5000];
 
 // ── Shared recipients store (same key as BuyDataForm) ─────────────────────────
 // Numbers saved in the data page appear here automatically, and vice versa.
-const RECIPIENTS_KEY = "paystar_data_recipients";
+const RECIPIENTS_KEY = "datasmart_data_recipients";
 const MAX_RECIPIENTS = 10;
 
 function loadRecipients() {
@@ -34,7 +34,7 @@ function persistRecipients(list) {
 }
 
 // ── Last used airtime amount per recipient (Quick Buy) ──────────────────────
-const AIRTIME_LAST_KEY = "paystar_last_airtime"; // { [phone]: { network, amount } }
+const AIRTIME_LAST_KEY = "datasmart_last_airtime"; // { [phone]: { network, amount } }
 
 function loadLastAirtime() {
   try { return JSON.parse(localStorage.getItem(AIRTIME_LAST_KEY) || "{}"); } catch { return {}; }
@@ -327,16 +327,16 @@ const Airtime = () => {
   return (
     <>
       <SEO
-        title="Buy Airtime Online Nigeria | MTN, Airtel, Glo, 9mobile Instant Top-Up – PayStar"
+        title="Buy Airtime Online Nigeria | MTN, Airtel, Glo, 9mobile Instant Top-Up – DataSmart"
         description="Top up MTN, Airtel, Glo and 9mobile airtime instantly. Nigeria's cheapest airtime — buy ₦100 to ₦50,000 in seconds. Available 24/7."
-        canonical="https://paystar.com.ng/airtime"
+        canonical="https://datasmart.com.ng/airtime"
         keywords="buy airtime online Nigeria, instant airtime top-up Nigeria, MTN airtime online, Airtel airtime cheap, Glo airtime recharge, 9mobile airtime"
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Buy Airtime Online Nigeria – PayStar",
-            url: "https://paystar.com.ng/airtime",
+            name: "Buy Airtime Online Nigeria – DataSmart",
+            url: "https://datasmart.com.ng/airtime",
           },
         ]}
       />

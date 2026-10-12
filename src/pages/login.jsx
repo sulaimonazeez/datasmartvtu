@@ -84,10 +84,10 @@ const Login = () => {
   return (
     <>
       <SEO
-        title="Login to PayStar | Your Nigeria VTU Account"
-        description="Sign in to your PayStar account to buy cheap data, airtime, pay bills and manage your wallet. Secure login protected by 2FA."
-        canonical="https://paystar.com.ng/login"
-        keywords="PayStar login, sign in PayStar Nigeria"
+        title="Login to DataSmart | Your Nigeria VTU Account"
+        description="Sign in to your DataSmart account to buy cheap data, airtime, pay bills and manage your wallet. Secure login protected by 2FA."
+        canonical="https://datasmart.com.ng/login"
+        keywords="DataSmart login, sign in DataSmart Nigeria"
         noIndex={true}
       />
 
@@ -129,7 +129,7 @@ const Login = () => {
                 <div style={{ width:36, height:36, background:"linear-gradient(135deg, var(--primary), var(--primary-dark))", borderRadius:"10px", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 4px 12px var(--primary-glow)" }}>
                   <span style={{ color:"#fff", fontWeight:900, fontSize:"1rem", fontFamily:"var(--font-display)" }}>P</span>
                 </div>
-                <span style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.1rem", color:"var(--text)" }}>PayStar</span>
+                <span style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.1rem", color:"var(--text)" }}>DataSmart</span>
               </div>
               <h1 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.75rem", color:"var(--text)", margin:"0 0 0.35rem", letterSpacing:"-0.5px" }}>
                 Welcome back 👋

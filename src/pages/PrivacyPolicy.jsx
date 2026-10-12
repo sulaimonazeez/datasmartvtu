@@ -20,9 +20,9 @@ export default function PrivacyPolicy() {
   return (
     <>
       <SEO
-        title="Privacy Policy – PayStar"
-        description="How PayStar collects, uses, and protects your personal information in compliance with NDPR and CBN regulations."
-        canonical="https://paystar.com.ng/privacy"
+        title="Privacy Policy – DataSmart"
+        description="How DataSmart collects, uses, and protects your personal information in compliance with NDPR and CBN regulations."
+        canonical="https://datasmart.com.ng/privacy"
       />
       <div style={{ minHeight: "100vh", background: "var(--bg)", fontFamily: "var(--font-body)" }}>
         <div style={{ background: "linear-gradient(135deg, var(--primary), var(--primary-dark))", padding: "1.25rem 1.5rem" }}>
@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
         <div style={{ maxWidth: 720, margin: "0 auto", padding: "2rem 1.5rem" }}>
 
           <Section title="1. Introduction">
-            <p>PayStar ("we", "us", "our") is committed to protecting your personal information. This Privacy Policy explains how we collect, use, share, and safeguard your data when you use our platform at paystar.com.ng and our mobile application.</p>
+            <p>DataSmart ("we", "us", "our") is committed to protecting your personal information. This Privacy Policy explains how we collect, use, share, and safeguard your data when you use our platform at datasmart.com.ng and our mobile application.</p>
             <p style={{ marginTop: "0.75rem" }}>We comply with the Nigeria Data Protection Regulation (NDPR) 2019 and guidelines issued by the National Information Technology Development Agency (NITDA) and the Central Bank of Nigeria (CBN).</p>
           </Section>
 
@@ -92,7 +92,7 @@ export default function PrivacyPolicy() {
               <li style={{ marginBottom: "0.35rem" }}>Request deletion of your data (subject to legal retention requirements)</li>
               <li>Withdraw consent for marketing communications at any time</li>
             </ul>
-            <p style={{ marginTop: "0.75rem" }}>To exercise these rights, contact us at <strong>privacy@paystar.com.ng</strong>.</p>
+            <p style={{ marginTop: "0.75rem" }}>To exercise these rights, contact us at <strong>privacy@datasmart.com.ng</strong>.</p>
           </Section>
 
           <Section title="8. Cookies">
@@ -106,7 +106,7 @@ export default function PrivacyPolicy() {
           <Section title="10. Contact Us">
             <p>For privacy-related questions or complaints:</p>
             <p style={{ marginTop: "0.5rem" }}>
-              <strong>Email:</strong> privacy@paystar.com.ng<br/>
+              <strong>Email:</strong> privacy@datasmart.com.ng<br/>
               <strong>WhatsApp:</strong> Available via the Support page<br/>
               <strong>Address:</strong> Lagos, Nigeria
             </p>

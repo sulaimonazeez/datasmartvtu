@@ -33,22 +33,22 @@ const MIN_AMOUNT = 500;
 const MAX_AMOUNT = 100000;
 
 const SEO_CONFIG = {
-  title: "Pay Electricity Bill Online Instantly – PayStar Nigeria",
-  description: "Pay your prepaid or postpaid electricity bill instantly on PayStar. IKEDC, EKEDC, PHED, AEDC, IBEDC and all major Nigerian discos supported. Instant token delivery, 24/7.",
-  canonical: "https://paystar.com.ng/electricity",
-  keywords: "pay electricity bill online Nigeria, IKEDC payment, EKEDC payment, PHED prepaid token, AEDC bill payment, buy electricity token online, PayStar electricity",
+  title: "Pay Electricity Bill Online Instantly – DataSmart Nigeria",
+  description: "Pay your prepaid or postpaid electricity bill instantly on DataSmart. IKEDC, EKEDC, PHED, AEDC, IBEDC and all major Nigerian discos supported. Instant token delivery, 24/7.",
+  canonical: "https://datasmart.com.ng/electricity",
+  keywords: "pay electricity bill online Nigeria, IKEDC payment, EKEDC payment, PHED prepaid token, AEDC bill payment, buy electricity token online, DataSmart electricity",
   schema: [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: "Pay Electricity Bill Online – PayStar Nigeria",
-      url: "https://paystar.com.ng/electricity",
+      name: "Pay Electricity Bill Online – DataSmart Nigeria",
+      url: "https://datasmart.com.ng/electricity",
       description: "Instant prepaid and postpaid electricity bill payment for all major Nigerian discos.",
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://paystar.com.ng" },
-          { "@type": "ListItem", position: 2, name: "Electricity", item: "https://paystar.com.ng/electricity" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://datasmart.com.ng" },
+          { "@type": "ListItem", position: 2, name: "Electricity", item: "https://datasmart.com.ng/electricity" },
         ],
       },
     },
@@ -56,7 +56,7 @@ const SEO_CONFIG = {
       "@context": "https://schema.org",
       "@type": "Service",
       name: "Electricity Bill Payment Nigeria",
-      provider: { "@type": "Organization", name: "PayStar", url: "https://paystar.com.ng" },
+      provider: { "@type": "Organization", name: "DataSmart", url: "https://datasmart.com.ng" },
       serviceType: "Electricity Bill Payment",
       areaServed: { "@type": "Country", name: "Nigeria" },
       description: "Pay prepaid or postpaid electricity bills instantly across all major Nigerian discos.",

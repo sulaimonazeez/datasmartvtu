@@ -107,15 +107,15 @@ const SupportSection = () => {
       label: "WhatsApp",
       value: "Chat now — fast reply",
       color: "bg-emerald-50 text-emerald-600",
-      action: () => window.open("https://wa.me/2348080891605?text=Hello%20PayStar%20Support", "_blank"),
+      action: () => window.open("https://wa.me/2348080891605?text=Hello%20DataSmart%20Support", "_blank"),
       cta: "Open WhatsApp",
     },
     {
       icon: <Mail size={18}/>,
       label: "Email",
-      value: "support@paystar.com.ng",
+      value: "support@datasmart.com.ng",
       color: "bg-blue-50 text-blue-600",
-      action: () => window.open("mailto:support@paystar.com.ng"),
+      action: () => window.open("mailto:support@datasmart.com.ng"),
       cta: "Send Email",
     },
     {
@@ -139,16 +139,16 @@ const SupportSection = () => {
   return (
     <>
       <SEO
-        title="PayStar Help Centre | 24/7 VTU Support Nigeria"
-        description="Get instant help with your PayStar account. 24/7 support for data, airtime, cable TV and wallet issues."
-        canonical="https://paystar.com.ng/support"
-        keywords="PayStar support, PayStar help centre, VTU help Nigeria"
+        title="DataSmart Help Centre | 24/7 VTU Support Nigeria"
+        description="Get instant help with your DataSmart account. 24/7 support for data, airtime, cable TV and wallet issues."
+        canonical="https://datasmart.com.ng/support"
+        keywords="DataSmart support, DataSmart help centre, VTU help Nigeria"
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "ContactPage",
-            name: "PayStar Help Centre",
-            url: "https://paystar.com.ng/support",
+            name: "DataSmart Help Centre",
+            url: "https://datasmart.com.ng/support",
           },
         ]}
       />

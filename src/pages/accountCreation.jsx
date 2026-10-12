@@ -101,9 +101,9 @@ const AccountCard = () => {
         </div>
       )}
       <SEO
-        title="Generate Virtual Account | Fund Your PayStar Wallet Instantly"
-        description="Generate a dedicated virtual bank account number to fund your PayStar wallet instantly via any Nigerian bank transfer, USSD or ATM. Available 24/7."
-        canonical="https://paystar.com.ng/account/generate"
+        title="Generate Virtual Account | Fund Your DataSmart Wallet Instantly"
+        description="Generate a dedicated virtual bank account number to fund your DataSmart wallet instantly via any Nigerian bank transfer, USSD or ATM. Available 24/7."
+        canonical="https://datasmart.com.ng/account/generate"
         noIndex={true}
       />
       
@@ -125,7 +125,7 @@ const AccountCard = () => {
               <Wallet size={18} color="#fff" />
             </div>
             <div>
-              <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.72rem" }}>PayStar</p>
+              <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.72rem" }}>DataSmart</p>
               <p style={{ color: "#fff", fontWeight: 700, fontSize: "0.95rem", fontFamily: "var(--font-display)" }}>Fund Wallet</p>
             </div>
           </div>
@@ -267,7 +267,7 @@ const AccountCard = () => {
                 <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <Building2 size={14} style={{ color: "var(--text3)" }} />
                   <span style={{ fontSize: "0.82rem", color: "var(--text2)", fontWeight: 500 }}>
-                    {accountData?.bank || "PayVessel MFB"} · <span style={{ color: "var(--text3)" }}>PayStar (Payvessel)</span>
+                    {accountData?.bank || "PayVessel MFB"} · <span style={{ color: "var(--text3)" }}>DataSmart (Payvessel)</span>
                   </span>
                 </div>
               </m.div>
@@ -295,7 +295,7 @@ const AccountCard = () => {
               How to fund your wallet
             </p>
             <p style={{ fontSize: "0.8rem", color: "var(--text2)", lineHeight: 1.6 }}>
-              Transfer any amount to the account number above. Your PayStar wallet will be credited <strong>instantly</strong> once the transfer is confirmed.
+              Transfer any amount to the account number above. Your DataSmart wallet will be credited <strong>instantly</strong> once the transfer is confirmed.
             </p>
           </div>
         </m.div>

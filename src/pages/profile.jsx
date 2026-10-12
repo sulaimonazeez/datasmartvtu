@@ -50,7 +50,7 @@ const UserProfile = () => {
   };
 
   const copyRefLink = () => {
-    const link = `https://paystar.com.ng/accounts/create?ref=${data?.referralCode || ""}`;
+    const link = `https://datasmart.com.ng/accounts/create?ref=${data?.referralCode || ""}`;
     navigator.clipboard.writeText(link);
     setRefCopied(true);
     setTimeout(() => setRefCopied(false), 2200);
@@ -99,9 +99,9 @@ const UserProfile = () => {
   return (
     <>
       <SEO
-        title="My Profile | PayStar Account Settings"
-        description="Update your PayStar profile, security settings and referral information."
-        canonical="https://paystar.com.ng/profile"
+        title="My Profile | DataSmart Account Settings"
+        description="Update your DataSmart profile, security settings and referral information."
+        canonical="https://datasmart.com.ng/profile"
         noIndex={true}
       />
 

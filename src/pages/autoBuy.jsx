@@ -300,7 +300,7 @@ const AutoBuyPage = () => {
   ════════════════════════════════════════════ */
   return (
     <>
-      <SEOHead title="Auto Buy — PayStar" />
+      <SEOHead title="Auto Buy — DataSmart" />
       <div style={{ minHeight: "100vh", background: "var(--bg)", fontFamily: "var(--font-body)", paddingBottom: 90 }}>
 
         {/* ── Header ── */}

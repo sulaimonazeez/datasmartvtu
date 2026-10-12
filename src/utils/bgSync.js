@@ -1,5 +1,5 @@
 /**
- * bgSync – Background Sync utility for PayStar
+ * bgSync – Background Sync utility for DataSmart
  *
  * When a purchase request fails due to network, queue it safely.
  * When network returns, replay from queue automatically.
@@ -12,7 +12,7 @@
  *   });
  */
 
-const QUEUE_KEY = 'paystar-sync-queue';
+const QUEUE_KEY = 'datasmart-sync-queue';
 
 export function getQueue() {
   try {
@@ -46,7 +46,7 @@ export function addToQueue(item) {
 
   // Register sync event
   navigator.serviceWorker?.ready
-    .then((reg) => reg.sync?.register('paystar-bg-sync'))
+    .then((reg) => reg.sync?.register('datasmart-bg-sync'))
     .catch(() => {});
 
   return entry;

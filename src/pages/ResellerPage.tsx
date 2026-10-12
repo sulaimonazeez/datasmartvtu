@@ -193,9 +193,9 @@ export default function ResellerPage() {
     if (!/^(0|\+234)[7-9][01]\d{8}$/.test(phone.replace(/\s/g, ""))) { showToast("Please enter a valid Nigerian phone number", "⚠", 3000); return; }
     setLoading(true);
     try {
-      const res = await fetch("https://api.paystar.com.ng/api/reseller-application", {
+      const res = await fetch("https://api.datasmart.com.ng/api/reseller-application", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, submitted_at: new Date().toISOString(), source: "paystar_reseller_page" }),
+        body: JSON.stringify({ ...form, submitted_at: new Date().toISOString(), source: "datasmart_reseller_page" }),
       });
       if (!res.ok) throw new Error("API unavailable");
       const data = await res.json();
@@ -203,8 +203,8 @@ export default function ResellerPage() {
       else throw new Error(data.message || "Submission failed");
     } catch {
       const subject = encodeURIComponent(`VTU Business Application — ${business}`);
-      const body = encodeURIComponent(`New application from PayStar reseller page:\n\nName: ${fullname}\nEmail: ${email}\nPhone: ${phone}\nBusiness: ${business}\nDomain: ${form.domain || "Not specified"}\nPlan: ${plan}\nExperience: ${form.experience || "Not specified"}\n\nMessage:\n${form.message || "None"}`);
-      window.open(`mailto:hello@paystar.ng?subject=${subject}&body=${body}`);
+      const body = encodeURIComponent(`New application from DataSmart reseller page:\n\nName: ${fullname}\nEmail: ${email}\nPhone: ${phone}\nBusiness: ${business}\nDomain: ${form.domain || "Not specified"}\nPlan: ${plan}\nExperience: ${form.experience || "Not specified"}\n\nMessage:\n${form.message || "None"}`);
+      window.open(`mailto:hello@datasmart.ng?subject=${subject}&body=${body}`);
       setSubmitted(true);
       showToast("Application submitted! We'll be in touch 🎉", "🎉", 5000);
     } finally { setLoading(false); }
@@ -213,27 +213,27 @@ export default function ResellerPage() {
   return (
     <>
       <SEO
-        title="Start a VTU Business in Nigeria | Own a Data Reseller Website – PayStar"
-        description="Launch your own branded VTU website in 48 hours and start earning from data, airtime and bill payments. 400+ active resellers already earning monthly on PayStar's white-label platform. Your brand, your prices, your profits."
-        canonical="https://paystar.com.ng/reseller"
-        keywords="VTU reseller Nigeria, own VTU website Nigeria, data reseller business Nigeria, how to start VTU business Nigeria, white label VTU platform, data reselling profit Nigeria, PayStar reseller, start data business Nigeria, sub-reseller VTU Nigeria, VTU business 2025 Nigeria"
+        title="Start a VTU Business in Nigeria | Own a Data Reseller Website – DataSmart"
+        description="Launch your own branded VTU website in 48 hours and start earning from data, airtime and bill payments. 400+ active resellers already earning monthly on DataSmart's white-label platform. Your brand, your prices, your profits."
+        canonical="https://datasmart.com.ng/reseller"
+        keywords="VTU reseller Nigeria, own VTU website Nigeria, data reseller business Nigeria, how to start VTU business Nigeria, white label VTU platform, data reselling profit Nigeria, DataSmart reseller, start data business Nigeria, sub-reseller VTU Nigeria, VTU business 2025 Nigeria"
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Start a VTU Business Nigeria – PayStar White-Label",
-            url: "https://paystar.com.ng/reseller",
-            description: "Launch your own VTU business on PayStar's infrastructure. 48-hour setup. 400+ active resellers.",
-            breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://paystar.com.ng" }, { "@type": "ListItem", position: 2, name: "Own a VTU Business", item: "https://paystar.com.ng/reseller" }] }
+            name: "Start a VTU Business Nigeria – DataSmart White-Label",
+            url: "https://datasmart.com.ng/reseller",
+            description: "Launch your own VTU business on DataSmart's infrastructure. 48-hour setup. 400+ active resellers.",
+            breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://datasmart.com.ng" }, { "@type": "ListItem", position: 2, name: "Own a VTU Business", item: "https://datasmart.com.ng/reseller" }] }
           },
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "VTU Reseller Business Nigeria – PayStar",
-            provider: { "@type": "Organization", name: "PayStar", url: "https://paystar.com.ng" },
+            name: "VTU Reseller Business Nigeria – DataSmart",
+            provider: { "@type": "Organization", name: "DataSmart", url: "https://datasmart.com.ng" },
             serviceType: "White-Label VTU Platform",
             areaServed: { "@type": "Country", name: "Nigeria" },
-            description: "Start your own VTU data reseller business on PayStar. White-label platform, 48hr setup, earn from every transaction.",
+            description: "Start your own VTU data reseller business on DataSmart. White-label platform, 48hr setup, earn from every transaction.",
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: "Reseller Plans",
@@ -257,7 +257,7 @@ export default function ResellerPage() {
           </Link>
           <div className="rs-nav-links">
             <Link to="/pricing">Pricing</Link>
-            <a href="#why">Why PayStar</a>
+            <a href="#why">Why DataSmart</a>
             <a href="#plans">Business Plans</a>
             <a href="#process">How It Works</a>
             <a href="#apply">Apply Now</a>
@@ -273,7 +273,7 @@ export default function ResellerPage() {
           <div className="hero-bg-mesh" />
           <div className="hero-label"><span className="live-dot" />White-Label VTU Business</div>
           <h1 className="rs-h1">Launch Your Own<br /><em>VTU Business.</em><br /><span className="line2">We Power It.</span></h1>
-          <p className="rs-hero-sub">Your brand. Your website. Your customers. Your profits. Built on Nigeria's most reliable VTU infrastructure — PayStar powers it all behind the scenes.</p>
+          <p className="rs-hero-sub">Your brand. Your website. Your customers. Your profits. Built on Nigeria's most reliable VTU infrastructure — DataSmart powers it all behind the scenes.</p>
           <div className="rs-ctas">
             <a href="#apply" className="btn-hero-primary">Apply for White-Label ↓</a>
             <Link to="/pricing" className="btn-hero-ghost">View Pricing</Link>
@@ -306,11 +306,11 @@ export default function ResellerPage() {
 
         {/* Why */}
         <div className="rs-section" id="why">
-          <div className="section-lbl">Why Choose PayStar White-Label</div>
+          <div className="section-lbl">Why Choose DataSmart White-Label</div>
           <div className="section-ttl">You Build the Business.<br />We Handle the Technology.</div>
           <p className="section-sub">No servers to manage. No telco agreements. No fraud headaches. Just profits.</p>
           <div className="why-grid">
-            {[["🚀","Launch in 48 Hours","From application to live website — 48 hours. We set up your domain, configure your brand, fund your wallet, and you're open for business."],["🏷️","100% Your Brand","Your logo. Your colours. Your domain. Your business name. Customers never know PayStar exists. You build brand equity, we stay invisible."],["📡","Real-Time, All Networks","MTN, Airtel, Glo, 9mobile — all live, all instant. Our uptime is 99.97%. Your customers never see \"service unavailable\"."],["💸","You Set Your Prices","Buy at our rock-bottom wholesale rates. Sell at whatever price you choose. The markup is 100% yours to keep — weekly, straight to your bank."],["👥","Unlimited Sub-Resellers","Build a network beneath you. Your sub-resellers buy from your wallet at your rates. Their profit comes from you. Your profit comes from everywhere."],["🔒","Zero Technical Risk","We handle server maintenance, network API integrations, fraud detection, and transaction reversals. You just focus on sales and customers."]].map(([icon, title, desc]) => (
+            {[["🚀","Launch in 48 Hours","From application to live website — 48 hours. We set up your domain, configure your brand, fund your wallet, and you're open for business."],["🏷️","100% Your Brand","Your logo. Your colours. Your domain. Your business name. Customers never know DataSmart exists. You build brand equity, we stay invisible."],["📡","Real-Time, All Networks","MTN, Airtel, Glo, 9mobile — all live, all instant. Our uptime is 99.97%. Your customers never see \"service unavailable\"."],["💸","You Set Your Prices","Buy at our rock-bottom wholesale rates. Sell at whatever price you choose. The markup is 100% yours to keep — weekly, straight to your bank."],["👥","Unlimited Sub-Resellers","Build a network beneath you. Your sub-resellers buy from your wallet at your rates. Their profit comes from you. Your profit comes from everywhere."],["🔒","Zero Technical Risk","We handle server maintenance, network API integrations, fraud detection, and transaction reversals. You just focus on sales and customers."]].map(([icon, title, desc]) => (
               <div className="why-card" key={title as string}>
                 <div className="why-icon">{icon}</div>
                 <div className="why-title">{title}</div>
@@ -326,7 +326,7 @@ export default function ResellerPage() {
           <div className="section-ttl">Everything You Need<br />to Run a VTU Business.</div>
           <div className="get-grid">
             <div className="get-list">
-              {[["Your Own Website & Dashboard","Beautiful, mobile-first website at yourname.ng. Customers register, fund wallet, and buy — all on your brand."],["Admin Panel (Full Control)","See every transaction, manage users, set prices, fund sub-reseller wallets, withdraw profit — all from one dashboard."],["Paystack Integration (Collect Money)","Your customers pay you via debit card, USSD, or bank transfer. Money lands in your PayStar wallet automatically."],["WhatsApp Bot (Optional)","Customers WhatsApp your number, type \"buy 1GB\" and it's done. Most VTU business in Nigeria happens on WhatsApp."],["Sub-Reseller Network","Your sub-resellers get their own login. You fund them. They sell to their customers. You earn a spread on every transaction."],["Daily Profit Reports","See exactly what you earned, from which service, from which customer or sub-reseller. Daily emails + in-app reports."]].map(([title, desc], i) => (
+              {[["Your Own Website & Dashboard","Beautiful, mobile-first website at yourname.ng. Customers register, fund wallet, and buy — all on your brand."],["Admin Panel (Full Control)","See every transaction, manage users, set prices, fund sub-reseller wallets, withdraw profit — all from one dashboard."],["Paystack Integration (Collect Money)","Your customers pay you via debit card, USSD, or bank transfer. Money lands in your DataSmart wallet automatically."],["WhatsApp Bot (Optional)","Customers WhatsApp your number, type \"buy 1GB\" and it's done. Most VTU business in Nigeria happens on WhatsApp."],["Sub-Reseller Network","Your sub-resellers get their own login. You fund them. They sell to their customers. You earn a spread on every transaction."],["Daily Profit Reports","See exactly what you earned, from which service, from which customer or sub-reseller. Daily emails + in-app reports."]].map(([title, desc], i) => (
                 <div className="get-item" key={title as string}>
                   <div className="get-num">{i + 1}</div>
                   <div><div className="get-text-title">{title}</div><div className="get-text-desc">{desc}</div></div>
@@ -377,7 +377,7 @@ export default function ResellerPage() {
                   <li key={i} className={on ? "on" : ""}><span className={`r-check ${on ? "rc-y" : "rc-n"}`}>{on ? "✓" : "✗"}</span>{["Branded website on subdomain","All network airtime + data","Cable TV + Electricity","Paystack payment collection","Up to 20 sub-resellers","Admin dashboard"][i]}</li>
                 ))}
                 {[false,false,false,false].map((on, i) => (
-                  <li key={`n${i}`}><span className="r-check rc-n">✗</span>{["Custom domain (.ng)","WhatsApp bot","White-label (no PayStar logo)","API access"][i]}</li>
+                  <li key={`n${i}`}><span className="r-check rc-n">✗</span>{["Custom domain (.ng)","WhatsApp bot","White-label (no DataSmart logo)","API access"][i]}</li>
                 ))}
               </ul>
               <a href="#apply" className="r-btn r-btn-outline">Apply for Starter</a>
@@ -385,12 +385,12 @@ export default function ResellerPage() {
             <div className="r-plan r-featured">
               <div className="r-label r-label-white">⭐ Most Popular</div>
               <div className="r-name">White-Label Pro</div>
-              <div className="r-desc">Full white-label VTU business. Your brand, your domain, your rules. No PayStar branding anywhere.</div>
+              <div className="r-desc">Full white-label VTU business. Your brand, your domain, your rules. No DataSmart branding anywhere.</div>
               <div className="r-price">₦12,000<span>/month</span></div>
               <div className="r-period">+ ₦35,000 setup fee (one-time)</div>
               <div className="r-divider" />
               <ul className="r-features">
-                {["Everything in Starter, plus:","Custom domain (.ng or .com)","100% white-label — no PayStar logo","Unlimited sub-resellers","WhatsApp bot (included)","Custom colour scheme + logo","Bulk airtime CSV upload","Daily profit email reports","Priority support (2hr response)"].map(f => (
+                {["Everything in Starter, plus:","Custom domain (.ng or .com)","100% white-label — no DataSmart logo","Unlimited sub-resellers","WhatsApp bot (included)","Custom colour scheme + logo","Bulk airtime CSV upload","Daily profit email reports","Priority support (2hr response)"].map(f => (
                   <li key={f} className="on"><span className="r-check rc-y">✓</span>{f}</li>
                 ))}
                 <li><span className="r-check rc-n">✗</span>API access</li>
@@ -400,7 +400,7 @@ export default function ResellerPage() {
             <div className="r-plan">
               <div className="r-label r-label-custom">💎 Enterprise</div>
               <div className="r-name">Enterprise API</div>
-              <div className="r-desc">Build your own app on top of PayStar. Full API access for developers building VTU products at scale.</div>
+              <div className="r-desc">Build your own app on top of DataSmart. Full API access for developers building VTU products at scale.</div>
               <div className="r-price">Custom</div>
               <div className="r-period">Pricing based on volume</div>
               <div className="r-divider" />
@@ -434,7 +434,7 @@ export default function ResellerPage() {
           <div className="section-lbl">Success Stories</div>
           <div className="section-ttl">People Who Built<br />Real Businesses.</div>
           <div className="test-grid">
-            {[{q:"I launched QuickData.ng in 2 days. Within a week I had 12 sub-resellers. After 2 months, I'm clearing ₦85,000 monthly profit from margins alone.",n:"Bello Usman",r:"₦85k/month profit · Kano",i:"B",g:"linear-gradient(135deg,var(--orange),#FF2E7E)"},{q:"My WhatsApp bot handles 200+ orders a day while I focus on marketing. PayStar's infrastructure never fails. My customers think I built everything myself.",n:"Fatima Ibrahim",r:"₦140k/month profit · Abuja",i:"F",g:"linear-gradient(135deg,#22D882,#007799)"},{q:"I'm a developer. PayStar's API is clean and well-documented. I built a custom app in 3 weeks and now process ₦2M+ in transactions monthly. Best infrastructure in Nigeria.",n:"Kolade Alabi",r:"₦2M+/mo volume · Lagos",i:"K",g:"linear-gradient(135deg,#9B6DFF,#4B24C9)"}].map(t => (
+            {[{q:"I launched QuickData.ng in 2 days. Within a week I had 12 sub-resellers. After 2 months, I'm clearing ₦85,000 monthly profit from margins alone.",n:"Bello Usman",r:"₦85k/month profit · Kano",i:"B",g:"linear-gradient(135deg,var(--orange),#FF2E7E)"},{q:"My WhatsApp bot handles 200+ orders a day while I focus on marketing. DataSmart's infrastructure never fails. My customers think I built everything myself.",n:"Fatima Ibrahim",r:"₦140k/month profit · Abuja",i:"F",g:"linear-gradient(135deg,#22D882,#007799)"},{q:"I'm a developer. DataSmart's API is clean and well-documented. I built a custom app in 3 weeks and now process ₦2M+ in transactions monthly. Best infrastructure in Nigeria.",n:"Kolade Alabi",r:"₦2M+/mo volume · Lagos",i:"K",g:"linear-gradient(135deg,#9B6DFF,#4B24C9)"}].map(t => (
               <div className="test-card" key={t.n}>
                 <div className="test-stars">★★★★★</div>
                 <div className="test-quote">"{t.q}"</div>
@@ -536,9 +536,9 @@ export default function ResellerPage() {
             <a href="#">API Docs</a>
             <a href="#">Privacy Policy</a>
             <a href="#">Terms</a>
-            <a href="mailto:support@paystar.ng">support@paystar.ng</a>
+            <a href="mailto:support@datasmart.ng">support@datasmart.ng</a>
           </div>
-          <div>© 2025 PayStar. Made in Nigeria. 🇳🇬</div>
+          <div>© 2025 DataSmart. Made in Nigeria. 🇳🇬</div>
         </footer>
 
         {/* Toast */}

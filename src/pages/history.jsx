@@ -78,7 +78,7 @@ const DetailSheet = ({ tx, onClose }) => {
       const url = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = `PayStar-Receipt-${tx.reference || tx.id}.pdf`;
+      link.download = `DataSmart-Receipt-${tx.reference || tx.id}.pdf`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -407,9 +407,9 @@ const TransactionHistory = () => {
   return (
     <>
       <SEO
-        title="Transaction History | PayStar VTU Nigeria"
-        description="View all your PayStar transactions — data, airtime, cable TV, electricity, exam pins and wallet funding."
-        canonical="https://paystar.com.ng/history"
+        title="Transaction History | DataSmart VTU Nigeria"
+        description="View all your DataSmart transactions — data, airtime, cable TV, electricity, exam pins and wallet funding."
+        canonical="https://datasmart.com.ng/history"
         noIndex={true}
       />
       <div style={{ minHeight: "100vh", background: "var(--bg)", paddingBottom: 80 }}>

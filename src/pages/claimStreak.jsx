@@ -37,7 +37,7 @@ const ClaimStreak = () => {
   if (done) {
     return (
       <div style={{ maxWidth: 480, margin: "0 auto", padding: "3rem 1.25rem", textAlign: "center" }}>
-        <SEOHead title="Streak Reward Claimed — PayStar" />
+        <SEOHead title="Streak Reward Claimed — DataSmart" />
         <CheckCircle2 size={48} style={{ color: "var(--success)", marginBottom: "1rem" }} />
         <p style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "1.1rem", color: "var(--text)", marginBottom: "0.5rem" }}>
           300MB on the way!
@@ -61,7 +61,7 @@ const ClaimStreak = () => {
 
   return (
     <div style={{ maxWidth: 480, margin: "0 auto", padding: "1.25rem" }}>
-      <SEOHead title="Claim Streak Reward — PayStar" />
+      <SEOHead title="Claim Streak Reward — DataSmart" />
       <button
         onClick={() => navigate(-1)}
         style={{ background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "0.4rem", color: "var(--text2)", fontSize: "0.85rem", marginBottom: "1.25rem" }}

@@ -90,7 +90,7 @@ app.use(
         styleSrc:       ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         fontSrc:        ["'self'", "https://fonts.gstatic.com"],
         imgSrc:         ["'self'", "data:", "blob:", "https:"],
-        connectSrc:     ["'self'", "https://paystar.com.ng", "https://api.paystack.co"],
+        connectSrc:     ["'self'", "https://datasmart.com.ng", "https://api.paystack.co"],
         frameSrc:       ["'self'", "https://js.paystack.co"],
         objectSrc:      ["'none'"],
         upgradeInsecureRequests: [],
@@ -102,12 +102,12 @@ app.use(
 
 const allowedOrigins = [
   "http://localhost:5173", "http://localhost:3000",
-  process.env.CLIENT_URL, "https://paystar.com.ng", "https://www.paystar.com.ng", "https://paystarng.vercel.app",
+  process.env.CLIENT_URL, "https://datasmart.com.ng", "https://www.datasmart.com.ng", "https://datasmartng.vercel.app",
 ].filter(Boolean);
 
 app.use(cors({
   origin: (origin, cb) => {
-    if (!origin || allowedOrigins.includes(origin) || origin.match(/^https:\/\/paystar.*\.vercel\.app$/)) return cb(null, true);
+    if (!origin || allowedOrigins.includes(origin) || origin.match(/^https:\/\/datasmart.*\.vercel\.app$/)) return cb(null, true);
     cb(new Error("CORS: not allowed"));
   },
   credentials: true,
@@ -204,7 +204,7 @@ app.use((err, req, res, next) => {
 });
 
 const PORT   = process.env.PORT || 5000;
-const server = app.listen(PORT, () => console.log(`✅ PayStar running on port ${PORT}`));
+const server = app.listen(PORT, () => console.log(`✅ DataSmart running on port ${PORT}`));
 
 // Graceful shutdown
 ["SIGTERM","SIGINT"].forEach(sig => process.on(sig, () => {

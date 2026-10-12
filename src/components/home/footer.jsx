@@ -7,7 +7,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Brand Section */}
         <div>
-          <h2 className="text-2xl font-extrabold text-green-400">Paystar</h2>
+          <h2 className="text-2xl font-extrabold text-green-400">DataSmart</h2>
           <p className="mt-3 text-gray-300 leading-relaxed text-sm">
             Simplifying payments across Africa — fast, secure, and reliable transactions for everyone.
           </p>
@@ -51,7 +51,7 @@ const Footer = () => {
             </li>
             <li className="flex items-center space-x-2">
               <Mail size={18} className="text-green-400" />
-              <span>support@paystar.com.ng</span>
+              <span>support@datasmart.com.ng</span>
             </li>
             <li className="flex items-start space-x-2">
               <MapPin size={18} className="text-green-400" />
@@ -63,7 +63,7 @@ const Footer = () => {
 
       {/* Bottom Bar */}
       <div className="border-t border-neutral-800 mt-8 py-5 text-center text-sm text-gray-400">
-        <p>© {new Date().getFullYear()} <span className="text-green-400 font-semibold">Paystar</span>. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} <span className="text-green-400 font-semibold">DataSmart</span>. All rights reserved.</p>
       </div>
     </footer>
   );

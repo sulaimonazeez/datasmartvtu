@@ -16,7 +16,7 @@ export default function Features() {
   return (
     <section id="features" className="py-24">
       <div className="container mx-auto px-6 lg:px-20">
-        <h2 className="text-3xl font-extrabold text-white mb-8">Why Paystar Galaxy</h2>
+        <h2 className="text-3xl font-extrabold text-white mb-8">Why DataSmart</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <FeatureCard title="Blazing Speed" desc="Transactions in milliseconds. Low latency, high reliability." icon="⚡" />
           <FeatureCard title="Robust Security" desc="Bank-level encryption and continuous monitoring." icon="🔒" />

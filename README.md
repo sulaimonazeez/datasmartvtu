@@ -1,10 +1,10 @@
 <div align="center">
 
-# PayStar — Frontend
+# DataSmart — Frontend
 
 **React 19 · Vite · Tailwind CSS v4 · PWA**
 
-The official PayStar web app — a Progressive Web App for buying data, airtime, and cable subscriptions in Nigeria, with a built-in Reseller Portal and Developer Documentation page.
+The official DataSmart web app — a Progressive Web App for buying data, airtime, and cable subscriptions in Nigeria, with a built-in Reseller Portal and Developer Documentation page.
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite)](https://vitejs.dev)
@@ -35,7 +35,7 @@ The official PayStar web app — a Progressive Web App for buying data, airtime,
 
 ## Overview
 
-PayStar frontend is a feature-complete VTU (Virtual Top-Up) web application built with React 19. It supports two distinct user flows on the same codebase:
+DataSmart frontend is a feature-complete VTU (Virtual Top-Up) web application built with React 19. It supports two distinct user flows on the same codebase:
 
 | User Type | Entry Point | Auth |
 |---|---|---|
@@ -143,7 +143,7 @@ Create a `.env` file in the project root:
 
 ```env
 # Backend API base URL — no trailing slash
-VITE_API_URL=https://paystar.com.ng
+VITE_API_URL=https://datasmart.com.ng
 
 # Paystack public key (used on /paystack funding page)
 TOKEN_PAYSTACK_PUBLIC_KEY=pk_live_your_key_here
@@ -157,8 +157,8 @@ TOKEN_PAYSTACK_PUBLIC_KEY=pk_live_your_key_here
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/your-org/paystar-frontend.git
-cd paystar-frontend
+git clone https://github.com/your-org/datasmart-frontend.git
+cd datasmart-frontend
 npm install
 
 # 2. Set environment variables
@@ -251,7 +251,7 @@ const { user, token, login, logout, isAuthenticated } = useAuth();
 
 **Token storage:** The JWT returned from `POST /login` is stored:
 - In **memory** (`memoryToken` variable) — fastest access, cleared on tab close
-- In **`localStorage`** (`paystar_token`) — survives page refresh
+- In **`localStorage`** (`datasmart_token`) — survives page refresh
 
 **Axios instance** (`api/utilities.jsx`) auto-attaches the token:
 ```js
@@ -343,7 +343,7 @@ All `authFetch` calls return `{ data, error }` — they never throw. On `401`, t
 
 ## PWA Features
 
-PayStar is a fully installable Progressive Web App.
+DataSmart is a fully installable Progressive Web App.
 
 | Feature | Component | Behaviour |
 |---|---|---|
@@ -383,7 +383,7 @@ The reseller portal lives entirely under `/reseller/dashboard` and uses its own 
 
 **Route:** `/developers` or `/docs`
 
-This is a public-facing page that renders the full PayStar API documentation for reseller integrations. It covers:
+This is a public-facing page that renders the full DataSmart API documentation for reseller integrations. It covers:
 
 - Getting API keys
 - HMAC request signing (step-by-step with code examples)

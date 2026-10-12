@@ -7,7 +7,7 @@ import { clearBalanceListeners } from "./balanceEvents";
 export const AuthContext = createContext();
 const API_BASE_URL = import.meta.env.VITE_API_URL;
 
-const USER_STORAGE_KEYS = ["paystar_token", "paystar-sync-queue"];
+const USER_STORAGE_KEYS = ["datasmart_token", "datasmart-sync-queue"];
 
 function clearAllUserStorage() {
   USER_STORAGE_KEYS.forEach((k) => {

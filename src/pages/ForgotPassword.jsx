@@ -175,7 +175,7 @@ export default function ForgotPassword() {
             <div style={{ width: 36, height: 36, background: "linear-gradient(135deg, var(--primary), var(--primary-dark))", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <span style={{ color: "#fff", fontWeight: 900, fontSize: "1rem", fontFamily: "var(--font-display)" }}>P</span>
             </div>
-            <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "1.1rem", color: "var(--text)" }}>PayStar</span>
+            <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "1.1rem", color: "var(--text)" }}>DataSmart</span>
           </Link>
           <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "1.65rem", color: "var(--text)", margin: "0 0 0.3rem", letterSpacing: "-0.5px" }}>
             {done ? "Password Reset! 🎉" : "Forgot Password?"}

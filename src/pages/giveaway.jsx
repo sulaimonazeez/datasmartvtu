@@ -244,7 +244,7 @@ const ClaimForm = ({
             {fmt(campaign.reward_amount)}
           </p>
           <p style={{ fontSize: "0.72rem", color: "var(--text3)", marginTop: 2 }}>
-            Credited instantly to your PayStar wallet
+            Credited instantly to your DataSmart wallet
           </p>
         </div>
       </div>
@@ -379,19 +379,19 @@ const ClaimRow = ({ claim }) => {
 const HowItWorks = ({ rewardType }) => {
   const steps = {
     WALLET_CREDIT: [
-      { emoji: "🔐", text: "Log in to your PayStar account" },
+      { emoji: "🔐", text: "Log in to your DataSmart account" },
       { emoji: "🎁", text: 'Hit "Claim Your Reward" while slots remain' },
       { emoji: "⚡", text: "Wallet is credited instantly" },
       { emoji: "🛍️", text: "Use your balance for data, airtime, or cable" },
     ],
     AIRTIME: [
-      { emoji: "🔐", text: "Log in to your PayStar account" },
+      { emoji: "🔐", text: "Log in to your DataSmart account" },
       { emoji: "📱", text: "Select your network and enter a phone number" },
       { emoji: "🎁", text: 'Hit "Claim Your Reward"' },
       { emoji: "⚡", text: "Airtime is delivered automatically" },
     ],
     DATA: [
-      { emoji: "🔐", text: "Log in to your PayStar account" },
+      { emoji: "🔐", text: "Log in to your DataSmart account" },
       { emoji: "📱", text: "Enter the phone number you want the data sent to" },
       { emoji: "🎁", text: 'Hit "Claim Your Reward"' },
       { emoji: "🌐", text: "Data bundle is delivered automatically" },
@@ -634,7 +634,7 @@ const GiveawayPage = () => {
   // ── Render ────────────────────────────────────────────────────────────────
   return (
     <>
-      <SEOHead title="Giveaway — PayStar" />
+      <SEOHead title="Giveaway — DataSmart" />
 
       {/* Header */}
       <div style={{
@@ -665,7 +665,7 @@ const GiveawayPage = () => {
             </div>
             <div>
               <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "0.75rem", fontWeight: 500 }}>
-                PayStar
+                DataSmart
               </p>
               <h1 style={{
                 color: "#fff", fontSize: "1.5rem", fontWeight: 800,

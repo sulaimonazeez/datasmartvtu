@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════
-// PayStar — Developer Documentation v2
+// DataSmart — Developer Documentation v2
 // Clean, accurate, newbie-friendly. Every detail matches the backend.
 // Key fix: serviceId is an OPAQUE CODE from GET /plans — never hardcoded.
 // ═══════════════════════════════════════════════════════════
@@ -392,10 +392,10 @@ function Ep({ method, path }) {
     <div className="dw-ep">
       <span className={`dw-ep-method ${m}`}>{method}</span>
       <span className="dw-ep-path">
-        <span className="dw-ep-base">https://paystar.com.ng/api</span>
+        <span className="dw-ep-base">https://datasmart.com.ng/api</span>
         {path}
       </span>
-      <CopyBtn text={`https://paystar.com.ng/api${path}`} label="Copy URL" />
+      <CopyBtn text={`https://datasmart.com.ng/api${path}`} label="Copy URL" />
     </div>
   );
 }
@@ -484,7 +484,7 @@ function ServiceIdExplorer() {
         setError(json.message || `Error ${res.status}. Make sure you are logged in to the reseller dashboard, or this endpoint may require authentication.`);
       }
     } catch (e) {
-      setError("Network error — make sure the PayStar backend is running and accessible.");
+      setError("Network error — make sure the DataSmart backend is running and accessible.");
     }
     setLoading(false);
   };
@@ -506,7 +506,7 @@ function ServiceIdExplorer() {
       <div className="dw-explorer-header">
         <div>
           <div className="dw-explorer-title"><Hash size={15} /> Live serviceId Explorer</div>
-          <div className="dw-explorer-subtitle">Fetch real serviceId codes from your PayStar account</div>
+          <div className="dw-explorer-subtitle">Fetch real serviceId codes from your DataSmart account</div>
         </div>
         <div className="dw-explorer-controls">
           <select className="dw-explorer-select" value={type} onChange={e => { setType(e.target.value); setNetwork(""); setPlans([]); setFetched(false); }}>
@@ -600,8 +600,8 @@ function ServiceIdExplorer() {
 const C = {
 signJS: `const crypto = require("crypto");
 
-const API_KEY    = process.env.PAYSTAR_API_KEY;    // psk_...
-const API_SECRET = process.env.PAYSTAR_API_SECRET; // pss_...
+const API_KEY    = process.env.DATASMART_API_KEY;    // psk_...
+const API_SECRET = process.env.DATASMART_API_SECRET; // pss_...
 
 /**
  * signRequest — call this before every POST/PUT/GET request.
@@ -626,14 +626,14 @@ function signRequest(body = {}) {
     "Content-Type":         "application/json",
     "x-api-key":            API_KEY,
     "x-timestamp":          timestamp,
-    "x-paystar-signature":  signature,
+    "x-datasmart-signature":  signature,
   };
 }
 
 // ── Helper: make any signed API call ─────────────────────
-async function callPayStar(path, method = "GET", body = null) {
+async function callDataSmart(path, method = "GET", body = null) {
   const payload = body || {};
-  const res = await fetch(\`https://paystar.com.ng/api/reseller/v1\${path}\`, {
+  const res = await fetch(\`https://datasmart.com.ng/api/reseller/v1\${path}\`, {
     method,
     headers: signRequest(payload),
     body: method === "GET" ? undefined : JSON.stringify(payload),
@@ -644,11 +644,11 @@ async function callPayStar(path, method = "GET", body = null) {
 signPy: `import hashlib, hmac, time, json
 import requests
 
-API_KEY    = os.environ["PAYSTAR_API_KEY"]    # psk_...
-API_SECRET = os.environ["PAYSTAR_API_SECRET"] # pss_...
+API_KEY    = os.environ["DATASMART_API_KEY"]    # psk_...
+API_SECRET = os.environ["DATASMART_API_SECRET"] # pss_...
 
 def sign_request(body: dict = {}) -> dict:
-    """Returns the three headers needed for every PayStar request."""
+    """Returns the three headers needed for every DataSmart request."""
     timestamp   = str(int(time.time()))
     body_str    = json.dumps(body, separators=(",", ":"))  # compact JSON, same as JS
     body_hash   = hashlib.sha256(body_str.encode()).hexdigest()
@@ -659,11 +659,11 @@ def sign_request(body: dict = {}) -> dict:
         "Content-Type":        "application/json",
         "x-api-key":           API_KEY,
         "x-timestamp":         timestamp,
-        "x-paystar-signature": signature,
+        "x-datasmart-signature": signature,
     }
 
-def call_paystar(path: str, method: str = "GET", body: dict = None) -> dict:
-    url     = f"https://paystar.com.ng/api/reseller/v1{path}"
+def call_datasmart(path: str, method: str = "GET", body: dict = None) -> dict:
+    url     = f"https://datasmart.com.ng/api/reseller/v1{path}"
     payload = body or {}
     resp    = requests.request(method, url, headers=sign_request(payload),
                                json=payload if method != "GET" else None)
@@ -671,8 +671,8 @@ def call_paystar(path: str, method: str = "GET", body: dict = None) -> dict:
 
 signPHP: `<?php
 function signRequest(array $body = []): array {
-    $apiKey    = getenv("PAYSTAR_API_KEY");
-    $apiSecret = getenv("PAYSTAR_API_SECRET");
+    $apiKey    = getenv("DATASMART_API_KEY");
+    $apiSecret = getenv("DATASMART_API_SECRET");
     $timestamp = (string) time();
 
     // Compact JSON — must match what you actually send in the body
@@ -686,12 +686,12 @@ function signRequest(array $body = []): array {
         "Content-Type"         => "application/json",
         "x-api-key"            => $apiKey,
         "x-timestamp"          => $timestamp,
-        "x-paystar-signature"  => $signature,
+        "x-datasmart-signature"  => $signature,
     ];
 }
 
-function callPayStar(string $path, string $method = "GET", array $body = []): array {
-    $url     = "https://paystar.com.ng/api/reseller/v1{$path}";
+function callDataSmart(string $path, string $method = "GET", array $body = []): array {
+    $url     = "https://datasmart.com.ng/api/reseller/v1{$path}";
     $headers = signRequest($body);
 
     $ch = curl_init($url);
@@ -709,7 +709,7 @@ function callPayStar(string $path, string $method = "GET", array $body = []): ar
 }`,
 
 balanceCode: `// Check your wallet balance before making purchases
-const balance = await callPayStar("/balance");
+const balance = await callDataSmart("/balance");
 
 console.log("Balance:", balance.data.balance);    // e.g. 15230.50
 console.log("Profit:", balance.data.totalProfit); // total profit earned
@@ -729,13 +729,13 @@ plansCode: `// ── Step 1: Fetch available plans ─────────�
 // are what you use when buying — do NOT hardcode them.
 
 // Get all MTN data plans
-const mtnPlans = await callPayStar("/plans?type=data&network=MTN");
+const mtnPlans = await callDataSmart("/plans?type=data&network=MTN");
 
 // Get all data plans (all networks)
-const allPlans = await callPayStar("/plans?type=data");
+const allPlans = await callDataSmart("/plans?type=data");
 
 // Get cable TV plans (DSTV, GOtv, Startimes)
-const cablePlans = await callPayStar("/plans?type=cable");
+const cablePlans = await callDataSmart("/plans?type=cable");
 
 console.log(mtnPlans.data);
 // [
@@ -766,7 +766,7 @@ plansResp: `// Data plans response
       "network":       "MTN",
       "dataPlan":      "500MB - 30 Days",
       "validity":      "30 Days",
-      "baseCost":      97,              // PayStar's cost to you
+      "baseCost":      97,              // DataSmart's cost to you
       "resellerPrice": 117,             // your selling price (base + markup)
       "currency":      "NGN"
     },
@@ -802,7 +802,7 @@ buyDataCode: `// ── Buy data for a customer ──────────�
 const { randomUUID } = require("crypto"); // built-in to Node.js — no install needed
 
 // STEP 1: Get fresh plans (never hardcode a serviceId)
-const plans = await callPayStar("/plans?type=data&network=MTN");
+const plans = await callDataSmart("/plans?type=data&network=MTN");
 const plan  = plans.data.find(p => p.dataPlan.includes("1GB")); // let your customer choose
 
 if (!plan) throw new Error("No matching plan found — fetch plans and retry");
@@ -814,7 +814,7 @@ const body = {
   idempotencyKey: randomUUID(),       // unique per purchase attempt (see note below)
 };
 
-const result = await callPayStar("/data", "POST", body);
+const result = await callDataSmart("/data", "POST", body);
 
 if (result.success && result.status === "SUCCESS") {
   console.log("✅ Data sent! Ref:", result.reference);
@@ -865,14 +865,14 @@ const body = {
   idempotencyKey: randomUUID(),
 };
 
-const result = await callPayStar("/airtime", "POST", body);
+const result = await callDataSmart("/airtime", "POST", body);
 console.log(result.status); // "SUCCESS"`,
 
 buyCableCode: `// ── Subscribe to a cable TV plan ───────────────────────────
 const { randomUUID } = require("crypto");
 
 // STEP 1: Get cable plans
-const plans = await callPayStar("/plans?type=cable");
+const plans = await callDataSmart("/plans?type=cable");
 const plan  = plans.data.find(p => p.planName.includes("DStv Compact"));
 
 // STEP 2: Subscribe
@@ -882,14 +882,14 @@ const body = {
   idempotencyKey: randomUUID(),
 };
 
-const result = await callPayStar("/cable", "POST", body);
+const result = await callDataSmart("/cable", "POST", body);
 console.log(result.status); // "SUCCESS"`,
 
 txCode: `// Transaction history — paginated, filterable
-const all     = await callPayStar("/transactions?page=1&limit=20");
-const failed  = await callPayStar("/transactions?status=failed");
-const dataOnly = await callPayStar("/transactions?serviceType=data");
-const combined = await callPayStar("/transactions?status=success&serviceType=data&page=2");`,
+const all     = await callDataSmart("/transactions?page=1&limit=20");
+const failed  = await callDataSmart("/transactions?status=failed");
+const dataOnly = await callDataSmart("/transactions?serviceType=data");
+const combined = await callDataSmart("/transactions?status=success&serviceType=data&page=2");`,
 
 txResp: `{
   "success": true,
@@ -910,7 +910,7 @@ txResp: `{
 }`,
 
 dashCode: `// Dashboard summary — wallet, last-30-day stats, recent transactions
-const dash = await callPayStar("/dashboard");
+const dash = await callDataSmart("/dashboard");
 
 console.log(dash.data.account.walletBalance);          // current balance
 console.log(dash.data.last30Days.totalVolume);         // revenue last 30 days
@@ -935,7 +935,7 @@ const body = {
   ],
 };
 
-const result = await callPayStar("/pricing", "PUT", body);
+const result = await callDataSmart("/pricing", "PUT", body);
 // Rules are upserted: sending one rule leaves other service types unchanged.`,
 
 rotateCode: `// Rotate API key — do this if your credentials were accidentally exposed
@@ -944,14 +944,14 @@ rotateCode: `// Rotate API key — do this if your credentials were accidentally
 // Your OLD key remains valid for 10 minutes after rotation
 // so in-flight requests don't fail while you deploy the new key.
 
-const result = await callPayStar("/auth/rotate-key", "POST");
+const result = await callDataSmart("/auth/rotate-key", "POST");
 // ⚠️ Save the new credentials immediately — the secret is shown ONCE
 const newKey    = result.credentials?.apiKey;
 const newSecret = result.credentials?.apiSecret;
 console.log("New key:", newKey, "— update your .env file now!");`,
 
 webhookCode: `// ── Receiving a webhook ─────────────────────────────────────
-// PayStar POSTs to your URL when a PENDING transaction resolves.
+// DataSmart POSTs to your URL when a PENDING transaction resolves.
 // You must verify the HMAC signature to reject forged requests.
 
 const crypto = require("crypto");
@@ -959,13 +959,13 @@ const express = require("express");
 const app = express();
 
 // ⚠️ Must use raw body for signature verification
-app.use("/webhook/paystar", express.raw({ type: "application/json" }));
+app.use("/webhook/datasmart", express.raw({ type: "application/json" }));
 
-app.post("/webhook/paystar", (req, res) => {
+app.post("/webhook/datasmart", (req, res) => {
   const rawBody    = req.body;               // Buffer
-  const incomingSig = req.headers["x-paystar-signature"];
+  const incomingSig = req.headers["x-datasmart-signature"];
   const timestamp  = req.headers["x-timestamp"];
-  const secret     = process.env.PAYSTAR_WEBHOOK_SECRET;
+  const secret     = process.env.DATASMART_WEBHOOK_SECRET;
 
   // 1. Verify timestamp (replay protection — same 5-min window)
   if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) {
@@ -995,11 +995,11 @@ app.post("/webhook/paystar", (req, res) => {
     }
   }
 
-  // 4. Always respond 200 quickly (PayStar retries non-200 responses)
+  // 4. Always respond 200 quickly (DataSmart retries non-200 responses)
   res.status(200).json({ received: true });
 });`,
 
-webhookPayload: `// What PayStar sends to your webhook URL
+webhookPayload: `// What DataSmart sends to your webhook URL
 {
   "event": "transaction.updated",
   "data": {
@@ -1010,17 +1010,17 @@ webhookPayload: `// What PayStar sends to your webhook URL
   }
 }
 
-// PayStar webhook headers (verify these)
+// DataSmart webhook headers (verify these)
 // x-timestamp:          1746000300
-// x-paystar-signature:  a1b2c3d4...  (HMAC-SHA256 over body)`,
+// x-datasmart-signature:  a1b2c3d4...  (HMAC-SHA256 over body)`,
 
 fullExample: `// ── Complete working example ────────────────────────────────
 const crypto  = require("crypto");
 const { randomUUID } = require("crypto");
 
-const API_KEY    = process.env.PAYSTAR_API_KEY;
-const API_SECRET = process.env.PAYSTAR_API_SECRET;
-const BASE       = "https://paystar.com.ng/api/reseller/v1";
+const API_KEY    = process.env.DATASMART_API_KEY;
+const API_SECRET = process.env.DATASMART_API_SECRET;
+const BASE       = "https://datasmart.com.ng/api/reseller/v1";
 
 // Sign any request
 function sign(body = {}) {
@@ -1029,7 +1029,7 @@ function sign(body = {}) {
   const pl   = \`\${API_KEY}:\${ts}:\${bh}\`;
   const sk   = crypto.createHash("sha256").update(API_SECRET).digest("hex");
   const sig  = crypto.createHmac("sha256", sk).update(pl).digest("hex");
-  return { "Content-Type": "application/json", "x-api-key": API_KEY, "x-timestamp": ts, "x-paystar-signature": sig };
+  return { "Content-Type": "application/json", "x-api-key": API_KEY, "x-timestamp": ts, "x-datasmart-signature": sig };
 }
 
 // Generic API caller
@@ -1150,9 +1150,9 @@ function DeveloperDocsContent() {
     <div className="dw">
       <style>{DS}</style>
       <Helmet>
-        <title>PayStar Developer API Docs — Easy VTU API for Nigeria</title>
-        <meta name="description" content="Step-by-step documentation for the PayStar Reseller API. Buy data, airtime and cable TV for Nigerian customers. Working code examples in JavaScript, Python and PHP." />
-        <link rel="canonical" href="https://paystar.com.ng/developers" />
+        <title>DataSmart Developer API Docs — Easy VTU API for Nigeria</title>
+        <meta name="description" content="Step-by-step documentation for the DataSmart Reseller API. Buy data, airtime and cable TV for Nigerian customers. Working code examples in JavaScript, Python and PHP." />
+        <link rel="canonical" href="https://datasmart.com.ng/developers" />
       </Helmet>
 
       {/* ── Nav ── */}
@@ -1186,7 +1186,7 @@ function DeveloperDocsContent() {
       {/* ── Hero ── */}
       <div className="dw-hero">
         <div className="dw-hero-badge"><div className="dw-hero-dot" /> API v1 · Live</div>
-        <h1 className="dw-h1">PayStar Reseller API<br /><span style={{ color: "var(--orange)" }}>Documentation</span></h1>
+        <h1 className="dw-h1">DataSmart Reseller API<br /><span style={{ color: "var(--orange)" }}>Documentation</span></h1>
         <p className="dw-lead">
           Everything you need to sell data, airtime and cable TV from your own app.
           Works with any language that can make HTTP requests.
@@ -1216,10 +1216,10 @@ function DeveloperDocsContent() {
           <div className="dw-section" id="intro">
             <h2 className="dw-h2">What is this API?</h2>
             <p className="dw-p">
-              The PayStar Reseller API lets you build applications that buy <strong>data bundles</strong>, <strong>airtime</strong>, and <strong>cable TV subscriptions</strong> for Nigerian phone numbers — automatically, from your code.
+              The DataSmart Reseller API lets you build applications that buy <strong>data bundles</strong>, <strong>airtime</strong>, and <strong>cable TV subscriptions</strong> for Nigerian phone numbers — automatically, from your code.
             </p>
             <p className="dw-p">
-              Fund your PayStar wallet, then call our API to deliver services to your customers. PayStar handles everything with the network providers behind the scenes.
+              Fund your DataSmart wallet, then call our API to deliver services to your customers. DataSmart handles everything with the network providers behind the scenes.
             </p>
             <h3 className="dw-h3">What can I build?</h3>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, margin: "10px 0" }}>
@@ -1239,9 +1239,9 @@ function DeveloperDocsContent() {
             <h3 className="dw-h3">How does it work?</h3>
             <div className="dw-steps">
               {[
-                { n: "1", t: "Fund your wallet", d: "Transfer money to your PayStar virtual account from your reseller dashboard." },
+                { n: "1", t: "Fund your wallet", d: "Transfer money to your DataSmart virtual account from your reseller dashboard." },
                 { n: "2", t: "Your code calls the API", d: "Send a signed HTTP request with the service details (phone, plan, etc.)." },
-                { n: "3", t: "PayStar processes it", d: "We charge your wallet and deliver the data/airtime to your customer instantly." },
+                { n: "3", t: "DataSmart processes it", d: "We charge your wallet and deliver the data/airtime to your customer instantly." },
                 { n: "4", t: "You get a response", d: 'Your code sees "SUCCESS", "PENDING", or "FAILED" and tells your customer what happened.' },
               ].map(s => (
                 <div key={s.n} className="dw-step">
@@ -1254,7 +1254,7 @@ function DeveloperDocsContent() {
               ))}
             </div>
             <Box type="info">
-              <strong>Base URL:</strong> <code className="ic">https://paystar.com.ng/api/reseller/v1</code><br />
+              <strong>Base URL:</strong> <code className="ic">https://datasmart.com.ng/api/reseller/v1</code><br />
               All reseller API endpoints start with this prefix.
             </Box>
           </div>
@@ -1268,7 +1268,7 @@ function DeveloperDocsContent() {
             <div className="dw-steps">
               {[
                 { n: "1", t: "Register a reseller account", d: 'Go to /reseller and sign up. You will receive an API key + secret immediately after registration.' },
-                { n: "2", t: "Wait for admin approval", d: 'New accounts start as "pending". A PayStar admin activates your account — this usually takes less than 24 hours. API calls to /v1/* return 403 until then.' },
+                { n: "2", t: "Wait for admin approval", d: 'New accounts start as "pending". A DataSmart admin activates your account — this usually takes less than 24 hours. API calls to /v1/* return 403 until then.' },
                 { n: "3", t: "Save your credentials", d: 'Your API Key starts with psk_ and your API Secret starts with pss_. The secret is shown ONCE — save it to a secure place immediately.' },
                 { n: "4", t: "Add them to your environment", d: 'Never put credentials in source code. Use environment variables (.env file).' },
               ].map(s => (
@@ -1283,7 +1283,7 @@ function DeveloperDocsContent() {
             </div>
             <h3 className="dw-h3">What your credentials look like</h3>
             <Code lang="text" label="example credentials" code={`API Key:    psk_a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6\nAPI Secret: pss_x9y8z7w6v5u4x9y8z7w6v5u4x9y8z7w6v5u4x9y8z7w6v5u4x9y8z7w6v5u4`} />
-            <Code lang="bash" label=".env file" code={`PAYSTAR_API_KEY=psk_a1b2c3...\nPAYSTAR_API_SECRET=pss_x9y8z7...`} />
+            <Code lang="bash" label=".env file" code={`DATASMART_API_KEY=psk_a1b2c3...\nDATASMART_API_SECRET=pss_x9y8z7...`} />
             <Box type="danger">
               <strong>Never share your API Secret.</strong> Anyone with both your key and secret can drain your wallet. Never put secrets in frontend JavaScript, GitHub, or chat messages. Use environment variables only.
             </Box>
@@ -1294,7 +1294,7 @@ function DeveloperDocsContent() {
             <h2 className="dw-h2">Quick start</h2>
             <p className="dw-p">Buy 1GB of MTN data for a customer in under 20 lines of code.</p>
             <Box type="tip">
-              Make sure your PayStar wallet has enough balance first. Log in to your <Link to="/reseller/dashboard">reseller dashboard</Link> and fund it before running this.
+              Make sure your DataSmart wallet has enough balance first. Log in to your <Link to="/reseller/dashboard">reseller dashboard</Link> and fund it before running this.
             </Box>
             <Code lang="javascript" label="Node.js — complete working example" code={C.fullExample} />
             <h3 className="dw-h3">Run it</h3>
@@ -1313,7 +1313,7 @@ node index.js
           <div className="dw-section" id="signing">
             <h2 className="dw-h2">How signing works</h2>
             <p className="dw-p">
-              Every request must be "signed" so PayStar can verify it's genuinely from you and hasn't been tampered with. Think of it like a tamper-evident seal: it proves you sent it and that nobody changed it on the way.
+              Every request must be "signed" so DataSmart can verify it's genuinely from you and hasn't been tampered with. Think of it like a tamper-evident seal: it proves you sent it and that nobody changed it on the way.
             </p>
             <h3 className="dw-h3">Three headers on every request</h3>
             <table className="dw-table">
@@ -1322,7 +1322,7 @@ node index.js
                 {[
                   { h: "x-api-key", v: "psk_a1b2c3...", d: "Your API key. Identifies your account." },
                   { h: "x-timestamp", v: "1746000000", d: "Current Unix time in seconds (not milliseconds). Must be within 5 minutes of the server clock." },
-                  { h: "x-paystar-signature", v: "a1b2c3d4...", d: "64-character HMAC-SHA256 proving the request is genuine. Computed from your secret." },
+                  { h: "x-datasmart-signature", v: "a1b2c3d4...", d: "64-character HMAC-SHA256 proving the request is genuine. Computed from your secret." },
                 ].map(r => (
                   <tr key={r.h}>
                     <td>{r.h}</td>
@@ -1339,13 +1339,13 @@ node index.js
               <div><span style={{ color: "#C084FC" }}>bodyHash</span> = <span style={{ color: "var(--green)" }}>SHA256</span>(<span style={{ color: "var(--orange)" }}>JSON.stringify(body)</span>)</div>
               <div style={{ marginTop: 6, color: "var(--text3)" }}>{"// Step 2 — build the string to sign"}</div>
               <div><span style={{ color: "#C084FC" }}>payload</span> = <span style={{ color: "var(--orange)" }}>apiKey</span> + ":" + <span style={{ color: "var(--blue)" }}>timestamp</span> + ":" + <span style={{ color: "#C084FC" }}>bodyHash</span></div>
-              <div style={{ marginTop: 6, color: "var(--text3)" }}>{"// Step 3 — hash your secret (PayStar stores a hash, not the raw secret)"}</div>
+              <div style={{ marginTop: 6, color: "var(--text3)" }}>{"// Step 3 — hash your secret (DataSmart stores a hash, not the raw secret)"}</div>
               <div><span style={{ color: "#C084FC" }}>signingKey</span> = <span style={{ color: "var(--green)" }}>SHA256</span>(<span style={{ color: "var(--orange)" }}>apiSecret</span>)</div>
               <div style={{ marginTop: 6, color: "var(--text3)" }}>{"// Step 4 — compute the HMAC signature"}</div>
               <div><span style={{ color: "#C084FC" }}>signature</span> = <span style={{ color: "var(--green)" }}>HMAC-SHA256</span>(<span style={{ color: "#C084FC" }}>signingKey</span>, <span style={{ color: "#C084FC" }}>payload</span>)</div>
             </div>
             <Box type="warn">
-              <strong>The most common integration mistake:</strong> Most APIs have you sign with your raw secret. PayStar signs with <code className="ic">sha256(secret)</code> as the HMAC key — not the secret itself. Get this one detail right and everything works.
+              <strong>The most common integration mistake:</strong> Most APIs have you sign with your raw secret. DataSmart signs with <code className="ic">sha256(secret)</code> as the HMAC key — not the secret itself. Get this one detail right and everything works.
             </Box>
             <Box type="tip">
               Don't worry about understanding every step here. Just copy the <code className="ic">signRequest</code> function from the next section and call it. You never need to think about the formula again.
@@ -1517,7 +1517,7 @@ node index.js
           <div className="dw-section" id="pricing">
             <h2 className="dw-h2">Set your prices</h2>
             <p className="dw-p">
-              Add a markup on top of PayStar's base cost. Your customers pay the marked-up price; you keep the difference as profit.
+              Add a markup on top of DataSmart's base cost. Your customers pay the marked-up price; you keep the difference as profit.
             </p>
             <p className="dw-p">
               <strong>Formula:</strong> Customer price = Base cost + Flat markup + (Base cost × Percent markup ÷ 100)
@@ -1545,7 +1545,7 @@ node index.js
             <p className="dw-p" style={{ fontSize: 13.5, color: "var(--text3)" }}>Auth: <code className="ic">Authorization: Bearer &lt;jwt&gt;</code> (your dashboard session token, not the API key)</p>
             <Code lang="javascript" code={C.rotateCode} />
             <Box type="danger">
-              The new API secret is shown <strong>only once</strong> in the response. Copy it and save it immediately. If you lose it, you will need to contact PayStar support to reissue credentials.
+              The new API secret is shown <strong>only once</strong> in the response. Copy it and save it immediately. If you lose it, you will need to contact DataSmart support to reissue credentials.
             </Box>
           </div>
 
@@ -1553,14 +1553,14 @@ node index.js
           <div className="dw-section" id="webhooks">
             <h2 className="dw-h2">Webhooks</h2>
             <p className="dw-p">
-              Some purchases return <code className="ic">PENDING</code> — the provider received your request but hasn't confirmed delivery yet. Instead of polling every few seconds, configure a webhook URL in your dashboard and PayStar will notify you the moment the status resolves.
+              Some purchases return <code className="ic">PENDING</code> — the provider received your request but hasn't confirmed delivery yet. Instead of polling every few seconds, configure a webhook URL in your dashboard and DataSmart will notify you the moment the status resolves.
             </p>
             <h3 className="dw-h3">How webhooks work</h3>
             <div className="dw-webhook-flow">
               {[
                 { label: "You buy data", text: "Your app calls POST /data. You get back status: PENDING and a reference." },
-                { label: "PayStar waits for provider", text: "The provider (MTN, Airtel, etc.) confirms delivery. This can take seconds to a minute." },
-                { label: "PayStar POSTs to your URL", text: "We send a POST request to the webhook URL you configured in your dashboard, with the final status." },
+                { label: "DataSmart waits for provider", text: "The provider (MTN, Airtel, etc.) confirms delivery. This can take seconds to a minute." },
+                { label: "DataSmart POSTs to your URL", text: "We send a POST request to the webhook URL you configured in your dashboard, with the final status." },
                 { label: "Your server handles it", text: 'Verify the HMAC signature, update your order status, notify your customer — done.' },
               ].map((s, i, arr) => (
                 <div key={i} className="dw-webhook-step">
@@ -1576,11 +1576,11 @@ node index.js
               ))}
             </div>
             <h3 className="dw-h3">Webhook payload</h3>
-            <Code lang="json" label="what PayStar sends to your URL" code={C.webhookPayload} />
+            <Code lang="json" label="what DataSmart sends to your URL" code={C.webhookPayload} />
             <h3 className="dw-h3">Verifying + handling webhooks (Node.js)</h3>
             <Code lang="javascript" code={C.webhookCode} />
             <Box type="warn">
-              <strong>Always respond 200 immediately.</strong> PayStar retries deliveries that don't receive a 200 response, with exponential backoff. Process the event asynchronously after sending the 200.
+              <strong>Always respond 200 immediately.</strong> DataSmart retries deliveries that don't receive a 200 response, with exponential backoff. Process the event asynchronously after sending the 200.
             </Box>
           </div>
 
@@ -1594,7 +1594,7 @@ node index.js
             <div className="dw-steps">
               {[
                 { n: "1", t: "Generate a new key per purchase attempt", d: "Use crypto.randomUUID() in Node.js, or any UUID v4 library. Each new customer purchase gets a new key." },
-                { n: "2", t: "If you're not sure a request went through — retry with the SAME key", d: "If your internet cuts out mid-request, retry with the exact same idempotencyKey. PayStar will return the original result instead of charging twice." },
+                { n: "2", t: "If you're not sure a request went through — retry with the SAME key", d: "If your internet cuts out mid-request, retry with the exact same idempotencyKey. DataSmart will return the original result instead of charging twice." },
                 { n: "3", t: "Never reuse a key for a different purchase", d: "One key = one purchase. Using the same key for a different customer or a different plan is wrong — it will return the original purchase's result." },
               ].map(s => (
                 <div key={s.n} className="dw-step">
@@ -1635,11 +1635,11 @@ const purchaseKey = randomUUID();
               { code: "400", color: "var(--yellow)", title: "Bad Request",        desc: "A required field is missing or has an invalid value. The message field will name the exact field. Fix it and resend." },
               { code: "401", color: "var(--red)",    title: "Unauthorized",       desc: "Your signature is wrong, your API key is invalid, or your timestamp is more than 5 minutes old. Recheck your signing function — especially step 3 (hash the secret first)." },
               { code: "402", color: "var(--orange)", title: "Insufficient Balance",desc: "Your wallet doesn't have enough Naira. Fund it from your dashboard, then retry. The response includes how much you need vs. how much you have." },
-              { code: "403", color: "var(--red)",    title: "Account Suspended",  desc: "Your account is pending or suspended. API calls will be rejected until a PayStar admin activates it. Check your email or contact support." },
+              { code: "403", color: "var(--red)",    title: "Account Suspended",  desc: "Your account is pending or suspended. API calls will be rejected until a DataSmart admin activates it. Check your email or contact support." },
               { code: "404", color: "var(--text2)",  title: "Plan Not Found",     desc: "The serviceId you used doesn't exist. This usually means the plan was updated. Re-fetch GET /plans to get current serviceId values and retry." },
               { code: "409", color: "var(--blue)",   title: "Duplicate Request",  desc: "Same idempotencyKey, same request — already processed. The original result is in the data field. You were not charged twice." },
               { code: "429", color: "var(--yellow)", title: "Rate Limited",       desc: "You sent more than 60 requests per minute. Check the Retry-After header for how many seconds to wait before trying again." },
-              { code: "500", color: "var(--red)",    title: "Server Error",       desc: "Something went wrong on PayStar's end. Your wallet was not charged. Safe to retry with the same idempotencyKey. If it persists, contact support." },
+              { code: "500", color: "var(--red)",    title: "Server Error",       desc: "Something went wrong on DataSmart's end. Your wallet was not charged. Safe to retry with the same idempotencyKey. If it persists, contact support." },
             ].map(e => (
               <div key={e.code} className="dw-err-row">
                 <div className="dw-err-code" style={{ color: e.color }}>{e.code}</div>
@@ -1684,13 +1684,13 @@ const purchaseKey = randomUUID();
               The most common causes: (1) You're using the raw apiSecret as the HMAC key instead of <code className="ic">sha256(apiSecret)</code>. (2) Your timestamp is in milliseconds — use seconds: <code className="ic">Math.floor(Date.now() / 1000)</code>. (3) Your system clock is wrong — sync with NTP. (4) You're signing a different body object than what you send.
             </FAQ>
             <FAQ q="Can I call this API from a browser / frontend app?">
-              No. Your API key and secret must <strong>never</strong> appear in frontend code — anyone can view the browser's source. Always make PayStar API calls from your backend server, where credentials are hidden from users.
+              No. Your API key and secret must <strong>never</strong> appear in frontend code — anyone can view the browser's source. Always make DataSmart API calls from your backend server, where credentials are hidden from users.
             </FAQ>
             <FAQ q="How do I fund my wallet?">
               Your dashboard shows a dedicated virtual account number. Transfer any amount from your bank to that account — it credits automatically, usually within seconds. No API call needed.
             </FAQ>
             <FAQ q="I registered but my account is still pending. What do I do?">
-              Accounts are manually reviewed for quality. Approval normally takes less than 24 hours. If it's been longer, email <a href="mailto:support@paystar.com.ng">support@paystar.com.ng</a> with your registered email.
+              Accounts are manually reviewed for quality. Approval normally takes less than 24 hours. If it's been longer, email <a href="mailto:support@datasmart.com.ng">support@datasmart.com.ng</a> with your registered email.
             </FAQ>
             <FAQ q="Can I set different prices for different customers?">
               Not currently at the API level — your markup rules apply to all transactions uniformly. You can build per-customer pricing logic in your own app by computing the difference between your <code className="ic">resellerPrice</code> and what you charge each customer.
@@ -1704,10 +1704,10 @@ const purchaseKey = randomUUID();
             <div className="dw-footer-btns">
               <Link to="/reseller/dashboard"><button className="dw-btn-primary">Open Dashboard →</button></Link>
               <Link to="/reseller"><button className="dw-btn-ghost">Learn about Reseller</button></Link>
-              <a href="mailto:support@paystar.com.ng"><button className="dw-btn-ghost">📧 Email Support</button></a>
+              <a href="mailto:support@datasmart.com.ng"><button className="dw-btn-ghost">📧 Email Support</button></a>
             </div>
             <p className="dw-footer-legal">
-              © {new Date().getFullYear()} PayStar Technologies Ltd ·{" "}
+              © {new Date().getFullYear()} DataSmart Technologies Ltd ·{" "}
               <Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link> · <Link to="/">Home</Link>
             </p>
           </div>

@@ -1,5 +1,5 @@
 # ═══════════════════════════════════════════════════════════
-# robots.txt — paystar.com.ng
+# robots.txt — datasmart.com.ng
 # Updated: 2026-06-24
 # ═══════════════════════════════════════════════════════════
 
@@ -81,7 +81,7 @@ Allow: /assets/
 Allow: /images/
 Allow: /og-image.png
 Allow: /logo.png
-Allow: /paystar.png
+Allow: /datasmart.png
 Allow: /favicon.ico
 Allow: /site.webmanifest
 Allow: /sw.js
@@ -154,4 +154,4 @@ Disallow: /
 
 # ── Sitemap ─────────────────────────────────────────────────
 
-Sitemap: https://paystar.com.ng/sitemap.xml
+Sitemap: https://datasmart.com.ng/sitemap.xml

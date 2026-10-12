@@ -25,7 +25,7 @@ import axiosInstance from "../../api/utilities.jsx";
 // ── Constants ─────────────────────────────────────────────────────────────
 
 const REWARD_TYPES = [
-  { value: "WALLET_CREDIT", label: "Wallet Credit", icon: Wallet, color: "#6366f1", desc: "Credit ₦ directly to user's PayStar wallet" },
+  { value: "WALLET_CREDIT", label: "Wallet Credit", icon: Wallet, color: "#6366f1", desc: "Credit ₦ directly to user's DataSmart wallet" },
   { value: "AIRTIME",       label: "Airtime",       icon: Phone,  color: "#F97316", desc: "Deliver airtime to a phone number the user provides" },
   { value: "DATA",          label: "Data Bundle",   icon: Wifi,   color: "#06b6d4", desc: "Deliver a data plan the user selects at claim" },
 ];

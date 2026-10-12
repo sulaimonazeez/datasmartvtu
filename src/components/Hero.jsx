@@ -21,7 +21,7 @@ export default function Hero({ onCTAClick }) {
             {/* Left Text / CTA */}
             <div className="flex-1 text-center lg:text-left">
               <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-neon to-cyan-300">
-                Paystar <span className="text-white">Galaxy VTU</span>
+                DataSmart <span className="text-white">Galaxy VTU</span>
               </h1>
               <p className="mt-4 text-gray-300 max-w-2xl">
                 The coldest, fastest VTU platform — pay for data, airtime and services in a blink.
@@ -65,7 +65,7 @@ export default function Hero({ onCTAClick }) {
                     <div className="text-2xl font-bold">₦ 12,540.00</div>
                   </div>
                   <div className="text-right text-xs text-gray-400">
-                    <div>Paystar</div>
+                    <div>DataSmart</div>
                     <div className="text-xs text-gray-500">VTU Account</div>
                   </div>
                 </div>

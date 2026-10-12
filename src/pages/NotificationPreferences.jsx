@@ -14,7 +14,7 @@ import { usePushNotifications } from "../hooks/usePushNotifications.js";
 const TOGGLEABLE = [
   { key: "promotions",    label: "Promotions",          desc: "Offers, referral pushes, and special deals.",   icon: Megaphone  },
   { key: "announcements", label: "Announcements",       desc: "Product news and platform updates.",            icon: BellIcon   },
-  { key: "dailyUpdates",  label: "Daily Updates",       desc: "PayStar's daily morning digest.",               icon: Sun        },
+  { key: "dailyUpdates",  label: "Daily Updates",       desc: "DataSmart's daily morning digest.",               icon: Sun        },
   { key: "inApp",         label: "In-app Notifications",desc: "Show these in your notification bell.",         icon: Smartphone },
 ];
 
@@ -168,9 +168,9 @@ const NotificationPreferences = () => {
   return (
     <>
       <SEO
-        title="Notification Preferences | PayStar"
-        description="Manage which notifications you receive from PayStar."
-        canonical="https://paystar.com.ng/notifications/preferences"
+        title="Notification Preferences | DataSmart"
+        description="Manage which notifications you receive from DataSmart."
+        canonical="https://datasmart.com.ng/notifications/preferences"
         noIndex={true}
       />
       <div style={{ minHeight: "100vh", background: "var(--bg)", fontFamily: "var(--font-body)", paddingBottom: 90 }}>
@@ -183,7 +183,7 @@ const NotificationPreferences = () => {
               Notification Preferences
             </p>
             <p style={{ fontSize: "0.72rem", color: "var(--text3)" }}>
-              Choose what PayStar can notify you about
+              Choose what DataSmart can notify you about
             </p>
           </div>
         </div>

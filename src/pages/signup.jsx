@@ -250,18 +250,18 @@ const Signup = () => {
   return (
     <>
       <SEO
-        title="Create Free PayStar Account | Join 500,000+ Nigerians Buying Cheap Data"
-        description="Sign up for a free PayStar account in 60 seconds. Get a ₦200 welcome bonus instantly. Buy the cheapest data bundles, airtime and pay all your bills. No hidden charges, no minimum deposit."
-        canonical="https://paystar.com.ng/accounts/create"
-        keywords="create PayStar account, sign up VTU Nigeria, free VTU account Nigeria, register PayStar, open VTU account Nigeria, buy cheap data Nigeria signup, start buying data Nigeria, PayStar registration 2025"
+        title="Create Free DataSmart Account | Join 500,000+ Nigerians Buying Cheap Data"
+        description="Sign up for a free DataSmart account in 60 seconds. Get a ₦200 welcome bonus instantly. Buy the cheapest data bundles, airtime and pay all your bills. No hidden charges, no minimum deposit."
+        canonical="https://datasmart.com.ng/accounts/create"
+        keywords="create DataSmart account, sign up VTU Nigeria, free VTU account Nigeria, register DataSmart, open VTU account Nigeria, buy cheap data Nigeria signup, start buying data Nigeria, DataSmart registration 2025"
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Create Free PayStar Account – Start Buying Cheap Data Nigeria",
-            url: "https://paystar.com.ng/accounts/create",
+            name: "Create Free DataSmart Account – Start Buying Cheap Data Nigeria",
+            url: "https://datasmart.com.ng/accounts/create",
             description: "Free sign-up in 60 seconds. ₦200 welcome bonus. Buy cheap data, airtime, pay bills instantly.",
-            breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://paystar.com.ng" }, { "@type": "ListItem", position: 2, name: "Sign Up", item: "https://paystar.com.ng/accounts/create" }] }
+            breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://datasmart.com.ng" }, { "@type": "ListItem", position: 2, name: "Sign Up", item: "https://datasmart.com.ng/accounts/create" }] }
           }
         ]}
       />
@@ -274,7 +274,7 @@ const Signup = () => {
           <div style={{ position:"absolute", bottom:"-8%", left:"-10%", width:240, height:240, background:"rgba(255,255,255,0.05)", borderRadius:"50%" }} />
           <div style={{ position:"absolute", top:"32%", left:"8%", right:"8%" }}>
             <div style={{ fontSize:"2rem", fontWeight:800, color:"#fff", fontFamily:"var(--font-display)", lineHeight:1.25, marginBottom:"1rem" }}>
-              Join 500K+<br/>PayStar users
+              Join 500K+<br/>DataSmart users
             </div>
             <p style={{ color:"rgba(255,255,255,0.75)", fontSize:"0.95rem", lineHeight:1.7 }}>
               The easiest way to buy data, airtime, pay bills and more across Nigeria.
@@ -300,7 +300,7 @@ const Signup = () => {
                 <div style={{ width:36, height:36, background:"linear-gradient(135deg, var(--primary), var(--primary-dark))", borderRadius:"10px", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 4px 12px var(--primary-glow)" }}>
                   <span style={{ color:"#fff", fontWeight:900, fontSize:"1rem", fontFamily:"var(--font-display)" }}>P</span>
                 </div>
-                <span style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.1rem", color:"var(--text)" }}>PayStar</span>
+                <span style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.1rem", color:"var(--text)" }}>DataSmart</span>
               </div>
               <h1 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.7rem", color:"var(--text)", margin:"0 0 0.3rem", letterSpacing:"-0.5px" }}>
                 Create your account 🚀

@@ -1,5 +1,5 @@
 /**
- * usePWA – Central PWA hook for PayStar
+ * usePWA – Central PWA hook for DataSmart
  *
  * Handles:
  *  - Service worker registration & update detection
@@ -150,7 +150,7 @@ export function useInstallPrompt() {
   const [installPrompt, setInstallPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
   const [dismissed, setDismissed] = useState(
-    () => localStorage.getItem('paystar-install-dismissed') === 'true'
+    () => localStorage.getItem('datasmart-install-dismissed') === 'true'
   );
 
   useEffect(() => {
@@ -170,7 +170,7 @@ export function useInstallPrompt() {
     window.addEventListener('appinstalled', () => {
       setIsInstalled(true);
       setInstallPrompt(null);
-      localStorage.setItem('paystar-install-dismissed', 'true');
+      localStorage.setItem('datasmart-install-dismissed', 'true');
     });
 
     return () => {
@@ -191,12 +191,12 @@ export function useInstallPrompt() {
 
   const dismissInstall = useCallback(() => {
     setDismissed(true);
-    localStorage.setItem('paystar-install-dismissed', 'true');
+    localStorage.setItem('datasmart-install-dismissed', 'true');
   }, []);
 
   const resetDismiss = useCallback(() => {
     setDismissed(false);
-    localStorage.removeItem('paystar-install-dismissed');
+    localStorage.removeItem('datasmart-install-dismissed');
   }, []);
 
   const canInstall = !isInstalled && !dismissed && !!installPrompt;
@@ -258,9 +258,9 @@ export function useBackgroundSync(swRegistration) {
   const queueRequest = useCallback(
     async (payload) => {
       // Store in localStorage as fallback
-      const existing = JSON.parse(localStorage.getItem('paystar-sync-queue') || '[]');
+      const existing = JSON.parse(localStorage.getItem('datasmart-sync-queue') || '[]');
       existing.push({ ...payload, id: Math.random().toString(36).slice(2), timestamp: Date.now() });
-      localStorage.setItem('paystar-sync-queue', JSON.stringify(existing));
+      localStorage.setItem('datasmart-sync-queue', JSON.stringify(existing));
 
       // Also tell SW
       if (navigator.serviceWorker.controller) {
@@ -270,7 +270,7 @@ export function useBackgroundSync(swRegistration) {
       // Register background sync
       if (swRegistration && 'sync' in swRegistration) {
         try {
-          await swRegistration.sync.register('paystar-bg-sync');
+          await swRegistration.sync.register('datasmart-bg-sync');
         } catch {}
       }
     },
@@ -278,11 +278,11 @@ export function useBackgroundSync(swRegistration) {
   );
 
   const getQueue = useCallback(() => {
-    return JSON.parse(localStorage.getItem('paystar-sync-queue') || '[]');
+    return JSON.parse(localStorage.getItem('datasmart-sync-queue') || '[]');
   }, []);
 
   const clearQueue = useCallback(() => {
-    localStorage.removeItem('paystar-sync-queue');
+    localStorage.removeItem('datasmart-sync-queue');
   }, []);
 
   return { queueRequest, getQueue, clearQueue };

@@ -41,18 +41,18 @@ const handleSubmit = async (ev) => {
 return (
   <>
       <SEO
-        title="Contact PayStar | WhatsApp, Email & Phone Support – Nigeria VTU Help"
-        description="Reach PayStar support in minutes. WhatsApp: +2348080891605. Email: support@paystar.com.ng. We respond within 10 minutes for all data, airtime and billing issues. Available 24/7."
-        canonical="https://paystar.com.ng/contacts"
-        keywords="contact PayStar Nigeria, PayStar WhatsApp number, PayStar email support, PayStar phone number, VTU support Nigeria contact, how to contact PayStar, PayStar customer care Nigeria"
+        title="Contact DataSmart | WhatsApp, Email & Phone Support – Nigeria VTU Help"
+        description="Reach DataSmart support in minutes. WhatsApp: +2348080891605. Email: support@datasmart.com.ng. We respond within 10 minutes for all data, airtime and billing issues. Available 24/7."
+        canonical="https://datasmart.com.ng/contacts"
+        keywords="contact DataSmart Nigeria, DataSmart WhatsApp number, DataSmart email support, DataSmart phone number, VTU support Nigeria contact, how to contact DataSmart, DataSmart customer care Nigeria"
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "ContactPage",
-            name: "Contact PayStar – Nigeria VTU Support",
-            url: "https://paystar.com.ng/contacts",
-            description: "Contact PayStar via WhatsApp, email or phone. 24/7. Response within 10 minutes.",
-            breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://paystar.com.ng" }, { "@type": "ListItem", position: 2, name: "Contact", item: "https://paystar.com.ng/contacts" }] }
+            name: "Contact DataSmart – Nigeria VTU Support",
+            url: "https://datasmart.com.ng/contacts",
+            description: "Contact DataSmart via WhatsApp, email or phone. 24/7. Response within 10 minutes.",
+            breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://datasmart.com.ng" }, { "@type": "ListItem", position: 2, name: "Contact", item: "https://datasmart.com.ng/contacts" }] }
           }
         ]}
       />
@@ -188,7 +188,7 @@ return (
     </div>
 
     {/* small footer */}
-    <div className="mt-8 text-center text-xs text-white/40">© {new Date().getFullYear()} Your Paystar — Alright Reserver. ✨</div>
+    <div className="mt-8 text-center text-xs text-white/40">© {new Date().getFullYear()} Your DataSmart — Alright Reserver. ✨</div>
   </m.div>
 
   {/* ===== Custom CSS (copy to global CSS or Tailwind global file) ===== */}

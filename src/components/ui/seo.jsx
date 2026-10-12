@@ -1,5 +1,5 @@
 /**
- * PayStar — SEO Component (react-helmet-async)
+ * DataSmart — SEO Component (react-helmet-async)
  *
  * This component accepts EXPLICIT props — title, description, canonical, etc.
  * Every page that renders this gets its OWN unique head tags injected into the DOM.
@@ -8,7 +8,7 @@
  * Props:
  *   title       {string}  — Full <title> text
  *   description {string}  — Meta description (max ~160 chars)
- *   canonical   {string}  — Full canonical URL e.g. https://paystar.com.ng/data
+ *   canonical   {string}  — Full canonical URL e.g. https://datasmart.com.ng/data
  *   keywords    {string}  — Comma-separated keywords
  *   ogImage     {string}  — Override OG image (optional)
  *   noIndex     {boolean} — true for private/auth pages
@@ -17,9 +17,9 @@
 
 import { Helmet } from "react-helmet-async";
 
-const SITE_NAME     = "PayStar";
-const DEFAULT_IMAGE = "https://paystar.com.ng/paystar.png";
-const TWITTER       = "@PayStarNG";
+const SITE_NAME     = "DataSmart";
+const DEFAULT_IMAGE = "https://datasmart.com.ng/datasmart.png";
+const TWITTER       = "@DataSmartNG";
 
 function SEO({ title, description, canonical, keywords, ogImage, noIndex = false, schema = [] }) {
   const image = ogImage || DEFAULT_IMAGE;

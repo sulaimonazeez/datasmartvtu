@@ -185,9 +185,9 @@ const CreateVirtualCardPage = () => {
   return (
     <>
       <SEO
-        title="Get a Virtual Dollar Card | PayStar"
-        description="Complete KYC to get your PayStar USD virtual card — Visa or Mastercard."
-        canonical="https://paystar.com.ng/cards/create"
+        title="Get a Virtual Dollar Card | DataSmart"
+        description="Complete KYC to get your DataSmart USD virtual card — Visa or Mastercard."
+        canonical="https://datasmart.com.ng/cards/create"
         noIndex={true}
       />
       <div style={{ minHeight: "100vh", background: "var(--bg)", fontFamily: "var(--font-body)", paddingBottom: 80 }}>
@@ -430,7 +430,7 @@ const CreateVirtualCardPage = () => {
           </div>
 
           <p style={{ fontSize: "0.72rem", color: "var(--text3)", textAlign: "center", marginTop: "1rem", lineHeight: 1.6 }}>
-            Your BVN, NIN, and ID document are sent directly to our card partner for verification and are not stored on PayStar's servers.
+            Your BVN, NIN, and ID document are sent directly to our card partner for verification and are not stored on DataSmart's servers.
           </p>
         </div>
 

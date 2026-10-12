@@ -1,5 +1,5 @@
 /**
- * InstallPrompt – custom install experience for PayStar
+ * InstallPrompt – custom install experience for DataSmart
  *
  * Shows a bottom sheet prompt to install the app.
  * Respects user dismissal (stored in localStorage).
@@ -23,15 +23,15 @@ export default function InstallPrompt() {
 
   // Delay showing the prompt by 30s so it doesn't feel pushy on first visit
   useEffect(() => {
-    const alreadyDismissed = localStorage.getItem('paystar-install-dismissed') === 'true';
-    const installCount = parseInt(localStorage.getItem('paystar-install-shown') || '0', 10);
+    const alreadyDismissed = localStorage.getItem('datasmart-install-dismissed') === 'true';
+    const installCount = parseInt(localStorage.getItem('datasmart-install-shown') || '0', 10);
     if (alreadyDismissed) return;
 
     // Show for iOS Safari manually
     if (isIOSSafari && installCount < 3) {
       const t = setTimeout(() => {
         setShowIOSGuide(true);
-        localStorage.setItem('paystar-install-shown', String(installCount + 1));
+        localStorage.setItem('datasmart-install-shown', String(installCount + 1));
       }, 20000); // 20s delay
       return () => clearTimeout(t);
     }
@@ -41,7 +41,7 @@ export default function InstallPrompt() {
 
     const t = setTimeout(() => {
       setShow(true);
-      localStorage.setItem('paystar-install-shown', String(installCount + 1));
+      localStorage.setItem('datasmart-install-shown', String(installCount + 1));
     }, 15000); // 15s delay
     return () => clearTimeout(t);
   }, [canInstall]);
@@ -75,7 +75,7 @@ export default function InstallPrompt() {
         <div style={header}>
           <div style={appIcon}>⭐</div>
           <div>
-            <div style={appName}>PayStar</div>
+            <div style={appName}>DataSmart</div>
             <div style={appDesc}>Nigeria's #1 VTU Platform</div>
           </div>
           <button style={closeBtn} onClick={handleDismiss} aria-label="Close">✕</button>
@@ -122,7 +122,7 @@ function IOSGuide({ onDismiss }) {
   return (
     <div>
       <div style={{ fontSize: '0.85rem', color: '#52525B', marginBottom: '1rem', lineHeight: 1.55 }}>
-        To install PayStar on your iPhone:
+        To install DataSmart on your iPhone:
       </div>
       <div style={iosStep}>
         <div style={iosNum}>1</div>

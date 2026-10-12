@@ -20,9 +20,9 @@ export default function TermsOfService() {
   return (
     <>
       <SEO
-        title="Terms of Service – PayStar"
-        description="Read PayStar's Terms of Service. By using PayStar you agree to these terms governing your use of our VTU and payment platform."
-        canonical="https://paystar.com.ng/terms"
+        title="Terms of Service – DataSmart"
+        description="Read DataSmart's Terms of Service. By using DataSmart you agree to these terms governing your use of our VTU and payment platform."
+        canonical="https://datasmart.com.ng/terms"
       />
       <div style={{ minHeight: "100vh", background: "var(--bg)", fontFamily: "var(--font-body)" }}>
         <div style={{ background: "linear-gradient(135deg, var(--primary), var(--primary-dark))", padding: "1.25rem 1.5rem" }}>
@@ -41,11 +41,11 @@ export default function TermsOfService() {
         <div style={{ maxWidth: 720, margin: "0 auto", padding: "2rem 1.5rem" }}>
 
           <Section title="1. Acceptance of Terms">
-            <p>By creating an account or using the PayStar platform ("Service"), you agree to be bound by these Terms of Service. If you do not agree, please do not use the Service. These terms constitute a legally binding agreement between you and PayStar.</p>
+            <p>By creating an account or using the DataSmart platform ("Service"), you agree to be bound by these Terms of Service. If you do not agree, please do not use the Service. These terms constitute a legally binding agreement between you and DataSmart.</p>
           </Section>
 
           <Section title="2. Eligibility">
-            <p>You must be at least 18 years old to use PayStar. By using the Service, you confirm that you are of legal age and have the legal capacity to enter into this agreement. We reserve the right to terminate accounts of users who provide false information about their age.</p>
+            <p>You must be at least 18 years old to use DataSmart. By using the Service, you confirm that you are of legal age and have the legal capacity to enter into this agreement. We reserve the right to terminate accounts of users who provide false information about their age.</p>
           </Section>
 
           <Section title="3. Account Responsibilities">
@@ -53,13 +53,13 @@ export default function TermsOfService() {
             <ul style={{ paddingLeft: "1.25rem", marginTop: "0.5rem" }}>
               <li style={{ marginBottom: "0.35rem" }}>Keeping your password and transaction PIN confidential</li>
               <li style={{ marginBottom: "0.35rem" }}>All activity that occurs under your account</li>
-              <li style={{ marginBottom: "0.35rem" }}>Notifying us immediately of any unauthorised access at <strong>support@paystar.com.ng</strong></li>
+              <li style={{ marginBottom: "0.35rem" }}>Notifying us immediately of any unauthorised access at <strong>support@datasmart.com.ng</strong></li>
               <li>Ensuring the accuracy of information on your account</li>
             </ul>
           </Section>
 
           <Section title="4. Wallet & Transactions">
-            <p>Your PayStar wallet is a stored-value account for use exclusively on the PayStar platform. By funding your wallet, you acknowledge:</p>
+            <p>Your DataSmart wallet is a stored-value account for use exclusively on the DataSmart platform. By funding your wallet, you acknowledge:</p>
             <ul style={{ paddingLeft: "1.25rem", marginTop: "0.5rem" }}>
               <li style={{ marginBottom: "0.35rem" }}>Wallet funds are not bank deposits and do not attract interest</li>
               <li style={{ marginBottom: "0.35rem" }}>Minimum deposit and transaction limits may apply per CBN guidelines</li>
@@ -69,7 +69,7 @@ export default function TermsOfService() {
           </Section>
 
           <Section title="5. Prohibited Uses">
-            <p>You must not use PayStar to:</p>
+            <p>You must not use DataSmart to:</p>
             <ul style={{ paddingLeft: "1.25rem", marginTop: "0.5rem" }}>
               <li style={{ marginBottom: "0.35rem" }}>Engage in money laundering, fraud, or any illegal activity</li>
               <li style={{ marginBottom: "0.35rem" }}>Purchase services for resale without a Reseller account</li>
@@ -87,11 +87,11 @@ export default function TermsOfService() {
           </Section>
 
           <Section title="8. Intellectual Property">
-            <p>All content, branding, and software on PayStar is owned by us or licensed to us. You may not copy, reproduce, or distribute any part of the Service without our written permission.</p>
+            <p>All content, branding, and software on DataSmart is owned by us or licensed to us. You may not copy, reproduce, or distribute any part of the Service without our written permission.</p>
           </Section>
 
           <Section title="9. Limitation of Liability">
-            <p>To the maximum extent permitted by Nigerian law, PayStar shall not be liable for indirect, incidental, or consequential damages arising from your use of the Service. Our total liability to you shall not exceed the amount of the disputed transaction.</p>
+            <p>To the maximum extent permitted by Nigerian law, DataSmart shall not be liable for indirect, incidental, or consequential damages arising from your use of the Service. Our total liability to you shall not exceed the amount of the disputed transaction.</p>
           </Section>
 
           <Section title="10. Termination">
@@ -104,13 +104,13 @@ export default function TermsOfService() {
 
           <Section title="12. Contact">
             <p>
-              <strong>Email:</strong> legal@paystar.com.ng<br/>
+              <strong>Email:</strong> legal@datasmart.com.ng<br/>
               <strong>Support:</strong> Available via the Support page
             </p>
           </Section>
 
           <div style={{ background: "var(--primary-dim)", border: "1px solid var(--border2)", borderRadius: "var(--r)", padding: "1rem 1.25rem", fontSize: "0.82rem", color: "var(--text2)" }}>
-            These Terms were last reviewed in {lastUpdated}. Continued use of PayStar after any update constitutes acceptance of the revised Terms.
+            These Terms were last reviewed in {lastUpdated}. Continued use of DataSmart after any update constitutes acceptance of the revised Terms.
           </div>
         </div>
       </div>

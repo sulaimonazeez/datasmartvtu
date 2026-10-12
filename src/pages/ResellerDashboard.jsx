@@ -510,7 +510,7 @@ function ApiKeys({toast}){
   const rotate=async()=>{setRotating(true);const{data,error}=await rotateApiKey();setRotating(false);if(error){toast(error,"error");return;}setNewCreds(data.credentials);setConfirm(false);toast("Key rotated! Save the new secret now.","success");};
   return(
     <div style={{maxWidth:600,display:"flex",flexDirection:"column",gap:18}}>
-      <div><p style={{fontSize:16,fontWeight:700,color:"var(--snow)"}}>API Keys</p><p style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--fog)",marginTop:4}}>Use these credentials to integrate PayStar into your own apps.</p></div>
+      <div><p style={{fontSize:16,fontWeight:700,color:"var(--snow)"}}>API Keys</p><p style={{fontFamily:"var(--mono)",fontSize:11,color:"var(--fog)",marginTop:4}}>Use these credentials to integrate DataSmart into your own apps.</p></div>
       <div className="kcard">
         <div style={{display:"flex",alignItems:"center",gap:10}}>
           <div style={{width:7,height:7,borderRadius:"50%",background:"var(--lime)",animation:"blink 2.2s infinite"}}/>
@@ -543,9 +543,9 @@ function ApiKeys({toast}){
         <div className="kcode">{`// Add these 3 headers to every API request:
 x-api-key:           psk_your_key_here
 x-timestamp:         <unix_seconds>
-x-paystar-signature: <hmac_sha256_signature>
+x-datasmart-signature: <hmac_sha256_signature>
 
-// Full integration guide: paystar.com.ng/developers`}</div>
+// Full integration guide: datasmart.com.ng/developers`}</div>
       </div>
       <div className="card cp" style={{borderColor:"rgba(255,68,68,0.18)"}}>
         <div style={{display:"flex",gap:14}}>

@@ -77,9 +77,9 @@ const AnalyticsPage = () => {
   return (
     <>
       <SEO
-        title="Spending Analytics | PayStar"
-        description="Track your PayStar spending — monthly trends, transaction breakdowns and service usage."
-        canonical="https://paystar.com.ng/analytics"
+        title="Spending Analytics | DataSmart"
+        description="Track your DataSmart spending — monthly trends, transaction breakdowns and service usage."
+        canonical="https://datasmart.com.ng/analytics"
         noIndex={true}
       />
       <div style={{ minHeight: "100vh", background: "var(--bg)", paddingBottom: 80 }}>

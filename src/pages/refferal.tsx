@@ -167,7 +167,7 @@ export default function ReferralPage() {
 
   const shareLink = () => {
     if (navigator.share && referralLink) {
-      navigator.share({ title: "Join PayStar", text: "Use my referral link to sign up on PayStar and we both earn! 🚀", url: referralLink });
+      navigator.share({ title: "Join DataSmart", text: "Use my referral link to sign up on DataSmart and we both earn! 🚀", url: referralLink });
     } else copyLink();
   };
 
@@ -192,7 +192,7 @@ export default function ReferralPage() {
     data?.referral_link ||
     data?.link ||
     data?.url ||
-    (referralCode ? `https://paystar.com.ng/signup?ref=${referralCode}` : "");
+    (referralCode ? `https://datasmart.com.ng/signup?ref=${referralCode}` : "");
 
   return (
     <div style={{ minHeight: "100vh", background: "#060810", paddingTop: "5.5rem", paddingBottom: "5rem", fontFamily: "'DM Sans', sans-serif", position: "relative", overflow: "hidden" }}>
@@ -276,7 +276,7 @@ export default function ReferralPage() {
             transition={{ delay: 0.25, duration: 0.6 }}
             style={{ fontSize: "0.95rem", color: "rgba(255,255,255,0.45)", maxWidth: 480, margin: "0 auto 2.5rem", lineHeight: 1.75 }}
           >
-            Invite friends to PayStar. Earn{" "}
+            Invite friends to DataSmart. Earn{" "}
             <strong style={{ color: "#FFD166" }}>₦200</strong> when they join +{" "}
             <strong style={{ color: "#FFD166" }}>2% commission</strong> on every transaction — forever.
           </m.p>

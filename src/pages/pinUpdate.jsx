@@ -239,9 +239,9 @@ const UpdatePinPage = () => {
   return (
     <>
       <SEO
-        title="Update Transaction PIN | PayStar Security"
-        description="Change or reset your 4-digit PayStar transaction PIN."
-        canonical="https://paystar.com.ng/pin/update"
+        title="Update Transaction PIN | DataSmart Security"
+        description="Change or reset your 4-digit DataSmart transaction PIN."
+        canonical="https://datasmart.com.ng/pin/update"
         noIndex={true}
       />
 

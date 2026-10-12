@@ -19,7 +19,7 @@ export default function NotificationPrompt() {
   useEffect(() => {
     if (!('Notification' in window)) return;
     if (permission !== 'default') return;
-    const dismissed = sessionStorage.getItem('paystar-notif-prompt') === 'true';
+    const dismissed = sessionStorage.getItem('datasmart-notif-prompt') === 'true';
     if (dismissed) return;
 
     // Show after 60s of being online and authenticated
@@ -55,7 +55,7 @@ export default function NotificationPrompt() {
 
   const handleDismiss = () => {
     setShow(false);
-    sessionStorage.setItem('paystar-notif-prompt', 'true');
+    sessionStorage.setItem('datasmart-notif-prompt', 'true');
   };
 
   if (!show) return null;

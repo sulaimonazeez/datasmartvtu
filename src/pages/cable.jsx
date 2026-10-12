@@ -17,22 +17,22 @@ const PROVIDERS = [
 ];
 
 const SEO_CONFIG = {
-  title: "Pay DSTV, GOtv & Startimes Subscription Online Instantly – PayStar Nigeria",
-  description: "Renew your DSTV, GOtv and Startimes subscription instantly on PayStar. All bouquets — Compact, Compact Plus, Premium, Family. Instant activation, no queues, no extra charges. Available 24/7 for all Nigerian subscribers.",
-  canonical: "https://paystar.com.ng/cable",
-  keywords: "pay DSTV online Nigeria, DSTV subscription renewal Nigeria, GOtv payment online, Startimes subscription Nigeria, DSTV Compact price, GOtv Jolli payment, cable TV payment Nigeria, DSTV renewal instant, pay GOTV online Nigeria 2025, PayStar cable TV",
+  title: "Pay DSTV, GOtv & Startimes Subscription Online Instantly – DataSmart Nigeria",
+  description: "Renew your DSTV, GOtv and Startimes subscription instantly on DataSmart. All bouquets — Compact, Compact Plus, Premium, Family. Instant activation, no queues, no extra charges. Available 24/7 for all Nigerian subscribers.",
+  canonical: "https://datasmart.com.ng/cable",
+  keywords: "pay DSTV online Nigeria, DSTV subscription renewal Nigeria, GOtv payment online, Startimes subscription Nigeria, DSTV Compact price, GOtv Jolli payment, cable TV payment Nigeria, DSTV renewal instant, pay GOTV online Nigeria 2025, DataSmart cable TV",
   schema: [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: "Pay DSTV, GOtv, Startimes Online – PayStar Nigeria",
-      url: "https://paystar.com.ng/cable",
+      name: "Pay DSTV, GOtv, Startimes Online – DataSmart Nigeria",
+      url: "https://datasmart.com.ng/cable",
       description: "Instant DSTV, GOtv and Startimes subscription renewal. All bouquets. No extra charges. 24/7.",
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://paystar.com.ng" },
-          { "@type": "ListItem", position: 2, name: "Cable TV", item: "https://paystar.com.ng/cable" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://datasmart.com.ng" },
+          { "@type": "ListItem", position: 2, name: "Cable TV", item: "https://datasmart.com.ng/cable" },
         ],
       },
     },
@@ -40,7 +40,7 @@ const SEO_CONFIG = {
       "@context": "https://schema.org",
       "@type": "Service",
       name: "DSTV GOtv Startimes Payment Nigeria",
-      provider: { "@type": "Organization", name: "PayStar", url: "https://paystar.com.ng" },
+      provider: { "@type": "Organization", name: "DataSmart", url: "https://datasmart.com.ng" },
       serviceType: "Cable TV Subscription Payment",
       areaServed: { "@type": "Country", name: "Nigeria" },
       description: "Pay DSTV, GOtv and Startimes subscriptions instantly. All bouquets available. 24/7.",

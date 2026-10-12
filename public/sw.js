@@ -1,5 +1,5 @@
 /**
- * PayStar Service Worker – Production Grade PWA
+ * DataSmart Service Worker – Production Grade PWA
  * Strategy overview:
  *   - App shell (HTML/JS/CSS):  Network First → Cache Fallback
  *   - Static assets (fonts/images): Cache First → Network Fallback
@@ -7,7 +7,7 @@
  *   - Offline page: served from cache when network totally unavailable
  */
 
-const APP_VERSION = 'paystar-v1.0.0';
+const APP_VERSION = 'datasmart-v1.0.0';
 const STATIC_CACHE = `${APP_VERSION}-static`;
 const RUNTIME_CACHE = `${APP_VERSION}-runtime`;
 const API_CACHE = `${APP_VERSION}-api`;
@@ -18,7 +18,7 @@ const PRECACHE_ASSETS = [
   '/',
   '/offline.html',
   '/site.webmanifest',
-  '/paystar.png',
+  '/datasmart.png',
 ];
 
 // API paths that should NEVER be cached (sensitive / auth)
@@ -53,7 +53,7 @@ const NEVER_CACHE_PATTERNS = [
 const CACHEABLE_API_PATTERNS = [];
 
 // Background sync queue tag
-const SYNC_TAG = 'paystar-bg-sync';
+const SYNC_TAG = 'datasmart-bg-sync';
 
 // ── Install ─────────────────────────────────────────────────────────
 self.addEventListener('install', (event) => {
@@ -80,7 +80,7 @@ self.addEventListener('activate', (event) => {
       const cacheNames = await caches.keys();
       await Promise.all(
         cacheNames
-          .filter((name) => name.startsWith('paystar-') && name !== STATIC_CACHE && name !== RUNTIME_CACHE && name !== API_CACHE)
+          .filter((name) => name.startsWith('datasmart-') && name !== STATIC_CACHE && name !== RUNTIME_CACHE && name !== API_CACHE)
           .map((name) => {
             console.log('[SW] Deleting old cache:', name);
             return caches.delete(name);
@@ -169,18 +169,18 @@ self.addEventListener('push', (event) => {
   try {
     data = event.data?.json() ?? {};
   } catch {
-    data = { title: 'PayStar', body: event.data?.text() ?? 'New notification' };
+    data = { title: 'DataSmart', body: event.data?.text() ?? 'New notification' };
   }
 
-  const title = data.title || 'PayStar';
+  const title = data.title || 'DataSmart';
   const options = {
     body: data.body || '',
-    icon: '/paystar.png',
-    badge: '/paystar.png',
+    icon: '/datasmart.png',
+    badge: '/datasmart.png',
     data: { url: data.url || '/notifications' },
     vibrate: [200, 100, 200],
     actions: data.actions || [],
-    tag: data.tag || 'paystar-notification',
+    tag: data.tag || 'datasmart-notification',
     renotify: true,
   };
 
@@ -296,7 +296,7 @@ async function networkFirstWithOfflineFallback(request) {
     const offlinePage = await offlineCache.match(OFFLINE_URL);
     if (offlinePage) return offlinePage;
 
-    return new Response('<h1>PayStar is offline</h1>', {
+    return new Response('<h1>DataSmart is offline</h1>', {
       status: 503,
       headers: { 'Content-Type': 'text/html' },
     });
@@ -307,7 +307,7 @@ async function networkFirstWithOfflineFallback(request) {
 // Background Sync Queue
 // ────────────────────────────────────────────────────────────────────
 
-const REQUEST_QUEUE_KEY = 'paystar-request-queue';
+const REQUEST_QUEUE_KEY = 'datasmart-request-queue';
 
 async function getQueue() {
   try {
@@ -322,7 +322,7 @@ async function getQueue() {
 
 async function queueRequest(payload) {
   // Store in a simple cache entry as JSON
-  const cache = await caches.open('paystar-sync-queue');
+  const cache = await caches.open('datasmart-sync-queue');
   const queueRes = await cache.match(REQUEST_QUEUE_KEY);
   let queue = [];
   if (queueRes) {
@@ -338,7 +338,7 @@ async function queueRequest(payload) {
 }
 
 async function replayQueuedRequests() {
-  const cache = await caches.open('paystar-sync-queue');
+  const cache = await caches.open('datasmart-sync-queue');
   const queueRes = await cache.match(REQUEST_QUEUE_KEY);
   if (!queueRes) return;
 
@@ -364,10 +364,10 @@ async function replayQueuedRequests() {
           client.postMessage({ type: 'SYNC_SUCCESS', item })
         );
         // Show notification
-        await self.registration.showNotification('PayStar – Request Completed', {
+        await self.registration.showNotification('DataSmart – Request Completed', {
           body: `Your ${item.label || 'request'} was processed successfully.`,
-          icon: '/paystar.png',
-          badge: '/paystar.png',
+          icon: '/datasmart.png',
+          badge: '/datasmart.png',
           tag: 'sync-success',
           data: { url: item.redirectUrl || '/app' },
         });

@@ -8,7 +8,7 @@ import { triggerLogout } from "../context/authEvents";
 //     the DOM. XSS scripts running in the page cannot access a
 //     JS module-level variable that isn't attached to window.
 //
-//  2. localStorage (paystar_token): only used to RESTORE the
+//  2. localStorage (datasmart_token): only used to RESTORE the
 //     in-memory token after a page refresh/navigation (because
 //     in-memory state is wiped on page reload). We read it once
 //     on restore, populate memoryToken, and from then on all
@@ -32,9 +32,9 @@ let memoryToken = null;
 export const setAuthToken = (token) => {
   memoryToken = token;
   if (token) {
-    try { localStorage.setItem("paystar_token", token); } catch {}
+    try { localStorage.setItem("datasmart_token", token); } catch {}
   } else {
-    try { localStorage.removeItem("paystar_token"); } catch {}
+    try { localStorage.removeItem("datasmart_token"); } catch {}
   }
 };
 
@@ -42,7 +42,7 @@ export const getAuthToken = () => {
   if (memoryToken) return memoryToken;
   // Restore from localStorage on page refresh — then prefer memory
   try {
-    const stored = localStorage.getItem("paystar_token");
+    const stored = localStorage.getItem("datasmart_token");
     if (stored) {
       memoryToken = stored;
       return stored;
@@ -53,7 +53,7 @@ export const getAuthToken = () => {
 
 export const clearAuthToken = () => {
   memoryToken = null;
-  try { localStorage.removeItem("paystar_token"); } catch {}
+  try { localStorage.removeItem("datasmart_token"); } catch {}
 };
 
 const axiosInstance = axios.create({

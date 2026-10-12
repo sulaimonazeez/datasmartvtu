@@ -128,7 +128,7 @@ const Main = () => {
         <div className="md-hero">
           <div>
             <h1 className="md-greeting">{greeting()}, Admin</h1>
-            <p className="md-sub">Here's how PayStar is doing right now.</p>
+            <p className="md-sub">Here's how DataSmart is doing right now.</p>
           </div>
           <span className="md-live"><span className="md-live-dot" />Live</span>
         </div>

@@ -22,7 +22,7 @@ export default function UpdateBanner() {
         <div style={icon}>🚀</div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={title}>Update available</div>
-          <div style={subtitle}>A new version of PayStar is ready.</div>
+          <div style={subtitle}>A new version of DataSmart is ready.</div>
         </div>
       </div>
       <div style={actions}>

@@ -22,22 +22,22 @@ const MIN_QTY = 1;
 const MAX_QTY = 10;
 
 const SEO_CONFIG = {
-  title: "Buy WAEC, NECO & NABTEB Result Checker PIN Online – PayStar Nigeria",
-  description: "Buy WAEC, NECO and NABTEB result checker PINs instantly on PayStar. Get your exam PIN and serial number delivered in seconds. Trusted by students across Nigeria, available 24/7.",
-  canonical: "https://paystar.com.ng/exam",
-  keywords: "buy WAEC result checker pin, NECO result checker pin online, NABTEB pin Nigeria, WAEC pin price, exam pin purchase Nigeria, PayStar exam pin",
+  title: "Buy WAEC, NECO & NABTEB Result Checker PIN Online – DataSmart Nigeria",
+  description: "Buy WAEC, NECO and NABTEB result checker PINs instantly on DataSmart. Get your exam PIN and serial number delivered in seconds. Trusted by students across Nigeria, available 24/7.",
+  canonical: "https://datasmart.com.ng/exam",
+  keywords: "buy WAEC result checker pin, NECO result checker pin online, NABTEB pin Nigeria, WAEC pin price, exam pin purchase Nigeria, DataSmart exam pin",
   schema: [
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: "Buy WAEC, NECO, NABTEB Exam Pins – PayStar Nigeria",
-      url: "https://paystar.com.ng/exam",
+      name: "Buy WAEC, NECO, NABTEB Exam Pins – DataSmart Nigeria",
+      url: "https://datasmart.com.ng/exam",
       description: "Instant WAEC, NECO and NABTEB result checker pin purchase. Delivered in seconds.",
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://paystar.com.ng" },
-          { "@type": "ListItem", position: 2, name: "Exam Pins", item: "https://paystar.com.ng/exam" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://datasmart.com.ng" },
+          { "@type": "ListItem", position: 2, name: "Exam Pins", item: "https://datasmart.com.ng/exam" },
         ],
       },
     },
@@ -45,7 +45,7 @@ const SEO_CONFIG = {
       "@context": "https://schema.org",
       "@type": "Service",
       name: "Exam Result Checker Pin Purchase Nigeria",
-      provider: { "@type": "Organization", name: "PayStar", url: "https://paystar.com.ng" },
+      provider: { "@type": "Organization", name: "DataSmart", url: "https://datasmart.com.ng" },
       serviceType: "Exam Pin Purchase",
       areaServed: { "@type": "Country", name: "Nigeria" },
       description: "Buy WAEC, NECO and NABTEB result checker pins instantly.",

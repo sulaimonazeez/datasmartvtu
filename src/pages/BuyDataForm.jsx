@@ -42,7 +42,7 @@ const SCHEDULE_OPTIONS = [
 ];
 
 // ── Recipients (localStorage) ─────────────────────────────────────────────────
-const RECIPIENTS_KEY = "paystar_data_recipients";
+const RECIPIENTS_KEY = "datasmart_data_recipients";
 const MAX_RECIPIENTS = 10;
 
 function loadRecipients() {
@@ -54,7 +54,7 @@ function persistRecipients(list) {
 }
 
 // ── Last used plan per recipient (Quick Buy) ────────────────────────────────
-const LAST_PLAN_KEY = "paystar_last_plans"; // { [phone]: { network, dataType, planCode, planLabel, price } }
+const LAST_PLAN_KEY = "datasmart_last_plans"; // { [phone]: { network, dataType, planCode, planLabel, price } }
 
 function loadLastPlans() {
   try { return JSON.parse(localStorage.getItem(LAST_PLAN_KEY) || "{}"); } catch { return {}; }
@@ -435,21 +435,21 @@ const BuyDataForm = () => {
   if (fetching) return (
     <>
       <SEO
-        title="Buy Cheap Data Bundles Nigeria | MTN, Airtel, Glo, 9mobile SME Data – PayStar"
+        title="Buy Cheap Data Bundles Nigeria | MTN, Airtel, Glo, 9mobile SME Data – DataSmart"
         description="Buy the cheapest MTN, Airtel, Glo and 9mobile data bundles in Nigeria. SME data 500MB for ₦130, 1GB for ₦270, 2GB for ₦490. Corporate and Direct Gifting data. Instant delivery to any number, 24/7."
-        canonical="https://paystar.com.ng/data"
-        keywords="buy cheap data Nigeria, MTN data bundle price, Airtel data plans cheapest, Glo SME data, 9mobile data bundle, 500MB data Nigeria, 1GB MTN cheap, 2GB Airtel data, buy SME data online Nigeria, instant data delivery Nigeria, PayStar data, cheap internet Nigeria 2025"
+        canonical="https://datasmart.com.ng/data"
+        keywords="buy cheap data Nigeria, MTN data bundle price, Airtel data plans cheapest, Glo SME data, 9mobile data bundle, 500MB data Nigeria, 1GB MTN cheap, 2GB Airtel data, buy SME data online Nigeria, instant data delivery Nigeria, DataSmart data, cheap internet Nigeria 2025"
         schema={[
           {
             "@context":"https://schema.org","@type":"WebPage",
-            name:"Buy Cheap Data Bundles Nigeria – PayStar",url:"https://paystar.com.ng/data",
+            name:"Buy Cheap Data Bundles Nigeria – DataSmart",url:"https://datasmart.com.ng/data",
             description:"Cheapest data bundles for all Nigerian networks. MTN 1GB ₦270, Airtel 2GB ₦520. SME and corporate data instantly delivered.",
-            breadcrumb:{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:"https://paystar.com.ng"},{"@type":"ListItem",position:2,name:"Buy Data",item:"https://paystar.com.ng/data"}]}
+            breadcrumb:{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:"https://datasmart.com.ng"},{"@type":"ListItem",position:2,name:"Buy Data",item:"https://datasmart.com.ng/data"}]}
           },
           {
             "@context":"https://schema.org","@type":"Service",
             name:"Cheap Data Bundle Nigeria",
-            provider:{"@type":"Organization",name:"PayStar",url:"https://paystar.com.ng"},
+            provider:{"@type":"Organization",name:"DataSmart",url:"https://datasmart.com.ng"},
             serviceType:"Mobile Data Top-Up",
             areaServed:{"@type":"Country",name:"Nigeria"},
             description:"Nigeria's cheapest data bundles for MTN, Airtel, Glo, 9mobile. Instant delivery 24/7.",

@@ -83,7 +83,7 @@ const TransactionModal = ({ open, onClose, transaction, onRetry }) => {
       const url = URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'PayStar-Receipt-' + (reference || transactionId) + '.pdf';
+      a.download = 'DataSmart-Receipt-' + (reference || transactionId) + '.pdf';
       a.click();
       URL.revokeObjectURL(url);
     } catch {

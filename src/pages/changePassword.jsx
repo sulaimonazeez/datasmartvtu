@@ -128,9 +128,9 @@ const ChangePasswordPage = () => {
   return (
     <>
       <SEO
-        title="Change Password | PayStar Security"
-        description="Update your PayStar account password."
-        canonical="https://paystar.com.ng/settings/change-password"
+        title="Change Password | DataSmart Security"
+        description="Update your DataSmart account password."
+        canonical="https://datasmart.com.ng/settings/change-password"
         noIndex={true}
       />
 

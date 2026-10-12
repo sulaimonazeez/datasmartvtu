@@ -40,7 +40,7 @@ const rewardColor = (type) => {
   return "#6366f1";
 };
 
-const STORAGE_KEY = (id) => `paystar_giveaway_seen_${id}`;
+const STORAGE_KEY = (id) => `datasmart_giveaway_seen_${id}`;
 
 // ── Component ─────────────────────────────────────────────────────────────
 

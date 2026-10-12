@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>PayStar – You're Offline</title>
+  <title>DataSmart – You're Offline</title>
   <meta name="theme-color" content="#F97316" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -225,7 +225,7 @@
   </div>
 
   <h1>You're offline</h1>
-  <p>PayStar needs an internet connection for live data. Try connecting to Wi-Fi or check your mobile data.</p>
+  <p>DataSmart needs an internet connection for live data. Try connecting to Wi-Fi or check your mobile data.</p>
 
   <div class="actions">
     <button class="btn" onclick="tryReload()">
@@ -268,7 +268,7 @@
       const badge = document.getElementById('reconnected');
       badge.style.display = 'block';
       setTimeout(() => {
-        const prev = sessionStorage.getItem('paystar-offline-from') || '/app';
+        const prev = sessionStorage.getItem('datasmart-offline-from') || '/app';
         window.location.href = prev;
       }, 1500);
     });
@@ -276,7 +276,7 @@
     // Store where we came from
     const ref = document.referrer;
     if (ref && !ref.includes('offline')) {
-      sessionStorage.setItem('paystar-offline-from', ref);
+      sessionStorage.setItem('datasmart-offline-from', ref);
     }
   </script>
 </body>

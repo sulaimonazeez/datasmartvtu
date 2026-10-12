@@ -154,7 +154,7 @@ const Dashboard = () => {
 
   const copyRefCode = useCallback(() => {
     if (!refCode) return;
-    navigator.clipboard.writeText(`https://paystar.com.ng/accounts/create?ref=${refCode}`);
+    navigator.clipboard.writeText(`https://datasmart.com.ng/accounts/create?ref=${refCode}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 2200);
   }, [refCode]);
@@ -163,7 +163,7 @@ const Dashboard = () => {
 
   return (
     <>
-      <SEOHead title="Dashboard — PayStar" />
+      <SEOHead title="Dashboard — DataSmart" />
 
       <div {...handlers} style={{ background: "var(--bg)" }}>
         {/* Pull-to-refresh indicator */}

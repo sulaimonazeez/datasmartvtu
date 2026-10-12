@@ -60,7 +60,7 @@ const CardDisplay = ({ card, details, showDetails, onToggleDetails }) => {
       {/* Header */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.5rem" }}>
         <div>
-          <p style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.6)", marginBottom: "0.2rem" }}>PayStar Virtual Card</p>
+          <p style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.6)", marginBottom: "0.2rem" }}>DataSmart Virtual Card</p>
           <p style={{ fontSize: "0.85rem", fontWeight: 700 }}>{card.card_name}</p>
         </div>
         <div style={{
@@ -253,9 +253,9 @@ const VirtualCardPage = () => {
   return (
     <>
       <SEO
-        title="Virtual Dollar Card | PayStar"
-        description="Get your PayStar USD virtual card. Shop on Amazon, Netflix, Facebook Ads and more."
-        canonical="https://paystar.com.ng/cards"
+        title="Virtual Dollar Card | DataSmart"
+        description="Get your DataSmart USD virtual card. Shop on Amazon, Netflix, Facebook Ads and more."
+        canonical="https://datasmart.com.ng/cards"
         noIndex={false}
       />
       <div style={{ minHeight: "100vh", background: "var(--bg)", fontFamily: "var(--font-body)", paddingBottom: 80 }}>

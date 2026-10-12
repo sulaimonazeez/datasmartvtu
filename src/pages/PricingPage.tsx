@@ -46,15 +46,15 @@ const faqs = [
   { q: "What is SME data and how is it different?", a: "SME (Small & Medium Enterprise) data is bulk data purchased directly from network aggregators. It's the same data — same speed, same coverage — but bought at wholesale prices. The savings are passed to you. It works on all phones and all data types (4G, 5G)." },
   { q: "Is there a minimum balance to maintain?", a: "No minimum balance. Your wallet can sit at ₦0 and your account remains active. You only fund what you need. Pro and Elite subscribers also get a 24-hour credit facility of up to ₦50,000 (₦200,000 for Elite) if your wallet runs low during peak hours." },
   { q: "How do sub-resellers work?", a: "You create sub-reseller accounts and fund their wallets from yours. You set the prices they charge (must be above your cost). They earn from their sales, you earn from the spread. Pro allows 50 sub-resellers, Elite allows unlimited. Each sub-reseller gets their own dashboard." },
-  { q: "Can I use the API to build my own VTU app?", a: "Absolutely. Elite subscribers get full REST API access with sandbox environment, webhooks, and code samples in Node.js, Python, and PHP. You can build your own app on top of PayStar's infrastructure." },
+  { q: "Can I use the API to build my own VTU app?", a: "Absolutely. Elite subscribers get full REST API access with sandbox environment, webhooks, and code samples in Node.js, Python, and PHP. You can build your own app on top of DataSmart's infrastructure." },
   { q: "Are rates fixed or do they change?", a: "Airtime discount rates are tied to network wholesale prices and may change with 7 days notice. SME data rates fluctuate with supply but we notify you before changes. Elite subscribers get a 30-day rate-lock on confirmed orders — your margin is protected even if wholesale prices increase." },
   { q: "How do I cancel my subscription?", a: "You can cancel anytime from your dashboard. Your plan stays active until end of billing period. No penalty, no questions. Your account reverts to Free plan — all transactions history and wallet balance are preserved. We don't believe in trapping customers." },
 ];
 
 const testimonials = [
-  { body: "I was using another platform paying ₦98 per ₦100 airtime. PayStar Pro gives me ₦95 — that's ₦3 pure profit per recharge. I do 300+ recharges a day. Do the maths.", name: "Tunde Adeyemi", role: "Pro Reseller · Lagos Island", initials: "T", gradient: "linear-gradient(135deg,#FF5B2E,#FF2E7E)" },
+  { body: "I was using another platform paying ₦98 per ₦100 airtime. DataSmart Pro gives me ₦95 — that's ₦3 pure profit per recharge. I do 300+ recharges a day. Do the maths.", name: "Tunde Adeyemi", role: "Pro Reseller · Lagos Island", initials: "T", gradient: "linear-gradient(135deg,#FF5B2E,#FF2E7E)" },
   { body: "The WhatsApp bot is a game-changer. My customers just message me, the bot handles everything, and the profit lands in my wallet. I sleep and earn.", name: "Amina Yusuf", role: "Elite Reseller · Abuja FCT", initials: "A", gradient: "linear-gradient(135deg,#22D882,#00A8CC)" },
-  { body: "My sub-resellers in 3 states. I fund their wallets at Pro rates, they resell at slightly higher. PayStar basically runs my VTU empire for ₦8,500 a month.", name: "Chidera Okafor", role: "Elite Business · Port Harcourt", initials: "C", gradient: "linear-gradient(135deg,#9B6DFF,#5B3FD9)" },
+  { body: "My sub-resellers in 3 states. I fund their wallets at Pro rates, they resell at slightly higher. DataSmart basically runs my VTU empire for ₦8,500 a month.", name: "Chidera Okafor", role: "Elite Business · Port Harcourt", initials: "C", gradient: "linear-gradient(135deg,#9B6DFF,#5B3FD9)" },
 ];
 
 // ── Styles (injected) ─────────────────────────────────────
@@ -221,29 +221,29 @@ export default function PricingPage() {
   return (
     <>
       <SEO
-        title="PayStar Pricing 2025 | Nigeria's Cheapest VTU Rates – Data, Airtime & Bills"
-        description="PayStar has Nigeria's most affordable VTU rates. MTN 1GB at ₦270, Airtel 2GB at ₦520, instant airtime top-up, DSTV and GOtv subscriptions. Free plan available. Pro resellers earn up to 5% on every transaction."
-        canonical="https://paystar.com.ng/pricing"
-        keywords="PayStar pricing, cheapest data bundle Nigeria 2025, VTU rates Nigeria, MTN data price, Airtel data cheap, Glo data bundle price, cheapest airtime Nigeria, VTU reseller rates, data reseller profit Nigeria, PayStar free plan, PayStar pro plan"
+        title="DataSmart Pricing 2025 | Nigeria's Cheapest VTU Rates – Data, Airtime & Bills"
+        description="DataSmart has Nigeria's most affordable VTU rates. MTN 1GB at ₦270, Airtel 2GB at ₦520, instant airtime top-up, DSTV and GOtv subscriptions. Free plan available. Pro resellers earn up to 5% on every transaction."
+        canonical="https://datasmart.com.ng/pricing"
+        keywords="DataSmart pricing, cheapest data bundle Nigeria 2025, VTU rates Nigeria, MTN data price, Airtel data cheap, Glo data bundle price, cheapest airtime Nigeria, VTU reseller rates, data reseller profit Nigeria, DataSmart free plan, DataSmart pro plan"
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "PayStar Pricing – Nigeria's Cheapest VTU Rates 2025",
-            url: "https://paystar.com.ng/pricing",
+            name: "DataSmart Pricing – Nigeria's Cheapest VTU Rates 2025",
+            url: "https://datasmart.com.ng/pricing",
             description: "Nigeria's most affordable VTU rates for data bundles, airtime, cable TV and bill payments. Free to start.",
-            breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://paystar.com.ng" }, { "@type": "ListItem", position: 2, name: "Pricing", item: "https://paystar.com.ng/pricing" }] }
+            breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://datasmart.com.ng" }, { "@type": "ListItem", position: 2, name: "Pricing", item: "https://datasmart.com.ng/pricing" }] }
           },
           {
             "@context": "https://schema.org",
             "@type": "Service",
-            name: "PayStar VTU Pricing Plans Nigeria",
-            provider: { "@type": "Organization", name: "PayStar", url: "https://paystar.com.ng" },
+            name: "DataSmart VTU Pricing Plans Nigeria",
+            provider: { "@type": "Organization", name: "DataSmart", url: "https://datasmart.com.ng" },
             serviceType: "Virtual Top-Up Platform",
             areaServed: { "@type": "Country", name: "Nigeria" },
             hasOfferCatalog: {
               "@type": "OfferCatalog",
-              name: "PayStar Plans",
+              name: "DataSmart Plans",
               itemListElement: [
                 { "@type": "Offer", name: "Free Plan", price: "0", priceCurrency: "NGN", description: "Free VTU account — buy data, airtime and pay bills at standard rates" },
                 { "@type": "Offer", name: "Pro Reseller Plan", price: "3500", priceCurrency: "NGN", description: "5% bonus on airtime, SME data at 70% market price, manage up to 50 sub-resellers" },
@@ -321,7 +321,7 @@ export default function PricingPage() {
           <div className="ps-card" style={{ animationDelay: ".3s" }}>
             <div className="card-badge badge-elite">💎 Elite</div>
             <div className="plan-name">Elite Business</div>
-            <div className="plan-desc">For businesses doing heavy volume or building their own VTU brand on top of PayStar.</div>
+            <div className="plan-desc">For businesses doing heavy volume or building their own VTU brand on top of DataSmart.</div>
             <div className="price-row"><span className="currency">₦</span><span className="amount">{elitePrice}</span></div>
             <div className="price-note">{priceNote}</div>
             <div className="divider" />
@@ -409,7 +409,7 @@ export default function PricingPage() {
           <div className="section-lbl">Power-Ups</div>
           <div className="section-ttl">Upgrade Your Business<br />with Add-ons.</div>
           <div className="addons-grid">
-            {[["🤖","WhatsApp Bot","Your customers send a WhatsApp message and get instant recharge. No app download needed.","₦1,500","/mo"],["🔌","API Access","Integrate PayStar into your own website or app. REST API, sandbox, webhooks, SDKs.","₦2,500","/mo"],["🌐","Custom Domain","Serve your reseller portal from yourname.com. SSL included. DNS handled for you.","₦1,000","/mo"],["📊","Advanced Analytics","See which sub-reseller earns you the most. Daily/weekly profit reports. CSV exports.","₦800","/mo"],["💬","SMS Notifications","Auto-SMS to your customers confirming every transaction. Build trust automatically.","₦5","/SMS"],["🔒","Transaction Insurance","Failed transactions refunded in 30 seconds guaranteed. Zero loss, zero stress.","Included in Elite",""]].map(([icon, name, desc, price, per]) => (
+            {[["🤖","WhatsApp Bot","Your customers send a WhatsApp message and get instant recharge. No app download needed.","₦1,500","/mo"],["🔌","API Access","Integrate DataSmart into your own website or app. REST API, sandbox, webhooks, SDKs.","₦2,500","/mo"],["🌐","Custom Domain","Serve your reseller portal from yourname.com. SSL included. DNS handled for you.","₦1,000","/mo"],["📊","Advanced Analytics","See which sub-reseller earns you the most. Daily/weekly profit reports. CSV exports.","₦800","/mo"],["💬","SMS Notifications","Auto-SMS to your customers confirming every transaction. Build trust automatically.","₦5","/SMS"],["🔒","Transaction Insurance","Failed transactions refunded in 30 seconds guaranteed. Zero loss, zero stress.","Included in Elite",""]].map(([icon, name, desc, price, per]) => (
               <div className="addon-card" key={name as string}>
                 <div className="addon-icon">{icon}</div>
                 <div className="addon-name">{name}</div>
@@ -440,7 +440,7 @@ export default function PricingPage() {
                 <tr className="cat-row"><td colSpan={4}>Pricing & Earnings</td></tr>
                 {[["Airtime cashback","2%","5%","6.5%"],["SME data discount vs market","Standard","Up to 30% off","Up to 40% off"],["Rate-lock guarantee","✗","7 days","30 days"],["Bulk purchase discounts","✗","✓","✓"]].map(([f, a, b, c]) => <tr key={f as string}><td>{f}</td><td>{a === "✗" ? <span className="crossmark">✗</span> : a === "✓" ? <span className="checkmark">✓</span> : a}</td><td>{b === "✗" ? <span className="crossmark">✗</span> : b === "✓" ? <span className="checkmark">✓</span> : b}</td><td>{c === "✗" ? <span className="crossmark">✗</span> : c === "✓" ? <span className="checkmark">✓</span> : c}</td></tr>)}
                 <tr className="cat-row"><td colSpan={4}>Reseller Features</td></tr>
-                {[["Sub-resellers","0","Up to 50","Unlimited"],["Sub-reseller price control","✗","✓","✓"],["Branded reseller dashboard","✗","✓","✓"],["Custom domain","✗","Add-on ₦1k","✓ Included"],["White-label (no PayStar branding)","✗","✗","✓"],["Bulk CSV recharge upload","✗","✗","✓"]].map(([f, a, b, c]) => <tr key={f as string}><td>{f}</td><td>{a === "✗" ? <span className="crossmark">✗</span> : a === "✓" ? <span className="checkmark">✓</span> : a}</td><td>{b === "✗" ? <span className="crossmark">✗</span> : b === "✓" ? <span className="checkmark">✓</span> : b}</td><td>{c === "✗" ? <span className="crossmark">✗</span> : c.startsWith("✓") ? <span className="checkmark">✓</span> : c}</td></tr>)}
+                {[["Sub-resellers","0","Up to 50","Unlimited"],["Sub-reseller price control","✗","✓","✓"],["Branded reseller dashboard","✗","✓","✓"],["Custom domain","✗","Add-on ₦1k","✓ Included"],["White-label (no DataSmart branding)","✗","✗","✓"],["Bulk CSV recharge upload","✗","✗","✓"]].map(([f, a, b, c]) => <tr key={f as string}><td>{f}</td><td>{a === "✗" ? <span className="crossmark">✗</span> : a === "✓" ? <span className="checkmark">✓</span> : a}</td><td>{b === "✗" ? <span className="crossmark">✗</span> : b === "✓" ? <span className="checkmark">✓</span> : b}</td><td>{c === "✗" ? <span className="crossmark">✗</span> : c.startsWith("✓") ? <span className="checkmark">✓</span> : c}</td></tr>)}
                 <tr className="cat-row"><td colSpan={4}>Support & SLA</td></tr>
                 {[["Support channel","Email (24hr)","WhatsApp (1hr)","Dedicated manager"],["Uptime SLA","Best effort","99.5%","99.9%"],["Failed transaction refund","Up to 24hrs","Up to 2hrs","30 seconds"],["Monthly profit report","✗","✗","✓"]].map(([f, a, b, c]) => <tr key={f as string}><td>{f}</td><td>{a === "✗" ? <span className="crossmark">✗</span> : a}</td><td>{b === "✗" ? <span className="crossmark">✗</span> : b}</td><td>{c === "✗" ? <span className="crossmark">✗</span> : c === "✓" ? <span className="checkmark">✓</span> : c}</td></tr>)}
               </tbody>
@@ -455,7 +455,7 @@ export default function PricingPage() {
           <div className="pay-methods">
             {["🏦 Bank Transfer","💳 Debit Card (Paystack)","📱 USSD (*737#, *901#...)","🏧 ATM (NIBSS)","📲 Opay / Palmpay","🏛 GTBank QR","🔄 Wallet-to-Wallet","📊 Bank POS"].map(m => <div className="pay-badge" key={m}>{m}</div>)}
           </div>
-          <p style={{ marginTop: 16, fontSize: 13, color: "var(--dim)" }}>Funds are credited to your PayStar wallet within 60 seconds of bank confirmation. No hidden charges on deposits.</p>
+          <p style={{ marginTop: 16, fontSize: 13, color: "var(--dim)" }}>Funds are credited to your DataSmart wallet within 60 seconds of bank confirmation. No hidden charges on deposits.</p>
         </div>
 
         {/* Testimonials */}
@@ -510,9 +510,9 @@ export default function PricingPage() {
           <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
             <a href="/">Home</a><a href="#pricing">Pricing</a><Link to="/reseller">Own a VTU Business</Link>
             <a href="#">API Docs</a><a href="#">Privacy Policy</a><a href="#">Terms</a>
-            <a href="mailto:support@paystar.ng">Contact</a>
+            <a href="mailto:support@datasmart.ng">Contact</a>
           </div>
-          <div>© 2025 PayStar. Built with ❤️ in Nigeria.</div>
+          <div>© 2025 DataSmart. Built with ❤️ in Nigeria.</div>
         </footer>
       </div>
     </>

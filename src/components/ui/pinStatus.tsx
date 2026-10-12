@@ -262,7 +262,7 @@ export default function SetPinModal({ onClose, onSubmit }) {
             }}>
               <Shield size={14} color="rgba(255,255,255,0.3)" style={{ flexShrink: 0, marginTop: 1 }} />
               <p style={{ fontSize: 11, color: "rgba(255,255,255,0.3)", lineHeight: 1.6, margin: 0 }}>
-                Never share your PIN with anyone, including PayStar support.
+                Never share your PIN with anyone, including DataSmart support.
                 We will never ask for it.
               </p>
             </div>

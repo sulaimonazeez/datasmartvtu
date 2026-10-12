@@ -30,7 +30,7 @@ const NavBar = () => {
         </div>
         <div>
           <p style={{ fontWeight: 800, fontSize: "0.9rem", color: "#fff", fontFamily: "'Plus Jakarta Sans',sans-serif", lineHeight: 1.1 }}>
-            PayStar
+            DataSmart
           </p>
           <p style={{ fontSize: "0.62rem", color: "rgba(99,102,241,0.8)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em" }}>
             Admin Console

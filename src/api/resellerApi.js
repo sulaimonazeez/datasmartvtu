@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════
-// PayStar Reseller — API Client
+// DataSmart Reseller — API Client
 // Auth: email/password (JWT stored in httpOnly cookie + localStorage)
 // API calls: HMAC-signed for reseller's own app integrations
 // All functions return { data, error } — never throws
@@ -118,7 +118,7 @@ async function buildSignedHeaders(apiKey, apiSecret, body = {}) {
     "Content-Type": "application/json",
     "x-api-key": apiKey,
     "x-timestamp": ts,
-    "x-paystar-signature": sig
+    "x-datasmart-signature": sig
   };
 }
 

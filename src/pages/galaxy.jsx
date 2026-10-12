@@ -40,18 +40,18 @@ const NETWORKS = [
 ];
 
 const TESTIMONIALS = [
-  { name:"Chioma A.",    role:"Student, LASU",       text:"I've been using PayStar for 6 months. Never failed once. Data lands in seconds and prices are the cheapest I've found!", rating:5 },
+  { name:"Chioma A.",    role:"Student, LASU",       text:"I've been using DataSmart for 6 months. Never failed once. Data lands in seconds and prices are the cheapest I've found!", rating:5 },
   { name:"Biodun K.",    role:"Business Owner",       text:"I buy data in bulk for my team. The auto-schedule feature saves me so much time every week. Best VTU platform in Nigeria.", rating:5 },
   { name:"Fatima M.",    role:"Freelancer",           text:"The wallet funding is instant via bank transfer. Bought airtime at 2am and it came through immediately. Outstanding!", rating:5 },
-  { name:"Emeka O.",     role:"Reseller",             text:"Commission rates are amazing. I've earned over ₦50,000 just from sharing my referral link. PayStar is a game changer.", rating:5 },
+  { name:"Emeka O.",     role:"Reseller",             text:"Commission rates are amazing. I've earned over ₦50,000 just from sharing my referral link. DataSmart is a game changer.", rating:5 },
   { name:"Adaeze N.",    role:"Teacher",              text:"Even my mum can use it! The interface is so clean and simple. Cable TV subscription took just 30 seconds.", rating:5 },
-  { name:"Ibrahim Y.",   role:"IT Professional",      text:"The API is well documented. I integrated PayStar into my school management system in a day. Rock solid.", rating:5 },
+  { name:"Ibrahim Y.",   role:"IT Professional",      text:"The API is well documented. I integrated DataSmart into my school management system in a day. Rock solid.", rating:5 },
 ];
 
 const FAQS = [
   { q:"How fast is data delivery?", a:"Under 3 seconds for 99% of transactions. In rare cases (network congestion), up to 60 seconds. You're always notified." },
   { q:"What happens if my transaction fails?", a:"Your wallet is refunded automatically within 5 minutes. No manual request needed — it's fully automated." },
-  { q:"How do I fund my wallet?", a:"Use your unique PayStar virtual account number to transfer from any bank app, USSD, or ATM. Instant funding 24/7." },
+  { q:"How do I fund my wallet?", a:"Use your unique DataSmart virtual account number to transfer from any bank app, USSD, or ATM. Instant funding 24/7." },
   { q:"Is there a minimum balance?", a:"No minimum balance required. Fund as little as ₦100 and start buying immediately." },
   { q:"Can I become a reseller?", a:"Yes! Resellers get up to 5% commission on every transaction. Contact support to upgrade your account." },
   { q:"Are my funds safe?", a:"100%. Your wallet funds are secured in a licensed financial institution. We are compliant with CBN regulations." },
@@ -74,29 +74,29 @@ const Ticker = () => {
   return (
     <>
       <SEO
-        title="PayStar – Nigeria's Fastest VTU Platform | Buy Cheap Data, Airtime & Pay Bills Instantly"
+        title="DataSmart – Nigeria's Fastest VTU Platform | Buy Cheap Data, Airtime & Pay Bills Instantly"
         description="Buy the cheapest MTN, Airtel, Glo and 9mobile data bundles in Nigeria. Instant airtime top-up, DSTV/GOtv subscription, electricity bill payment and WAEC pins — all on one platform. Fast, reliable and growing. Start free today."
-        canonical="https://paystar.com.ng/"
-        keywords="VTU Nigeria, buy cheap data Nigeria, MTN data bundle, Airtel data plans, Glo data, 9mobile data, buy airtime online Nigeria, DSTV subscription online, GOtv payment, electricity bill payment Nigeria, WAEC pin, PayStar, cheap data plans Nigeria, instant airtime top-up, VTU platform Nigeria, data reseller Nigeria, best VTU Nigeria 2025"
+        canonical="https://datasmart.com.ng/"
+        keywords="VTU Nigeria, buy cheap data Nigeria, MTN data bundle, Airtel data plans, Glo data, 9mobile data, buy airtime online Nigeria, DSTV subscription online, GOtv payment, electricity bill payment Nigeria, WAEC pin, DataSmart, cheap data plans Nigeria, instant airtime top-up, VTU platform Nigeria, data reseller Nigeria, best VTU Nigeria 2025"
         schema={[
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: [
-              { "@type": "Question", name: "How fast is data delivery on PayStar?", acceptedAnswer: { "@type": "Answer", text: "Under 30 seconds for 99% of transactions. You are notified instantly." } },
+              { "@type": "Question", name: "How fast is data delivery on DataSmart?", acceptedAnswer: { "@type": "Answer", text: "Under 30 seconds for 99% of transactions. You are notified instantly." } },
               { "@type": "Question", name: "What happens if my transaction fails?", acceptedAnswer: { "@type": "Answer", text: "Your wallet is refunded automatically within 5 minutes — no manual request needed." } },
-              { "@type": "Question", name: "What networks does PayStar support?", acceptedAnswer: { "@type": "Answer", text: "MTN, Airtel, Glo and 9mobile. All data types including SME, Corporate, Direct and Gifting bundles." } },
-              { "@type": "Question", name: "How do I fund my PayStar wallet?", acceptedAnswer: { "@type": "Answer", text: "Transfer from any Nigerian bank to your unique PayStar virtual account. Instant funding 24/7." } },
-              { "@type": "Question", name: "Can I become a data reseller on PayStar?", acceptedAnswer: { "@type": "Answer", text: "Yes. Resellers earn up to 5% commission on every transaction. Contact support to upgrade your account." } },
+              { "@type": "Question", name: "What networks does DataSmart support?", acceptedAnswer: { "@type": "Answer", text: "MTN, Airtel, Glo and 9mobile. All data types including SME, Corporate, Direct and Gifting bundles." } },
+              { "@type": "Question", name: "How do I fund my DataSmart wallet?", acceptedAnswer: { "@type": "Answer", text: "Transfer from any Nigerian bank to your unique DataSmart virtual account. Instant funding 24/7." } },
+              { "@type": "Question", name: "Can I become a data reseller on DataSmart?", acceptedAnswer: { "@type": "Answer", text: "Yes. Resellers earn up to 5% commission on every transaction. Contact support to upgrade your account." } },
             ]
           },
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "PayStar – Nigeria's Fastest VTU Platform",
-            url: "https://paystar.com.ng/",
+            name: "DataSmart – Nigeria's Fastest VTU Platform",
+            url: "https://datasmart.com.ng/",
             description: "Buy cheap data bundles, instant airtime, pay DSTV, electricity and exam pins. Nigeria's fastest VTU platform.",
-            breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://paystar.com.ng" }] }
+            breadcrumb: { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://datasmart.com.ng" }] }
           }
         ]}
       />
@@ -191,7 +191,7 @@ const LandingPage = () => {
       {/* ── NAV ── */}
       <nav style={{ position:"fixed", top:0, left:0, right:0, zIndex:100, background: scrolled ? "rgba(255,255,255,0.96)" : "transparent", backdropFilter: scrolled ? "blur(16px)" : "none", borderBottom: scrolled ? "1px solid var(--border)" : "none", transition:"all 0.3s" }}>
         <div style={{ maxWidth:1200, margin:"0 auto", padding:"0 1.5rem", height:64, display:"flex", alignItems:"center", justifyContent:"space-between" }}>
-          <span style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.3rem", color:"var(--primary)" }}>PayStar</span>
+          <span style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.3rem", color:"var(--primary)" }}>DataSmart</span>
           <div style={{ display:"flex", gap:"1.5rem", alignItems:"center" }}>
             {["#services","#features","#pricing","#faq"].map(h => (
               <a key={h} href={h} style={{ fontSize:"0.82rem", fontWeight:500, color:"var(--text2)", textDecoration:"none", display:"none" }} className="hide-sm">{h.slice(1).charAt(0).toUpperCase()+h.slice(2)}</a>
@@ -220,7 +220,7 @@ const LandingPage = () => {
 
         <m.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.7,delay:0.2}}
           style={{ fontSize:"clamp(1rem,2.5vw,1.2rem)", color:"var(--text2)", maxWidth:580, lineHeight:1.75, marginBottom:"2.5rem" }}>
-          PayStar delivers instant VTU services across all Nigerian networks. Cheap data plans, instant airtime, cable TV, electricity bills, exam pins — all in one place. Available 24/7.
+          DataSmart delivers instant VTU services across all Nigerian networks. Cheap data plans, instant airtime, cable TV, electricity bills, exam pins — all in one place. Available 24/7.
         </m.p>
 
         <m.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:0.7,delay:0.3}} style={{ display:"flex", gap:"1rem", flexWrap:"wrap", justifyContent:"center", marginBottom:"3rem" }}>
@@ -278,7 +278,7 @@ const LandingPage = () => {
         <m.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
           <div className="section-label">Our Services</div>
           <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em", marginBottom:"0.75rem" }}>Everything You Need in One App</h2>
-          <p style={{ color:"var(--text2)", fontSize:"1rem", maxWidth:520, margin:"0 auto" }}>From data bundles to electricity bills — PayStar handles every digital payment faster than any platform in Nigeria.</p>
+          <p style={{ color:"var(--text2)", fontSize:"1rem", maxWidth:520, margin:"0 auto" }}>From data bundles to electricity bills — DataSmart handles every digital payment faster than any platform in Nigeria.</p>
         </m.div>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))", gap:"1rem" }}>
           {SERVICES.map((s,i) => (
@@ -325,7 +325,7 @@ const LandingPage = () => {
       {/* ── FEATURES ── */}
       <section id="features" style={{ padding:"5rem 1.5rem", maxWidth:1100, margin:"0 auto" }}>
         <m.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
-          <div className="section-label">Why PayStar</div>
+          <div className="section-label">Why DataSmart</div>
           <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em", marginBottom:"0.75rem" }}>Built Different. Built Better.</h2>
           <p style={{ color:"var(--text2)", fontSize:"1rem", maxWidth:500, margin:"0 auto" }}>Every feature is designed around one goal — making your VTU experience the best it can be.</p>
         </m.div>
@@ -371,7 +371,7 @@ const LandingPage = () => {
         <m.div {...fade()} style={{ textAlign:"center", marginBottom:"3rem" }}>
           <div className="section-label">Reviews</div>
           <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(1.8rem,4vw,3rem)", color:"var(--text)", letterSpacing:"-0.02em", marginBottom:"0.75rem" }}>1,000+ Transactions Completed</h2>
-          <p style={{ color:"var(--text2)" }}>Don't take our word for it — hear from real PayStar users.</p>
+          <p style={{ color:"var(--text2)" }}>Don't take our word for it — hear from real DataSmart users.</p>
         </m.div>
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))", gap:"1rem" }}>
           {TESTIMONIALS.map((t,i) => (
@@ -409,7 +409,7 @@ const LandingPage = () => {
       <section style={{ background:"linear-gradient(135deg,var(--primary),#C2410C)", padding:"5rem 1.5rem", textAlign:"center" }}>
         <m.div {...fade()}>
           <h2 style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"clamp(2rem,5vw,3.5rem)", color:"#fff", letterSpacing:"-0.02em", marginBottom:"1rem" }}>Ready to Get Started?</h2>
-          <p style={{ color:"rgba(255,255,255,0.85)", fontSize:"1.05rem", marginBottom:"2rem", maxWidth:480, margin:"0 auto 2rem" }}>Join thousands of Nigerians already using PayStar for cheap data, instant airtime and seamless bill payments.</p>
+          <p style={{ color:"rgba(255,255,255,0.85)", fontSize:"1.05rem", marginBottom:"2rem", maxWidth:480, margin:"0 auto 2rem" }}>Join thousands of Nigerians already using DataSmart for cheap data, instant airtime and seamless bill payments.</p>
           <div style={{ display:"flex", gap:"1rem", flexWrap:"wrap", justifyContent:"center" }}>
             <Link to="/accounts/create" style={{ display:"inline-flex", alignItems:"center", gap:"0.5rem", background:"#fff", color:"var(--primary-dark)", padding:"1rem 2.5rem", borderRadius:"var(--r-lg)", fontFamily:"var(--font-display)", fontWeight:700, fontSize:"1rem", textDecoration:"none", transition:"all 0.2s" }}>
               Create Free Account <ArrowRight size={18}/>
@@ -426,7 +426,7 @@ const LandingPage = () => {
         <div style={{ maxWidth:1100, margin:"0 auto" }}>
           <div className="footer-grid">
             <div>
-              <p style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.3rem", color:"var(--primary)", marginBottom:"0.75rem" }}>PayStar</p>
+              <p style={{ fontFamily:"var(--font-display)", fontWeight:800, fontSize:"1.3rem", color:"var(--primary)", marginBottom:"0.75rem" }}>DataSmart</p>
               <p style={{ fontSize:"0.85rem", color:"rgba(255,255,255,0.5)", lineHeight:1.75, maxWidth:260 }}>Nigeria's fastest VTU platform. Instant data, airtime, cable TV and bill payments for everyone.</p>
             </div>
             {[
@@ -450,7 +450,7 @@ const LandingPage = () => {
             ))}
           </div>
           <div style={{ borderTop:"1px solid rgba(255,255,255,0.1)", paddingTop:"1.5rem", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:"1rem" }}>
-            <p style={{ fontSize:"0.78rem", color:"rgba(255,255,255,0.3)" }}>© {new Date().getFullYear()} PayStar. All rights reserved.</p>
+            <p style={{ fontSize:"0.78rem", color:"rgba(255,255,255,0.3)" }}>© {new Date().getFullYear()} DataSmart. All rights reserved.</p>
             <p style={{ fontSize:"0.78rem", color:"rgba(255,255,255,0.3)" }}>CBN Licensed Financial Services</p>
           </div>
         </div>

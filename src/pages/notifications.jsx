@@ -67,9 +67,9 @@ const NotifCard = ({ notif, onRead, onDelete }) => {
     <>
     
       <SEO
-        title="Notifications | PayStar VTU Nigeria"
-        description="View your PayStar transaction alerts, account updates and promotional notifications."
-        canonical="https://paystar.com.ng/notifications"
+        title="Notifications | DataSmart VTU Nigeria"
+        description="View your DataSmart transaction alerts, account updates and promotional notifications."
+        canonical="https://datasmart.com.ng/notifications"
         noIndex={true}
       />
       

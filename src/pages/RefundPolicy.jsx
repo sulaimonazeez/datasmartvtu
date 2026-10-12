@@ -20,9 +20,9 @@ export default function RefundPolicy() {
   return (
     <>
       <SEO
-        title="Refund Policy – PayStar"
-        description="PayStar's refund policy for failed transactions. We automatically refund failed transactions within 5 minutes."
-        canonical="https://paystar.com.ng/refund"
+        title="Refund Policy – DataSmart"
+        description="DataSmart's refund policy for failed transactions. We automatically refund failed transactions within 5 minutes."
+        canonical="https://datasmart.com.ng/refund"
       />
       <div style={{ minHeight: "100vh", background: "var(--bg)", fontFamily: "var(--font-body)" }}>
         <div style={{ background: "linear-gradient(135deg, var(--primary), var(--primary-dark))", padding: "1.25rem 1.5rem" }}>
@@ -42,7 +42,7 @@ export default function RefundPolicy() {
 
           <div style={{ marginBottom: "2rem" }}>
             <InfoCard icon={CheckCircle2} color="var(--success)" title="Automatic Refunds"
-              body="If your transaction fails after your wallet is debited, the amount is automatically returned to your PayStar wallet within 5 minutes. No manual request is needed." />
+              body="If your transaction fails after your wallet is debited, the amount is automatically returned to your DataSmart wallet within 5 minutes. No manual request is needed." />
             <InfoCard icon={Clock} color="var(--warning)" title="Maximum Refund Time"
               body="In rare cases involving third-party delays, refunds may take up to 24 hours. If it has been more than 24 hours, please contact our support team." />
             <InfoCard icon={AlertTriangle} color="var(--error)" title="Non-Refundable Transactions"
@@ -76,7 +76,7 @@ export default function RefundPolicy() {
             </h2>
             <p>If an automatic refund has not been processed within 24 hours, contact us:</p>
             <p style={{ marginTop: "0.5rem" }}>
-              <strong>Email:</strong> support@paystar.com.ng<br/>
+              <strong>Email:</strong> support@datasmart.com.ng<br/>
               <strong>WhatsApp:</strong> Available on the Support page<br/>
               <strong>Response time:</strong> Within 2 hours (business hours, 8am–9pm WAT)
             </p>
