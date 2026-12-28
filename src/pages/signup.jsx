@@ -230,10 +230,10 @@ const Signup = () => {
       }
     } catch (err) {
       const rawMsg = (err.response?.data?.message || "").toLowerCase();
-      if (rawMsg.includes("verification")) { retryTurnstile(); }
+      retryTurnstile();
       setError(getFriendlyError(err));
     } finally { setLoading(false); }
-  }, [firstName, lastName, email, phoneNumber, password, refCode, navigate, baseURL]);
+  }, [firstName, lastName, email, phoneNumber, password, refCode, navigate, baseURL, turnstileToken]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
