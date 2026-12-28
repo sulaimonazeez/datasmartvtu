@@ -193,7 +193,7 @@ export default function ResellerPage() {
     if (!/^(0|\+234)[7-9][01]\d{8}$/.test(phone.replace(/\s/g, ""))) { showToast("Please enter a valid Nigerian phone number", "⚠", 3000); return; }
     setLoading(true);
     try {
-      const res = await fetch("https://api.datasmart.com.ng/api/reseller-application", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/reseller-application`, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, submitted_at: new Date().toISOString(), source: "datasmart_reseller_page" }),
       });
