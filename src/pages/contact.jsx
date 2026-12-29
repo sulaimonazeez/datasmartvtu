@@ -42,7 +42,7 @@ return (
   <>
       <SEO
         title="Contact DataSmart | WhatsApp, Email & Phone Support – Nigeria VTU Help"
-        description="Reach DataSmart support in minutes. WhatsApp: +2348080891605. Email: support@datasmart.com.ng. We respond within 10 minutes for all data, airtime and billing issues. Available 24/7."
+        description="Reach DataSmart support in minutes. WhatsApp: +2349021311273. Email: support@datasmart.com.ng. We respond within 10 minutes for all data, airtime and billing issues. Available 24/7."
         canonical="https://datasmart.com.ng/contacts"
         keywords="contact DataSmart Nigeria, DataSmart WhatsApp number, DataSmart email support, DataSmart phone number, VTU support Nigeria contact, how to contact DataSmart, DataSmart customer care Nigeria"
         schema={[

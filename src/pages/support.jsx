@@ -107,7 +107,7 @@ const SupportSection = () => {
       label: "WhatsApp",
       value: "Chat now — fast reply",
       color: "bg-emerald-50 text-emerald-600",
-      action: () => window.open("https://wa.me/2348080891605?text=Hello%20DataSmart%20Support", "_blank"),
+      action: () => window.open("https://wa.me/2349021311273?text=Hello%20DataSmart%20Support", "_blank"),
       cta: "Open WhatsApp",
     },
     {
@@ -123,7 +123,7 @@ const SupportSection = () => {
       label: "Call Us",
       value: "+234 808 089 1605",
       color: "bg-orange-50 text-orange-600",
-      action: () => window.open("tel:+2348080891605"),
+      action: () => window.open("tel:+2349021311273"),
       cta: "Call Now",
     },
     {
